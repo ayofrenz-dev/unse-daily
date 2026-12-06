@@ -375,12 +375,21 @@
     var r = seeded(hash32('unse|2027|' + z.i));
     var phase = r() * Math.PI * 2;
     var amp = 9 + r() * 11;
-    var months = [];
-    for (var m = 0; m < 12; m++) {
-      var wave = Math.sin((m / 12) * Math.PI * 2 + phase) * amp;
-      var noise = (r() * 13 - 6.5);
-      months.push(clamp(Math.round(z.y2027 + wave + noise), 45, 97));
+    var raw = [];
+    for (var k = 0; k < 12; k++) {
+      raw.push(Math.sin((k / 12) * Math.PI * 2 + phase) * amp + (r() * 13 - 6.5));
     }
+
+    /* 해마다 편차가 보이도록 45~97 사이로 펼침 */
+    var mn = Math.min.apply(null, raw);
+    var mx = Math.max.apply(null, raw);
+    var lo = Math.max(45, z.y2027 - 20);
+    var hi = Math.min(97, z.y2027 + 12);
+    if (hi - lo < 14) lo = Math.max(45, hi - 14);
+
+    var months = raw.map(function (v) {
+      return clamp(Math.round(lo + ((v - mn) / (mx - mn || 1)) * (hi - lo)), 45, 97);
+    });
     var bestVal = Math.max.apply(null, months);
     var worstVal = Math.min.apply(null, months);
     var bestIdx = months.indexOf(bestVal);
