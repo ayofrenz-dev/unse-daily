@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>운세 · 오늘의 띠별 운세 &amp; 2027 정미년 신년운세 (무료)</title>
+<meta name="description" content="생일 입력 없이 매일 무료로 보는 12띠 오늘의 운세. 총운·재물운·연애운·직장운과 행운의 색·숫자·시간, 2027 정미년 신년운세와 월별 흐름까지 한 번에 확인하세요.">
+<meta name="keywords" content="오늘의 운세, 띠별 운세, 무료 운세, 2027 신년운세, 정미년, 띠운세">
+<meta name="theme-color" content="#0e1015">
+<meta property="og:type" content="website">
+<meta property="og:title" content="운세 · 오늘의 띠별 운세 (무료)">
+<meta property="og:description" content="띠만 고르면 끝. 오늘의 총운·재물·연애·일/건강과 행운의 한 수, 2027 정미년 신년운세까지 무료로.">
+<meta property="og:url" content="https://ayofrenz-dev.github.io/unse-daily/">
+<link rel="canonical" href="https://ayofrenz-dev.github.io/unse-daily/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🔮</span>
+      <span class="brand-text">
+        <strong>운세</strong>
+        <em>매일 무료 · 생일 입력 없이</em>
+      </span>
+    </div>
+    <div class="today-chip" id="today-chip">--.--</div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="운세 종류">
+    <button class="tab is-active" role="tab" aria-selected="true" data-tab="today">오늘의 띠별 운세</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="y2027">2027 신년운세</button>
+  </nav>
+
+  <main>
+
+    <!-- ============ 오늘의 띠별 운세 ============ -->
+    <section class="panel" id="panel-today" role="tabpanel">
+      <div class="hero">
+        <p class="hero-kicker" id="hero-date">오늘의 운세</p>
+        <h1 class="hero-title">오늘, 내 띠의 운세는?</h1>
+        <p class="hero-sub">띠를 고르면 <b>총운·재물운·연애운·일/건강운</b>과 오늘의 한 수, 행운의 색·숫자·시간까지 바로 보여드려요.</p>
+      </div>
+
+      <div class="picker">
+        <p class="picker-label">내 띠를 골라 주세요</p>
+        <div class="zodiac-grid" id="zodiac-grid-today"></div>
+        <p class="picker-hint">태어난 해가 헷갈리면 <b>2027 신년운세</b> 탭에서 출생년도로 찾을 수 있어요.</p>
+      </div>
+
+      <div id="today-result" class="results" hidden></div>
+    </section>
+
+    <!-- ============ 2027 정미년 신년운세 ============ -->
+    <section class="panel" id="panel-y2027" role="tabpanel" hidden>
+      <div class="hero hero-2027">
+        <p class="hero-kicker">2027 정미년 · 붉은 양의 해</p>
+        <h2 class="hero-title">2027년, 내 흐름은?</h2>
+        <p class="hero-sub">띠를 고르거나 태어난 해를 넣으면 <b>2027년 총운·키워드</b>와 <b>12개월 흐름</b>, 가장 좋은 달과 조심할 달을 짚어 드려요.</p>
+      </div>
+
+      <div class="year-form">
+        <label for="birth-year">태어난 해로 찾기</label>
+        <div class="year-input-row">
+          <input id="birth-year" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="예: 1983">
+          <button id="btn-year" class="btn-gold" type="button">보기</button>
+        </div>
+        <p class="hint" id="year-hint">입춘(2월 4일경) 이전 출생은 전년 띠로 계산해 주세요. 음력 생일은 그 해 띠 기준입니다.</p>
+      </div>
+
+      <div class="picker">
+        <p class="picker-label">또는 띠로 바로 고르기</p>
+        <div class="zodiac-grid" id="zodiac-grid-2027"></div>
+      </div>
+
+      <div id="y2027-result" class="results" hidden></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">🔮 운세</p>
+    <p class="footer-note">이 페이지의 모든 운세는 <b>결제·회원가입 없이 무료</b>로 볼 수 있습니다. 오락과 참고를 위한 내용이며, 중요한 결정의 근거로 삼지는 마세요.</p>
+    <p class="footer-note small" id="footer-disclosure"></p>
+    <p class="footer-copy">© 2026 운세 · 매일 업데이트</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
