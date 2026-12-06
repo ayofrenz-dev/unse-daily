@@ -1180,6 +1180,11 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
+
+    if (window.location.hash === '#newyear') {
+      var yTab = document.querySelector('.tab[data-tab="y2027"]');
+      if (yTab) yTab.click();
+    }
   }
 
   /* ---------------------------------------------------------
