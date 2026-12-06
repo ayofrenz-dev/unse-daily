@@ -1255,9 +1255,6 @@
       if (e.key === 'Enter') { e.preventDefault(); handleYear(); }
     });
 
-    var fd = document.getElementById('footer-disclosure');
-    if (fd && CFG.coupang && CFG.coupang.disclosure) fd.textContent = CFG.coupang.disclosure;
-
     bindTabs();
     renderMonetize();
     loadAdsScript();

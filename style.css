@@ -671,6 +671,10 @@ body{
   .shop-tile .t-name{ font-size: 10.5px; }
 }
 
+@media (max-width: 420px){
+  .mn-sub{ display: none; }
+}
+
 @media (prefers-reduced-motion: reduce){
   *{ animation: none !important; transition: none !important; }
 }

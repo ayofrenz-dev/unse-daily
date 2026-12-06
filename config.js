@@ -116,7 +116,7 @@ window.UNSE_CONFIG = {
     main: {
       enabled: true,
       title: '오늘의 인기 개운 아이템',
-      subtitle: '띠를 고르기 전에 먼저 챙기는 프리미엄 행운 아이템',
+      subtitle: '지금 많이 챙기는 프리미엄 행운템',
       allText: '쿠팡에서 확인하기',
       allUrl: '',
       items: [
