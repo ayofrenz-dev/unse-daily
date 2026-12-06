@@ -414,6 +414,18 @@
   /* ---------------------------------------------------------
      광고 슬롯 / 쿠팡 카드
      --------------------------------------------------------- */
+  function escapeHtml(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function shopHref(it) {
+    var link = String((it && it.link) || '').trim();
+    if (link) return link;
+    return 'https://www.coupang.com/np/search?q=' + encodeURIComponent((it && (it.keyword || it.name)) || '개운 아이템');
+  }
+
   function adSlot(which) {
     var A = CFG.adsense || {};
     var custom = which === 'mid' ? A.customMidHtml : A.customBottomHtml;
@@ -439,16 +451,13 @@
     if (!list.length) return '';
 
     var cards = list.slice(0, 3).map(function (it) {
-      var href = (it.link && String(it.link).trim())
-        ? it.link
-        : 'https://www.coupang.com/np/search?q=' + encodeURIComponent(it.keyword || it.name);
-      return '<a class="shop-card" href="' + href + '" target="_blank" rel="noopener sponsored">' +
+      return '<a class="shop-card" href="' + escapeHtml(shopHref(it)) + '" target="_blank" rel="noopener sponsored">' +
         '<div class="shop-thumb">' + (it.emoji || '🎁') + '</div>' +
         '<div class="shop-body">' +
           '<span class="shop-tag">쿠팡 파트너스</span>' +
-          '<strong>' + it.name + '</strong>' +
-          '<p>' + it.desc + '</p>' +
-          '<div class="shop-foot"><span class="price">' + (it.price || '') + '</span>' +
+          '<strong>' + escapeHtml(it.name) + '</strong>' +
+          '<p>' + escapeHtml(it.desc) + '</p>' +
+          '<div class="shop-foot"><span class="price">' + escapeHtml(it.price || '') + '</span>' +
           '<span class="btn-mini">쿠팡에서 확인하기</span></div>' +
         '</div></a>';
     }).join('');
@@ -459,6 +468,108 @@
       '<div class="shop-list">' + cards + '</div>' +
       '<p class="disclosure">' + (C.disclosure || '') + '</p>' +
       '</section>';
+  }
+
+  /* ---------------------------------------------------------
+     메인 수익화 영역 — 오늘의 이슈(뉴스·클릭형 광고)
+     --------------------------------------------------------- */
+  function blockHead(title, sub, chip) {
+    return '<div class="mn-head">' +
+      '<h3 class="mn-title">' + escapeHtml(title) + '</h3>' +
+      (sub ? '<span class="mn-sub">' + escapeHtml(sub) + '</span>' : '') +
+      (chip ? '<span class="mn-chip">' + escapeHtml(chip) + '</span>' : '') +
+      '</div>';
+  }
+
+  function newsCardHTML(it) {
+    var href = String(it.link || '').trim()
+      || ('https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(it.query || it.title || ''));
+    var tone = 'tone-' + (it.tone || 'gold');
+    var thumb = String(it.thumb || '').trim()
+      ? '<img src="' + escapeHtml(it.thumb) + '" alt="" loading="lazy">'
+      : (it.emoji || '📰');
+    return '<a class="news-card" href="' + escapeHtml(href) + '" target="_blank" rel="noopener sponsored">' +
+      '<div class="news-thumb ' + tone + '">' + thumb +
+        (it.badge ? '<span class="news-badge">' + escapeHtml(it.badge) + '</span>' : '') +
+        '<span class="news-ad">AD</span>' +
+      '</div>' +
+      '<div class="news-body">' +
+        '<strong class="news-title">' + escapeHtml(it.title) + '</strong>' +
+        '<span class="news-meta"><span>' + escapeHtml(it.source || '') + '</span>' +
+        '<span>' + escapeHtml(it.time || '') + '</span></span>' +
+      '</div></a>';
+  }
+
+  function newsSection() {
+    var N = CFG.news || {};
+    if (N.enabled === false) return '';
+
+    var items = (N.items || []).filter(function (it) { return it && it.title; });
+    var nativeHtml = String(N.nativeHtml || '').trim();
+    var body = '';
+
+    if (nativeHtml) {
+      body = '<div class="ad-slot ad-live mn-native"><span class="ad-label">AD</span>' + nativeHtml + '</div>';
+    } else if (items.length) {
+      body = '<div class="news-grid">' + items.slice(0, 4).map(newsCardHTML).join('') + '</div>';
+    } else {
+      return '';
+    }
+
+    return '<section class="mn-block news-block">' +
+      blockHead(N.title || '오늘의 이슈', N.subtitle || '', N.adLabel || 'AD · 제휴') +
+      body +
+      '</section>';
+  }
+
+  /* ---------------------------------------------------------
+     메인 수익화 영역 — 쿠팡 파트너스 인기 개운 아이템
+     --------------------------------------------------------- */
+  function mainShopSection() {
+    var C = CFG.coupang || {};
+    var M = C.main || {};
+    if (!C.enabled || M.enabled === false) return '';
+
+    var items = (M.items || []).filter(function (it) { return it && it.name; }).slice(0, 3);
+    if (!items.length) return '';
+
+    var tiles = items.map(function (it) {
+      return '<a class="shop-tile" href="' + escapeHtml(shopHref(it)) + '" target="_blank" rel="noopener sponsored">' +
+        '<span class="t-emoji">' + (it.emoji || '🎁') + '</span>' +
+        '<span class="t-name">' + escapeHtml(it.name) + '</span>' +
+        '<span class="t-price">' + escapeHtml(it.price || '') + '</span>' +
+        '</a>';
+    }).join('');
+
+    var allHref = String(M.allUrl || '').trim() || shopHref(items[0]);
+
+    return '<section class="mn-block shop-block">' +
+      blockHead(M.title || '오늘의 인기 개운 아이템', M.subtitle || '', '쿠팡 파트너스') +
+      '<div class="shop-grid">' + tiles + '</div>' +
+      '<a class="shop-cta" href="' + escapeHtml(allHref) + '" target="_blank" rel="noopener sponsored">' +
+        '🛒 ' + escapeHtml(M.allText || '쿠팡에서 확인하기') +
+      '</a>' +
+      '<p class="disclosure">' + escapeHtml(C.disclosure || '') + '</p>' +
+      '</section>';
+  }
+
+  /* innerHTML로 넣은 <script>는 실행되지 않아서, 광고 스크립트는 다시 만들어 넣습니다. */
+  function mountHTML(el, html) {
+    el.innerHTML = html;
+    Array.prototype.forEach.call(el.querySelectorAll('script'), function (old) {
+      var s = document.createElement('script');
+      Array.prototype.forEach.call(old.attributes, function (a) { s.setAttribute(a.name, a.value); });
+      s.text = old.textContent || '';
+      old.parentNode.replaceChild(s, old);
+    });
+  }
+
+  function renderMonetize() {
+    var holder = document.getElementById('monetize');
+    if (!holder) return;
+    var html = newsSection() + mainShopSection();
+    mountHTML(holder, html);
+    if (html) pushAds(holder);
   }
 
   /* ---------------------------------------------------------
@@ -859,6 +970,7 @@
     if (fd && CFG.coupang && CFG.coupang.disclosure) fd.textContent = CFG.coupang.disclosure;
 
     bindTabs();
+    renderMonetize();
     loadAdsScript();
   }
 
