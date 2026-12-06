@@ -845,6 +845,8 @@
       var b = e.target.closest('.zodiac');
       if (!b) return;
       els.yearInput.value = '';
+      els.yearHint.classList.remove('is-error');
+      els.yearHint.textContent = '입춘(2월 4일경) 이전 출생은 전년 띠로 계산해 주세요. 음력 생일은 그 해 띠 기준입니다.';
       show2027(ZODIACS[Number(b.getAttribute('data-i'))], '');
     });
 
