@@ -624,7 +624,8 @@
     var C = CFG.coupang || {};
     var P = (C.picks || {})[kind] || [];
     if (!C.enabled || !P.length) return '';
-    var it = P[z.i % P.length];
+    var offs = { total: 0, money: 1, work: 2, love: 3 };
+    var it = P[(z.i + (offs[kind] || 0)) % P.length];
     return '<div class="pick-wrap">' +
       '<p class="pick-label"><span>AD</span>' + escapeHtml(caption || '이어서 챙겨 보세요') + '</p>' +
       '<a class="pick-card" href="' + escapeHtml(shopHref(it)) + '" target="_blank" rel="noopener sponsored">' +
@@ -912,7 +913,7 @@
       return '<div class="quarter is-' + b + '">' +
         '<div class="q-top"><b>' + names[i] + '</b><span>' + (i * 3 + 1) + '~' + (i * 3 + 3) + '월</span>' +
           '<em>' + tag + '</em><strong>' + score + '</strong></div>' +
-        '<p>' + dayPick('q' + i + '|' + z.i, QUARTER[b]) + '</p></div>';
+        '<p>' + QUARTER[b][i % QUARTER[b].length] + '</p></div>';
     }).join('');
     return '<div class="quarters">' + cells + '</div>';
   }
