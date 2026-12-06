@@ -73,7 +73,10 @@ window.UNSE_CONFIG = {
         title: '환절기 면역력 지키는 하루 10분 습관 5가지',
         source: '생활 꿀팁', time: '4시간 전',
         query: '환절기 면역력 관리', link: ''
-      },
+      }
+    ],
+    /* 운세 풀이 사이사이에 들어가는 뉴스·클릭형 카드 */
+    inline: [
       {
         badge: '이슈', emoji: '📈', tone: 'violet',
         title: '연말정산 미리보기, 지금 챙겨야 할 공제 3가지',
@@ -85,6 +88,12 @@ window.UNSE_CONFIG = {
         title: '행운의 색·숫자, 오늘의 기운을 채우는 법',
         source: '운세 데일리', time: '8시간 전',
         query: '행운의 색 행운의 숫자', link: ''
+      },
+      {
+        badge: '건강', emoji: '🫖', tone: 'mint',
+        title: '찬 바람에 굳은 몸, 5분 스트레칭으로 푸는 법',
+        source: '생활 꿀팁', time: '10시간 전',
+        query: '겨울 스트레칭', link: ''
       }
     ]
   },
@@ -114,6 +123,28 @@ window.UNSE_CONFIG = {
         { emoji: '🤖', name: '물걸레 로봇청소기', desc: '집안의 기운을 정리하는', price: '399,000원', keyword: '물걸레 로봇청소기', link: '' },
         { emoji: '☕', name: '전자동 에스프레소 머신', desc: '하루의 시작을 올리는', price: '289,000원', keyword: '전자동 에스프레소 머신', link: '' },
         { emoji: '⌚', name: '스마트워치 GPS', desc: '시간과 기회를 쥐는', price: '329,000원', keyword: '스마트워치 GPS', link: '' }
+      ]
+    },
+
+    /* 운세 풀이 사이사이 문맥 카드 (모두 단가 10만 원 이상) --
+       total: 총운 풀이 뒤 / money: 재물운 뒤 / work: 일·건강운 뒤 / love: 연애·관계 뒤
+       해당 자리에 맞는 상품 하나가 골라져 나옵니다. 여러 개 넣으면 띠마다 바뀝니다. */
+    picks: {
+      total: [
+        { emoji: '💍', name: '14K 금 목걸이', desc: '오늘의 총운을 받쳐 주는 금(金) 기운', price: '490,000원', keyword: '14K 금 목걸이', link: '' },
+        { emoji: '⌚', name: '스마트워치 GPS', desc: '흐름을 놓치지 않는 시간 관리', price: '329,000원', keyword: '스마트워치 GPS', link: '' }
+      ],
+      money: [
+        { emoji: '💍', name: '14K 금 목걸이', desc: '재물의 결을 다듬는 금 기운', price: '490,000원', keyword: '14K 금 목걸이', link: '' },
+        { emoji: '⌚', name: '메탈 손목시계 (프리미엄)', desc: '쥐는 시간이 곧 기회', price: '259,000원', keyword: '메탈 손목시계', link: '' }
+      ],
+      work: [
+        { emoji: '🌀', name: '프리미엄 공기청정기', desc: '집중이 필요한 날, 공기를 먼저 바꿔 보세요', price: '349,000원', keyword: '공기청정기 프리미엄', link: '' },
+        { emoji: '👣', name: '발마사지기 (온열)', desc: '하루의 피로를 발끝부터 푸는', price: '179,000원', keyword: '발마사지기 온열', link: '' }
+      ],
+      love: [
+        { emoji: '🛏️', name: '프리미엄 모달 침구 세트', desc: '관계의 온도를 올리는 잠자리', price: '219,000원', keyword: '모달 침구 세트', link: '' },
+        { emoji: '🥂', name: '와인 셀렉션 12병 세트', desc: '사람을 부르는 자리의 기본', price: '129,000원', keyword: '와인 12병 세트', link: '' }
       ]
     },
 

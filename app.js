@@ -204,6 +204,186 @@
     '기분 풀린 김에 큰 지출 결심하기'
   ];
 
+  /* ---------------------------------------------------------
+     오늘의 운세 — 문단 풀이용 문장 풀
+     --------------------------------------------------------- */
+  var DAY = {
+    high: {
+      morning: [
+        '오전에는 일이 생각보다 빨리 풀립니다. 미뤄 둔 연락이나 결재를 열 시 전에 먼저 꺼내면 답도 그만큼 빨리 옵니다.',
+        '아침에 잡은 우선순위가 하루 전체를 끌고 갑니다. 무거운 일 하나를 오전에 끝내 두면 오후가 가볍습니다.',
+        '오전의 집중력이 좋은 날입니다. 판단이 필요한 일은 점심 전에 정리해 두세요.'
+      ],
+      afternoon: [
+        '오후에는 사람을 만나는 자리가 힘을 실어 줍니다. 말을 아끼기보다 먼저 꺼내는 쪽이 유리합니다.',
+        '점심 이후 흐름이 더 밝습니다. 미뤄 둔 제안이나 부탁은 두 시에서 네 시 사이가 좋습니다.',
+        '오후에는 예상보다 반가운 소식이 들어올 수 있습니다. 확인을 미루지 마세요.'
+      ],
+      people: [
+        '사람 사이에서는 내가 먼저 웃는 쪽이 이깁니다. 오늘 건넨 한마디가 다음 주의 관계를 바꿉니다.',
+        '도움을 청해도 흠이 되지 않는 날입니다. 혼자 감당하지 말고 한 번 기대 보세요.',
+        '오래 연락하지 못한 사람에게서 소식이 올 수 있습니다. 답장을 오늘 안에 보내면 일이 풀립니다.'
+      ],
+      money: [
+        '돈은 들어오는 것보다 새는 곳을 막는 쪽이 오늘은 이득입니다. 구독과 자동결제를 한 번만 훑어보세요.',
+        '큰 지출보다 작은 결제가 쌓이기 쉬운 날입니다. 장바구니는 하루만 묵혀 두세요.',
+        '재물운이 받쳐 주는 날이지만 들뜬 김에 큰 결정을 겹치지는 마세요. 비교하고 사면 손해가 없습니다.'
+      ],
+      mind: [
+        '기세가 좋은 날일수록 저녁에 한 번 쉬어 가세요. 그 여유가 내일까지 이어집니다.',
+        '좋은 흐름은 나눌수록 오래갑니다. 고맙다는 말 한마디를 아끼지 마세요.',
+        '오늘 결정한 일과 약속은 적어 두세요. 기록해 둔 사람이 다음에 그대로 씁니다.'
+      ]
+    },
+    mid: {
+      morning: [
+        '오전은 무난합니다. 크게 벌이기보다 해야 할 일을 순서대로 처리하면 하루가 편안합니다.',
+        '아침에 몸이 무겁다면 가장 쉬운 일부터 시작하세요. 손을 움직이면 흐름이 따라옵니다.',
+        '오전에는 정보를 모으는 쪽이 좋습니다. 결정은 점심 이후로 미뤄도 늦지 않습니다.'
+      ],
+      afternoon: [
+        '오후에 흐름이 조금 풀립니다. 오전에 막혔던 일을 다시 꺼내 보세요.',
+        '점심 이후에는 속도보다 방향을 보세요. 급히 정한 일은 한 번 더 확인하는 편이 좋습니다.',
+        '오후 두 시 이후 작은 성취가 하나 생깁니다. 그 하나로 하루를 마무리하면 충분합니다.'
+      ],
+      people: [
+        '관계는 잔잔합니다. 오래된 인연에게 안부를 전하면 생각보다 큰 힘이 됩니다.',
+        '말의 순서만 한 번 생각하고 꺼내면 오해가 없습니다.',
+        '누군가의 부탁을 들어주되, 내 일정까지 내주지는 마세요.'
+      ],
+      money: [
+        '수입과 지출이 비슷한 날입니다. 새는 돈을 막는 데만 집중하면 충분합니다.',
+        '값을 묻고 비교하는 일이 오늘은 손해를 막아 줍니다. 급한 결제는 하루 미뤄 보세요.',
+        '작은 이익이 눈에 들어오는 날입니다. 대신 크게 거는 것은 피하세요.'
+      ],
+      mind: [
+        '조급해하지 않으면 충분히 좋은 하루입니다. 오늘 한 가지만 제대로 해 두세요.',
+        '평소의 리듬을 지키는 것이 오늘의 정답입니다. 무리한 추가 일정은 넣지 마세요.',
+        '잠들기 전에 오늘 고마웠던 일 하나를 적어 보세요. 내일의 기분이 달라집니다.'
+      ]
+    },
+    low: {
+      morning: [
+        '오전에는 일이 조금 느리게 움직입니다. 서두르면 두 번 일하게 되니 순서를 먼저 적어 두세요.',
+        '아침부터 변수가 생길 수 있습니다. 중요한 약속은 시간을 넉넉히 잡으세요.',
+        '오전의 판단은 한 번 더 확인하세요. 확인 하나가 오후를 지켜 줍니다.'
+      ],
+      afternoon: [
+        '오후에 흐름이 조금 가라앉습니다. 큰 결정은 내일로 미뤄도 늦지 않습니다.',
+        '점심 이후에는 말이 길어지기 쉽습니다. 핵심만 남기고 마무리하세요.',
+        '오후에는 예상 밖의 지출이나 일정 변경이 생길 수 있습니다. 여유를 남겨 두세요.'
+      ],
+      people: [
+        '말 한마디로 오해가 생기기 쉬운 날입니다. 감정이 올라오면 대답을 미루세요.',
+        '남의 일에 먼저 나서면 내 일이 밀립니다. 오늘은 내 몫부터 챙기세요.',
+        '가까운 사람의 기분을 살피되, 모든 걸 떠안지는 마세요.'
+      ],
+      money: [
+        '예상 밖 지출이 생기기 쉬운 날입니다. 큰 결제는 한 번 더 확인하세요.',
+        '돈이 새는 자리는 대개 작은 습관입니다. 오늘은 자동결제만 점검해도 충분합니다.',
+        '기분이 가라앉을 때 결제하지 마세요. 장바구니에만 담아 두면 대부분 지워집니다.'
+      ],
+      mind: [
+        '오늘은 지키는 쪽이 이깁니다. 무리하지 않는 것이 가장 좋은 선택입니다.',
+        '기분이 무거우면 일찍 쉬세요. 내일의 판단이 훨씬 정확해집니다.',
+        '혼자 삭이지 말고 가까운 사람에게 짧게라도 말해 보세요.'
+      ]
+    }
+  };
+
+  /* 재물운·연애운·일/건강운 상세 풀이 */
+  var CAT = {
+    money: {
+      high: [
+        '재물의 흐름이 분명합니다. 들어오는 돈보다 새는 돈을 먼저 막으면 남는 것이 눈에 보입니다.',
+        '정산과 협상에 유리한 날입니다. 미뤄 둔 정리 하나를 오늘 끝내면 다음 주가 가볍습니다.',
+        '작은 이익이 크게 보이는 날입니다. 값을 비교하고 사면 만족도가 높습니다.'
+      ],
+      mid: [
+        '수입과 지출이 비슷합니다. 오늘은 버는 일보다 지키는 일에 힘을 쓰세요.',
+        '값을 묻고 비교하는 것만으로도 손해를 막을 수 있습니다. 급한 결제는 하루 미루세요.',
+        '재물운은 잔잔합니다. 저축 비율을 조금만 올려도 한 달이 달라집니다.'
+      ],
+      low: [
+        '예상 밖 지출이 생기기 쉬운 날입니다. 큰 결제는 한 번 더 확인하고 미루세요.',
+        '돈이 새는 자리는 대개 작은 습관입니다. 자동결제와 구독을 오늘 점검하세요.',
+        '기분에 기대어 결제하지 마세요. 장바구니에 담아 두면 대부분 지워집니다.'
+      ]
+    },
+    love: {
+      high: [
+        '사람 사이의 온도가 올라가는 날입니다. 먼저 건네는 한마디가 분위기를 바꿉니다.',
+        '표현을 아끼지 않아도 좋은 날입니다. 다만 상대의 속도는 한 번 살펴보세요.',
+        '오래된 인연에서 반가운 소식이 올 수 있습니다. 답장을 미루지 마세요.'
+      ],
+      mid: [
+        '관계는 잔잔합니다. 오래된 인연을 챙기면 마음이 편안해집니다.',
+        '솔직함이 통하는 날입니다. 말의 순서만 한 번 생각하고 꺼내세요.',
+        '가까운 사람의 안부를 묻는 것이 오늘의 가장 좋은 투자입니다.'
+      ],
+      low: [
+        '말 한마디로 오해가 생기기 쉬운 날입니다. 감정이 올라오면 대답을 미루세요.',
+        '상대의 기분을 살피되, 모든 걸 떠안지는 마세요.',
+        '중요한 대화는 오늘 피하고 내일로 미루는 편이 좋습니다.'
+      ]
+    },
+    work: {
+      high: [
+        '업무에서는 정리와 보고가 잘 먹히는 날입니다. 어려운 일부터 손에 잡으면 빨리 풀립니다.',
+        '회의나 대화에서 내 의견이 받아들여지기 쉽습니다. 준비한 안을 먼저 꺼내세요.',
+        '집중력이 올라가는 날입니다. 미뤄 둔 확인 업무를 처리하면 다음 주가 가벼워집니다.'
+      ],
+      mid: [
+        '일은 평소대로 흘러갑니다. 새로운 시도보다 마무리에 힘을 쓰세요.',
+        '속도보다 정확함이 필요한 날입니다. 보내기 전에 한 번만 더 확인하세요.',
+        '몸이 보내는 신호를 무시하지 마세요. 짧은 스트레칭이 집중을 지켜 줍니다.'
+      ],
+      low: [
+        '일이 조금 밀릴 수 있습니다. 우선순위를 하나만 남기고 나머지는 내일로 넘기세요.',
+        '피곤한 상태의 결정은 대개 틀립니다. 중요한 판단은 하루 미루세요.',
+        '몸을 아끼는 것이 오늘의 성과입니다. 짧게라도 쉬어 가세요.'
+      ]
+    }
+  };
+
+  /* 2027 상·하반기 흐름 */
+  var HALF = {
+    high: [
+      '힘이 실리는 구간입니다. 미뤄 둔 계획을 실제로 옮기기 좋으니 한 가지를 골라 밀고 나가세요.',
+      '기회가 여러 번 지나갑니다. 하나를 붙잡아 끝까지 가면 다음 구간이 훨씬 편해집니다.',
+      '사람이 따라오는 흐름입니다. 혼자 하려는 마음을 내려놓으면 결과가 커집니다.'
+    ],
+    mid: [
+      '잔잔하게 지나가는 구간입니다. 크게 벌이기보다 쌓아 두는 쪽이 남습니다.',
+      '속도는 느리지만 방향은 맞습니다. 꾸준함 하나면 충분합니다.',
+      '작은 일을 여러 번 처리하는 편이 유리합니다. 큰 결정은 서두르지 마세요.'
+    ],
+    low: [
+      '힘이 빠지는 구간입니다. 무리한 확장보다 체력과 돈을 지키는 데 집중하세요.',
+      '변수가 생기기 쉬운 때입니다. 중요한 계약은 조건을 한 번 더 확인하세요.',
+      '쉬어 가도 손해가 아닙니다. 정비해 둔 것이 다음 구간에서 쓰입니다.'
+    ]
+  };
+
+  /* 2027 분기별 조언 */
+  var QUARTER = {
+    high: [
+      '분기 전체가 순조롭습니다. 새로 시작하는 일은 이 안에서 시작하세요.',
+      '밀고 나가도 되는 구간입니다. 미뤄 둔 제안을 꺼내 보세요.',
+      '성과가 눈에 보이는 시기입니다. 기록으로 남겨 두면 다음 협상에 쓰입니다.'
+    ],
+    mid: [
+      '무난하게 흐르는 구간입니다. 하던 일을 끝내는 데 집중하세요.',
+      '방향은 맞습니다. 속도를 조금 낮춰도 괜찮습니다.',
+      '작은 정리와 점검이 필요한 시기입니다. 미뤄 둔 확인을 처리하세요.'
+    ],
+    low: [
+      '조건을 확인하고 움직이는 게 좋은 구간입니다. 큰 결정은 미루세요.',
+      '체력과 돈을 지키는 데 힘을 쓰세요. 확장은 다음으로 미뤄도 됩니다.',
+      '변수가 생기기 쉬운 시기입니다. 약속은 여유 있게 잡으세요.'
+    ]
+  };
+
   var COLORS = [
     { name: '골드', hex: '#e6c675' },
     { name: '아이보리', hex: '#f2ece0' },
@@ -426,7 +606,60 @@
     return 'https://www.coupang.com/np/search?q=' + encodeURIComponent((it && (it.keyword || it.name)) || '개운 아이템');
   }
 
+  /* 날짜·띠 기준으로 같은 문장이 계속 나오게 고르기 */
+  function dayPick(key, arr) {
+    if (!arr || !arr.length) return '';
+    var r = seeded(hash32('unse|dayline|' + TODAY.key + '|' + key));
+    return arr[Math.floor(r() * arr.length) % arr.length];
+  }
+
+  function totalLine(total) {
+    if (total >= 80) return '총운 ' + total + '점, 열에 아홉은 내 편인 하루입니다.';
+    if (total >= 62) return '총운 ' + total + '점, 무난하게 흐르는 하루입니다.';
+    return '총운 ' + total + '점, 힘을 아껴야 하는 하루입니다.';
+  }
+
+  /*문맥 카드 — 쿠팡 파트너스 고단가 아이템 1개 */
+  function pickCard(z, kind, caption) {
+    var C = CFG.coupang || {};
+    var P = (C.picks || {})[kind] || [];
+    if (!C.enabled || !P.length) return '';
+    var it = P[z.i % P.length];
+    return '<div class="pick-wrap">' +
+      '<p class="pick-label"><span>AD</span>' + escapeHtml(caption || '이어서 챙겨 보세요') + '</p>' +
+      '<a class="pick-card" href="' + escapeHtml(shopHref(it)) + '" target="_blank" rel="noopener sponsored">' +
+        '<span class="pick-emoji">' + (it.emoji || '🎁') + '</span>' +
+        '<span class="pick-body">' +
+          '<strong>' + escapeHtml(it.name) + '</strong>' +
+          '<span class="pick-desc">' + escapeHtml(it.desc || '쿠팡 파트너스 추천') + '</span>' +
+        '</span>' +
+        '<span class="pick-right"><b>' + escapeHtml(it.price || '') + '</b>' +
+        '<span class="pick-btn">보기</span></span>' +
+      '</a></div>';
+  }
+
+  /* 본문 사이 뉴스·클릭형 카드 1개 */
+  function newsInline(z, idx) {
+    var N = CFG.news || {};
+    if (N.enabled === false) return '';
+    var list = N.inline || [];
+    if (!list.length) return '';
+    var it = list[(idx + z.i) % list.length];
+    var href = String(it.link || '').trim()
+      || ('https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(it.query || it.title || ''));
+    return '<a class="news-inline" href="' + escapeHtml(href) + '" target="_blank" rel="noopener sponsored">' +
+      '<span class="ni-thumb tone-' + (it.tone || 'gold') + '">' + (it.emoji || '📰') + '</span>' +
+      '<span class="ni-body">' +
+        '<span class="ni-tag">AD · ' + escapeHtml(it.badge || '소식') + '</span>' +
+        '<strong>' + escapeHtml(it.title) + '</strong>' +
+        '<span class="ni-meta">' + escapeHtml(it.source || '') + ' · ' + escapeHtml(it.time || '') + '</span>' +
+      '</span>' +
+      '<span class="ni-go">›</span></a>';
+  }
+
   function adSlot(which) {
+    /* 광고 자리는 모두 쿠팡 파트너스·뉴스 카드로 채웠습니다.
+       애드센스/배너를 직접 넣은 경우에만 그 자리에 나옵니다. */
     var A = CFG.adsense || {};
     var custom = which === 'mid' ? A.customMidHtml : A.customBottomHtml;
 
@@ -439,9 +672,7 @@
         '<ins class="adsbygoogle" style="display:block" data-ad-client="' + A.client + '"' +
         ' data-ad-slot="' + slot + '" data-ad-format="auto" data-full-width-responsive="true"></ins></div>';
     }
-    return '<div class="ad-slot ad-preview"><span class="ad-label">AD</span>' +
-      '<p>광고 영역 (미리보기)</p>' +
-      '<span class="ad-note">config.js에 애드센스 코드나 배너 HTML을 넣으면 여기에 광고가 나옵니다</span></div>';
+    return '';
   }
 
   function coupangSection(z) {
@@ -606,8 +837,24 @@
       '</div>';
   }
 
+  function statHTML(label, value, cat, z) {
+    var b = bandOf(value);
+    return '<div class="stat">' +
+      barHTML(label, value) +
+      '<p class="stat-note">' + dayPick(cat + '|' + z.i, CAT[cat][b]) + '</p>' +
+      '</div>';
+  }
+
   function todayHTML(f) {
     var z = f.z;
+    var D = DAY[f.band];
+    var paras = [
+      dayPick('open|' + z.i, OPEN[f.band]) + ' ' + totalLine(f.total),
+      dayPick('am|' + z.i, D.morning) + ' ' + dayPick('pm|' + z.i, D.afternoon),
+      dayPick('pp|' + z.i, D.people) + ' ' + dayPick('mn|' + z.i, D.money),
+      dayPick('md|' + z.i, D.mind)
+    ];
+
     return '<article class="card">' +
         '<div class="result-head">' +
           '<div class="zodiac-badge">' + z.emoji + '</div>' +
@@ -618,20 +865,23 @@
           ringHTML(f.total, '총운') +
         '</div>' +
         '<div class="chips">' + f.kws.map(function (k) { return '<span class="chip">#' + k + '</span>'; }).join('') + '</div>' +
-        '<p class="summary">' + f.summary + '</p>' +
+
+        '<div class="prose">' + paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
+        pickCard(z, 'total', '오늘의 기운을 받쳐 줄 아이템') +
 
         '<p class="section-label">오늘의 점수</p>' +
-        '<div class="bars">' +
-          barHTML('재물운', f.money) +
-          barHTML('연애운', f.love) +
-          barHTML('일·건강운', f.work) +
-        '</div>' +
+        '<div class="bars">' + statHTML('재물운', f.money, 'money', z) + '</div>' +
+        pickCard(z, 'money', '재물운을 채우는 아이템') +
+        '<div class="bars">' + statHTML('연애운', f.love, 'love', z) + '</div>' +
+        '<div class="bars">' + statHTML('일·건강운', f.work, 'work', z) + '</div>' +
+        pickCard(z, 'work', '컨디션을 지켜 줄 아이템') +
 
         '<p class="section-label">오늘의 한 수</p>' +
         '<div class="moves">' +
           '<div class="move do"><span class="move-tag">할 것</span><p>' + f.doIt + '</p></div>' +
           '<div class="move dont"><span class="move-tag">피할 것</span><p>' + f.dontIt + '</p></div>' +
         '</div>' +
+        newsInline(z, 0) +
 
         '<p class="section-label">행운의 열쇠</p>' +
         '<div class="lucky-row">' +
@@ -639,17 +889,51 @@
           '<div class="lucky-item"><span class="lucky-label">행운의 숫자</span><span class="lucky-value">' + f.num + '</span></div>' +
           '<div class="lucky-item"><span class="lucky-label">행운의 시간</span><span class="lucky-value">' + f.time + '</span></div>' +
         '</div>' +
+        newsInline(z, 1) +
       '</article>' +
-      adSlot('mid') +
       coupangSection(z) +
       '<p class="section-label">다른 띠도 궁금하다면</p>' +
       '<p class="picker-hint" style="margin-top:-4px">위에서 띠를 다시 고르면 바로 바뀝니다. 같은 날 같은 띠는 항상 같은 결과가 나와요.</p>' +
-      actionsHTML('today') +
-      adSlot('bottom');
+      actionsHTML('today');
+  }
+
+  function avg(arr) {
+    var s = 0;
+    for (var i = 0; i < arr.length; i++) s += arr[i];
+    return Math.round(s / arr.length);
+  }
+
+  function quarterHTML(f, z) {
+    var names = ['1분기', '2분기', '3분기', '4분기'];
+    var cells = [0, 1, 2, 3].map(function (i) {
+      var score = avg(f.months.slice(i * 3, i * 3 + 3));
+      var b = bandOf(score);
+      var tag = b === 'high' ? '힘 실림' : (b === 'mid' ? '무난' : '숨 고르기');
+      return '<div class="quarter is-' + b + '">' +
+        '<div class="q-top"><b>' + names[i] + '</b><span>' + (i * 3 + 1) + '~' + (i * 3 + 3) + '월</span>' +
+          '<em>' + tag + '</em><strong>' + score + '</strong></div>' +
+        '<p>' + dayPick('q' + i + '|' + z.i, QUARTER[b]) + '</p></div>';
+    }).join('');
+    return '<div class="quarters">' + cells + '</div>';
   }
 
   function y2027HTML(f) {
     var z = f.z;
+    var h1 = avg(f.months.slice(0, 6));
+    var h2 = avg(f.months.slice(6, 12));
+    var b1 = bandOf(h1), b2 = bandOf(h2);
+    var word = { high: '힘이 실리는', mid: '잔잔한', low: '조금 버거운' };
+
+    var paras = [
+      z.summary + ' 총운 ' + f.total + '점, 12개월 흐름까지 짚어 보았습니다.',
+      '<b>상반기(1~6월)</b>는 평균 ' + h1 + '점으로 ' + word[b1] + ' 구간입니다. ' +
+        dayPick('h1|' + z.i, HALF[b1]) + ' 가장 좋은 달은 <b>' + (f.bestIdx + 1) + '월</b>입니다.',
+      '<b>하반기(7~12월)</b>는 평균 ' + h2 + '점, ' + word[b2] + ' 흐름입니다. ' +
+        dayPick('h2|' + z.i, HALF[b2]) + ' 상반기에 벌인 일을 여기서 마무리하면 남는 것이 많습니다.',
+      '<b>귀인과 주의</b> — ' + z.hints[1] + ' ' + z.hints[3] + ' 특히 <b>' + (f.worstIdx + 1) +
+        '월</b>은 큰 결정을 하루 미루는 편이 좋습니다. 조급해지지 않으면 2027년은 충분히 좋은 해입니다.'
+    ];
+
     var chart = f.items.map(function (it) {
       var cls = 'col' + (it.isBest ? ' is-best' : '') + (it.isCaution ? ' is-caution' : '');
       var h = clamp(Math.round((it.score - 40) * 1.55), 8, 96);
@@ -677,7 +961,13 @@
           ringHTML(f.total, '총운') +
         '</div>' +
         '<div class="chips">' + z.kw.map(function (k) { return '<span class="chip">#' + k + '</span>'; }).join('') + '</div>' +
-        '<p class="summary">' + z.summary + '</p>' +
+
+        '<div class="prose">' + paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
+        pickCard(z, 'total', '2027년을 받쳐 줄 아이템') +
+
+        '<p class="section-label">분기별 흐름</p>' +
+        quarterHTML(f, z) +
+        newsInline(z, 1) +
 
         '<p class="section-label">월별 흐름</p>' +
         '<div class="chart">' + chart + '</div>' +
@@ -693,10 +983,8 @@
 
         '<div class="year-oneline" style="margin-top:16px">🔮 <b>2027년 한 마디</b><br>' + z.oneLine + '</div>' +
       '</article>' +
-      adSlot('mid') +
       coupangSection(z) +
-      actionsHTML('y2027') +
-      adSlot('bottom');
+      actionsHTML('y2027');
   }
 
   /* ---------------------------------------------------------
