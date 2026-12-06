@@ -403,6 +403,36 @@ body{
 }
 .year-oneline b{ color: var(--gold-bright); }
 
+/* ---------- 안내 카드 / 설명 ---------- */
+.facts{
+  display: grid; gap: 8px; margin-top: 22px;
+}
+.fact{
+  display: grid; grid-template-columns: 30px 1fr; grid-template-rows: auto auto;
+  column-gap: 10px; align-items: center;
+  padding: 11px 13px; border-radius: 14px;
+  background: rgba(255, 255, 255, .022);
+  border: 1px solid var(--line-soft);
+}
+.fact > span{ grid-row: 1 / span 2; font-size: 17px; text-align: center; }
+.fact b{ font-size: 12.5px; font-weight: 800; color: #e6e1d4; }
+.fact p{ margin: 1px 0 0; font-size: 11px; color: var(--muted-2); line-height: 1.5; }
+
+.about{
+  margin-top: 20px; padding: 14px 15px; border-radius: 16px;
+  background: linear-gradient(180deg, var(--card-2), var(--card));
+  border: 1px solid var(--line);
+}
+.about summary{
+  cursor: pointer; font-size: 12.5px; font-weight: 800; color: var(--gold);
+  list-style: none;
+}
+.about summary::-webkit-details-marker{ display: none; }
+.about summary::after{ content: ' ＋'; color: var(--gold-deep); }
+.about[open] summary::after{ content: ' －'; }
+.about p{ margin: 10px 0 0; font-size: 12px; line-height: 1.75; color: var(--muted); }
+.about p b{ color: #ddd7c8; }
+
 /* ---------- 푸터 ---------- */
 .site-footer{
   margin-top: 36px; padding-top: 20px;
