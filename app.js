@@ -913,7 +913,7 @@
       return '<div class="quarter is-' + b + '">' +
         '<div class="q-top"><b>' + names[i] + '</b><span>' + (i * 3 + 1) + '~' + (i * 3 + 3) + '월</span>' +
           '<em>' + tag + '</em><strong>' + score + '</strong></div>' +
-        '<p>' + QUARTER[b][i % QUARTER[b].length] + '</p></div>';
+        '<p>' + QUARTER[b][Math.min(i, QUARTER[b].length - 1)] + '</p></div>';
     }).join('');
     return '<div class="quarters">' + cells + '</div>';
   }
