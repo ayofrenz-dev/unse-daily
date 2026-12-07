@@ -828,3 +828,4 @@ body{
 .year-detail p{ margin: 6px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
 .year-detail p b{ color: #e8e3d6; }
 .year-detail .yd-age{ margin-top: 0; font-size: 12px; color: var(--muted-2); }
+.pick-group .pick-card + .pick-card{ margin-top: 8px; }

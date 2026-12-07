@@ -714,16 +714,24 @@
     if (!C.enabled || !P.length) return '';
     var offs = { total: 0, money: 1, work: 2, love: 3 };
     var it = P[(z.i + (offs[kind] || 0)) % P.length];
-    return '<div class="pick-wrap">' +
-      '<p class="pick-label"><span>AD</span>' + escapeHtml(caption || '이어서 챙겨 보세요') + '</p>' +
-      '<a class="pick-card" href="' + escapeHtml(shopHref(it)) + '" target="_blank" rel="noopener sponsored">' +
+    var card = '<a class="pick-card" href="' + escapeHtml(shopHref(it)) + '" target="_blank" rel="noopener sponsored">' +
         thumbHTML(it, 'pick-thumb') +
         '<span class="pick-body">' +
           '<strong>' + escapeHtml(it.name) + '</strong>' +
           (it.reason ? '<span class="pick-reason">' + escapeHtml(it.reason) + '</span>' : '') +
         '</span>' +
-        '<span class="pick-right"><span class="pick-btn">보기</span></span>' +
-      '</a></div>';
+      '</a>';
+    if (caption === false) return card;
+    return '<div class="pick-wrap">' +
+      '<p class="pick-label"><span>AD</span>' + escapeHtml(caption || '이어서 챙겨 보세요') + '</p>' + card + '</div>';
+  }
+
+  /* 여러 개운 아이템을 한 묶음으로 */
+  function pickGroup(z, kinds, caption) {
+    var cards = kinds.map(function (k) { return pickCard(z, k, false); }).join('');
+    if (!cards) return '';
+    return '<div class="pick-wrap pick-group">' +
+      '<p class="pick-label"><span>AD</span>' + escapeHtml(caption) + '</p>' + cards + '</div>';
   }
 
   /* 본문 사이 뉴스·클릭형 카드 1개 */
@@ -971,14 +979,12 @@
         '<div class="chips">' + f.kws.map(function (k) { return '<span class="chip">#' + k + '</span>'; }).join('') + '</div>' +
 
         '<div class="prose">' + paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
-        pickCard(z, 'total', '오늘의 기운을 받쳐 줄 아이템') +
+        pickGroup(z, ['total', 'money', 'work'], '오늘의 기운을 받쳐 줄 아이템') +
 
         '<p class="section-label">오늘의 점수</p>' +
         '<div class="bars">' + statHTML('재물운', f.money, 'money', z) + '</div>' +
-        pickCard(z, 'money', '재물운을 채우는 아이템') +
         '<div class="bars">' + statHTML('연애운', f.love, 'love', z) + '</div>' +
         '<div class="bars">' + statHTML('일·건강운', f.work, 'work', z) + '</div>' +
-        pickCard(z, 'work', '컨디션을 지켜 줄 아이템') +
 
         '<p class="section-label">오늘의 한 수</p>' +
         '<div class="moves">' +
