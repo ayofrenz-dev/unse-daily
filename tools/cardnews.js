@@ -1,11 +1,12 @@
-/* 오늘의 띠별 운세 카드뉴스 (인스타·페이스북 4:5, 1080×1350, 9장)
+/* 오늘의 띠별 운세 카드뉴스 (인스타·페이스북 4:5, 1080×1350, 15장)
    사용: node tools/cardnews.js 2026-12-08      (날짜를 비우면 내일, KST)
-   결과: cardnews/2026-12-08/01.jpg ~ 09.jpg, caption_instagram.txt, caption_facebook.txt, index.html
+   결과: cardnews/2026-12-08/01.jpg ~ 15.jpg, caption_instagram.txt, caption_facebook.txt, index.html
 
-   구성: 1 표지(일진) → 2 오늘은 어떤 날 → 3~8 띠별 운세(2띠씩) → 9 신년운세·궁합 안내
+   구성: 1 표지 → 2 오늘은 어떤 날 + 띠 순위(1~12위) → 3~14 띠별 운세(1장에 1띠) → 15 신년운세·궁합 안내
    - 띠별 총운·행운의 색·할 일은 사이트(app.js)와 같은 계산이라 카드와 사이트가 항상 일치합니다.
-   - tools/art/ 에 그림을 넣으면 상단 그림으로 씁니다 (없으면 자동으로 그린 산수 그림):
-       cover.jpg (표지, 1080×800) · day.jpg (2장, 1080×380) · pair1.jpg ~ pair6.jpg (1080×300, 쥐·소 / 호랑이·토끼 …) · cta.jpg (1080×250)
+   - 그림: tools/art/cover.jpg (표지 1080×1350, 아래쪽 날짜 칸은 매일 새로 씀)
+           tools/art/zodiac/00.jpg ~ 11.jpg (띠별 상단 배너 3:1, 쥐=00 … 돼지=11)
+   - 글자는 인스타 안전지대(위 110 · 아래 130 · 양옆 70px) 안에 둡니다.
 */
 const fs = require('fs');
 const path = require('path');
@@ -21,7 +22,7 @@ function nextDayKST() {
   return new Date(Date.now() + 9 * 3600e3 + 24 * 3600e3).toISOString().slice(0, 10);
 }
 const DATE = /^\d{4}-\d{2}-\d{2}$/.test(process.argv[2] || '') ? process.argv[2] : nextDayKST();
-const OUT = path.join(ROOT, 'cardnews', DATE);
+const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(ROOT, 'cardnews', DATE);
 
 /* ---------------- 간지(干支) 계산 ---------------- */
 const STEM = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
@@ -142,49 +143,31 @@ function zodiacText(f, g) {
   return { head, body, tips };
 }
 
-/* ---------------- 그림 (tools/art 가 없을 때 자동 산수화) ---------------- */
-const ART = path.join(__dirname, 'art');
-const artImg = (name) => (fs.existsSync(path.join(ART, name)) ? 'file://' + path.join(ART, name) : '');
-const EL_COL = { 목: '#4f7a4a', 화: '#a8452f', 토: '#a07c3a', 금: '#6d6f73', 수: '#2f4f7a' };
+/* ---------------- 디자인: 노란 크레용 스티커 ---------------- */
+const ZART = (i) => 'file://' + path.join(__dirname, 'art', 'zodiac', String(i).padStart(2, '0') + '.jpg');
+const ZFACE = (i) => 'file://' + path.join(__dirname, 'art', 'zodiac', 'face_' + String(i).padStart(2, '0') + '.jpg'); // 표지에서 잘라 낸 얼굴
+const INK = '#3d2b1f', YEL = '#fcde7f', CREAM = '#fffaea', ORG = '#ef7f3a';
+const MEDAL = ['#f2b51f', '#b9c1cc', '#d08a4e'];
+/* 인스타 안전지대: 위 오른쪽(장 번호), 아래(태그·음소거 아이콘), 프로필 격자(3:4)로 잘리는 양옆을 피해 글자를 둡니다 */
+const SAFE = { top: 110, bottom: 130, side: 70 };
 
-function scene(seedKey, h, month, extra = '') {
-  const r = rng(hash32('scene|' + seedKey));
-  const winter = [12, 1, 2].includes(month), autumn = [9, 10, 11].includes(month), spring = [3, 4, 5].includes(month);
-  const sky = winter ? ['#ece6d9', '#d6cdbb'] : autumn ? ['#f1e2c6', '#e7c99c'] : spring ? ['#eef0dc', '#f3dfe0'] : ['#e3eee6', '#cfe3dc'];
-  const ridge = winter ? ['#9aa5a6', '#66787a', '#3f5254'] : autumn ? ['#b98a5a', '#8a5f3c', '#5c3f2a'] : spring ? ['#9fb58c', '#6f8e66', '#456348'] : ['#7fa58f', '#557f69', '#355a49'];
-  const W = 1080, sunX = 160 + r() * 760, sunY = h * (0.2 + r() * 0.12);
-  const mtn = (base, amp, k, col, snow) => {
-    const ph = r() * 6; let d = `M0 ${h} L0 ${base}`; const pts = [];
-    for (let x = 0; x <= W; x += 24) {
-      const y = base - Math.abs(Math.sin(x / (120 + k * 50) + ph)) * amp - Math.sin(x / 41 + ph * 2) * amp * 0.12;
-      pts.push([x, y]); d += ` L${x} ${y.toFixed(1)}`;
-    }
-    let s = `<path d="${d} L${W} ${h} Z" fill="${col}"/>`;
-    if (snow) pts.forEach(([x, y], i) => { if (i % 2 === 0 && y < base - amp * 0.55) s += `<path d="M${x - 20} ${y + 15} L${x} ${y} L${x + 20} ${y + 15} Q${x} ${y + 8} ${x - 20} ${y + 15}Z" fill="#f8f5ee" opacity=".92"/>`; });
-    return s;
-  };
-  const cloud = (cx, cy, s) => `<g transform="translate(${cx} ${cy}) scale(${s})" stroke="#b08a52" stroke-width="3" opacity=".6">
-    <path d="M-60 0 q10 -26 36 -16 q10 -24 38 -10 q28 -8 30 18 q22 4 16 22 h-118 q-18 -4 -2 -14z" fill="#faf5ea"/>
-    <path d="M-20 -4 q8 -8 16 0 q8 8 -4 10" fill="none"/></g>`;
-  const pine = (x, base, s) => `<g transform="translate(${x} ${base}) scale(${s})"><path d="M0 0 C6 -60 -10 -120 4 -190" stroke="#5a3b26" stroke-width="16" fill="none"/>
-    ${[[-70, -170], [40, -140], [-50, -110], [60, -80]].map(([dx, dy]) => `<ellipse cx="${dx}" cy="${dy}" rx="62" ry="18" fill="#2f5a46"/><ellipse cx="${dx}" cy="${dy - 9}" rx="54" ry="8" fill="${winter ? '#f4f1ea' : '#4c7a5f'}"/>`).join('')}</g>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}">
-    <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
-    <radialGradient id="sun"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#f0a646" stop-opacity=".7"/><stop offset="1" stop-color="#f0a646" stop-opacity="0"/></radialGradient>
-    <pattern id="cloth" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6M3 0v6" stroke="#000" stroke-opacity=".04"/></pattern></defs>
-    <rect width="${W}" height="${h}" fill="url(#sk)"/>
-    <circle cx="${sunX}" cy="${sunY}" r="${h * 0.3}" fill="url(#sun)"/><circle cx="${sunX}" cy="${sunY}" r="${h * 0.085}" fill="#f4b350"/>
-    ${cloud(140 + r() * 260, h * 0.16, h / 420)}${cloud(620 + r() * 340, h * 0.1, h / 520)}
-    ${mtn(h * 0.6, h * 0.32, 1, ridge[0], winter)}${mtn(h * 0.78, h * 0.25, 2, ridge[1], winter)}${mtn(h * 0.94, h * 0.16, 3, ridge[2], false)}
-    <path d="M0 ${h * 0.92} Q270 ${h * 0.86} 540 ${h * 0.91} T1080 ${h * 0.89} V${h} H0Z" fill="${winter ? '#f1f1ec' : '#d8c9a6'}" opacity=".9"/>
-    ${extra}
-    <rect width="${W}" height="${h}" fill="url(#cloth)"/></svg>`;
-  return 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+function avatar(i, size, ring = '#fff') {
+  return `<div style="width:${size}px;height:${size}px;border-radius:50%;flex:0 0 ${size}px;background:url(${ZFACE(i)}) center/112% no-repeat ${YEL};border:${Math.max(4, size * .045)}px solid ${ring};box-shadow:0 ${size * .05}px 0 rgba(61,43,31,.18)"></div>`;
 }
-function seal(ch, x, y, col, size = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${size})"><rect x="-74" y="-74" width="148" height="148" rx="22" fill="${col}" stroke="#f3e6c8" stroke-width="5"/>
-  <rect x="-62" y="-62" width="124" height="124" rx="14" fill="none" stroke="#f3e6c8" stroke-opacity=".6" stroke-width="2"/>
-  <text x="0" y="31" text-anchor="middle" font-family="S" font-weight="900" font-size="92" fill="#fbf3df">${ch}</text></g>`;
+function rankTag(rank, big) {
+  const top = rank <= 3, fs = big ? 40 : 26;
+  return `<span style="display:inline-block;font-family:J;font-size:${fs}px;line-height:1;padding:${big ? '14px 26px' : '8px 16px'};border-radius:999px;background:${top ? MEDAL[rank - 1] : '#fff'};color:${top ? '#fff' : INK};border:3px solid ${INK};box-shadow:0 4px 0 ${INK}">${rank === 1 ? '👑 ' : ''}오늘 ${rank}위</span>`;
+}
+const bar = (v, col, w) => `<div style="height:16px;width:${w}px;border-radius:9px;background:#efe6cc;overflow:hidden"><div style="height:100%;width:${v}%;background:${col};border-radius:9px"></div></div>`;
+function doodles(seedKey) { // 배경 낙서 별·반짝이
+  const r = rng(hash32('doodle|' + seedKey)); let s = '';
+  for (let k = 0; k < 26; k++) {
+    const x = (r() * 1080).toFixed(0), y = (r() * 1350).toFixed(0), sz = 10 + r() * 16, rot = (r() * 90).toFixed(0);
+    s += r() < .5
+      ? `<path transform="translate(${x} ${y}) rotate(${rot}) scale(${(sz / 20).toFixed(2)})" d="M0-10 Q2-2 10 0 Q2 2 0 10 Q-2 2-10 0 Q-2-2 0-10Z" fill="#fff" opacity=".55"/>`
+      : `<circle cx="${x}" cy="${y}" r="${(sz / 5).toFixed(1)}" fill="#fff" opacity=".45"/>`;
+  }
+  return `<svg style="position:absolute;inset:0;z-index:0" width="1080" height="1350">${s}</svg>`;
 }
 
 /* ---------------- 공통 스타일 ---------------- */
@@ -194,101 +177,105 @@ const CSS = `
 @font-face{font-family:K;font-weight:500;src:url(${font('noto-sans-kr-korean-500-normal.woff2')});unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3,U+4E00-9FFF}
 @font-face{font-family:K;font-weight:900;src:url(${font('noto-sans-kr-latin-900-normal.woff2')});unicode-range:U+0000-024F,U+2000-206F}
 @font-face{font-family:K;font-weight:900;src:url(${font('noto-sans-kr-korean-900-normal.woff2')});unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3,U+4E00-9FFF}
-@font-face{font-family:S;font-weight:900;src:url(${font('noto-serif-kr-latin-900-normal.woff2')});unicode-range:U+0000-024F,U+2000-206F}
-@font-face{font-family:S;font-weight:900;src:url(${font('noto-serif-kr-korean-900-normal.woff2')});unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3,U+4E00-9FFF}
+@font-face{font-family:J;src:url(${font('jua-latin-400-normal.woff2')});unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:J;src:url(${font('jua-korean-400-normal.woff2')});unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3,U+4E00-9FFF}
 *{margin:0;box-sizing:border-box}
-body{position:relative;width:1080px;height:1350px;overflow:hidden;background:#f6f1e6;color:#222;font-family:K,"Noto Color Emoji",sans-serif;letter-spacing:-.015em;word-break:keep-all}
-.band{position:absolute;left:0;right:0;height:14px;background:#2f5d4e;z-index:2}
-.art{display:block;width:1080px;object-fit:cover}
-mark{background:linear-gradient(transparent 58%,#f6d77c 58%);color:#1d1d1d;font-weight:900}
-.meta{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0 18px;border-bottom:2px solid #d9d0bd;font-size:30px}
-.meta b{font-weight:900}.meta span{color:#555}
-.badge{display:inline-block;background:#2f5d4e;color:#fff;font-weight:900;font-size:32px;padding:10px 34px;border-radius:999px}
-.chip{display:inline-block;font-size:23px;font-weight:900;padding:5px 16px;border-radius:999px;background:#e3efe6;color:#2f5d4e;margin-left:10px;vertical-align:middle}
-.chip.g{background:#ece7dc;color:#666}
-.num{font-family:S;font-weight:900;font-size:64px;color:#2f5d4e;margin-right:18px;vertical-align:-6px}
+body{position:relative;width:1080px;height:1350px;overflow:hidden;background:${YEL};color:${INK};font-family:K,"Noto Color Emoji",sans-serif;letter-spacing:-.015em;word-break:keep-all}
+.wrap{position:relative;z-index:1}
+.paper{background:${CREAM};border:4px solid ${INK};border-radius:36px;box-shadow:0 10px 0 rgba(61,43,31,.22)}
+.j{font-family:J,K,sans-serif;font-weight:400;letter-spacing:0}
+mark{background:linear-gradient(transparent 55%,#ffe27a 55%);color:${INK};font-weight:900}
+.pill{display:inline-block;font-family:J;font-size:30px;padding:10px 26px;border-radius:999px;background:${INK};color:${YEL}}
+.chip{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid ${INK};border-radius:20px;padding:12px 18px;font-weight:900;font-size:26px}
+.chip small{display:block;font-size:19px;color:#8a7560;font-weight:500}
 `;
-const page = (inner) => `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="band" style="top:0"></div>${inner}<div class="band" style="bottom:0"></div></body></html>`;
+const page = (inner, seed) => `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${doodles(seed || DATE)}<div class="wrap">${inner}</div></body></html>`;
 
 /* ---------------- 슬라이드 ---------------- */
-function slideCover(T, g, M) {
-  const img = artImg('cover.jpg') || scene('cover|' + DATE, 800, M);
-  return page(`<img class="art" src="${img}" style="height:800px;margin-top:14px">
-  <div style="text-align:center;padding-top:44px">
-    <span class="badge">${BRAND}</span>
-    <div style="font-weight:900;font-size:100px;line-height:1.15;margin-top:28px;color:#b8833a">${T.md} ${T.wd}</div>
-    <div style="font-weight:900;font-size:118px;line-height:1.1">오늘의 운세</div>
-    <div style="font-weight:900;font-size:40px;color:#2f5d4e;margin-top:22px">${g.year.name}년 · ${g.month.name}월 · ${g.day.name}일</div>
-  </div>`);
+function slideCover(T, g) {
+  // tools/art/cover.jpg 의 아래쪽 날짜 글씨를 덮고 매일 날짜를 새로 씁니다
+  return page(`<img src="${'file://' + path.join(__dirname, 'art', 'cover.jpg')}" style="position:absolute;left:0;top:0;width:1080px;height:1350px">
+  <div style="position:absolute;left:0;top:1062px;width:1080px;height:288px;background:${YEL}"></div>
+  <div style="position:absolute;left:${SAFE.side}px;right:${SAFE.side}px;top:1066px;text-align:center">
+    <div class="j" style="font-size:40px">${T.y}년 ${T.md} ${T.wd} · ${g.day.name}일</div>
+    <div class="j" style="font-size:84px;line-height:1.1;margin-top:4px">오늘의 띠별 운세 <span style="font-size:70px">👉</span></div>
+  </div>`, 'cover' + DATE);
 }
 
-function slideDay(T, g, M) {
+function slideRank(T, g, list, rank) {
   const rel = REL[relation(g)];
-  const dn = g.day.name + '일';
-  const img = artImg('day.jpg') || scene('day|' + DATE, 320, M,
-    seal(STEM_H[g.day.s], 450, 165, EL_COL[STEM_EL[g.day.s]], 0.9) + seal(BR_H[g.day.b], 630, 165, EL_COL[BR_EL[g.day.b]], 0.9));
-  const sec = (n, t, body, last) => `<div style="padding:22px 0;${last ? '' : 'border-bottom:2px solid #e2dacb'}">
-    <div style="font-weight:900;font-size:42px"><span class="num">${n}</span>${t}</div>
-    <p style="font-size:30px;line-height:1.58;color:#444;margin-top:8px">${body}</p></div>`;
-  return page(`<img class="art" src="${img}" style="height:320px;margin-top:14px">
-  <div style="padding:0 70px">
-    <div class="meta"><b>${T.md} (${T.wd1}) · ${dn}</b><span>오늘의 일진</span></div>
-    <div style="font-weight:900;font-size:58px;margin-top:22px">${dn}은 어떤 날일까요?</div>
-    <div style="font-weight:900;font-size:36px;color:#b8833a;margin-top:4px">${rel.sub}</div>
-    ${sec('01', dn + '의 물상', `${STEM[g.day.s]}(${STEM_H[g.day.s]})은 ${STEM_IMG[g.day.s]}, ${BR[g.day.b]}(${BR_H[g.day.b]})는 ${BR_IMG[g.day.b]}입니다. ${SEASON[M]}의 ${g.month.name}월 기운 위에 오늘의 ${dn}이 놓였습니다.`)}
-    ${sec('02', '오늘의 흐름', rel.flow)}
-    ${sec('03', '주의사항', rel.care, true)}
-  </div>`);
+  const ord = list.map((f) => f.z.i).sort((a, b) => rank[a] - rank[b]);
+  const row = (i) => { const f = list[i], r = rank[i]; return `<div style="display:flex;align-items:center;gap:14px;height:76px">
+      <span class="j" style="width:54px;text-align:center;font-size:38px;color:${r <= 3 ? MEDAL[r - 1] : INK};${r <= 3 ? `-webkit-text-stroke:2px ${INK}` : ''}">${r}</span>
+      ${avatar(i, 60)}<span class="j" style="width:108px;font-size:30px">${f.z.name}띠</span>
+      ${bar(f.total, r <= 3 ? ORG : '#e0b84a', 100)}<b style="font-size:26px;width:44px">${f.total}</b></div>`; };
+  return page(`<div style="padding:${SAFE.top}px ${SAFE.side}px 0">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">${T.md} (${T.wd1}) · ${g.day.name}일</span><span class="j" style="font-size:30px">저장해 두고 보기 📌</span></div>
+    <div class="paper" style="margin-top:26px;padding:30px 36px">
+      <div class="j" style="font-size:52px">${g.day.name}일은 어떤 날?</div>
+      <div style="font-weight:900;font-size:32px;color:${ORG};margin-top:4px">${rel.sub}</div>
+      <p style="font-size:27px;line-height:1.55;margin-top:14px">${rel.flow}</p>
+      <p style="font-size:27px;line-height:1.55;margin-top:10px;padding-top:10px;border-top:3px dashed #e6d9b5">⚠️ ${rel.care}</p>
+    </div>
+    <div class="paper" style="margin-top:26px;padding:22px 30px 18px">
+      <div class="j" style="font-size:44px;text-align:center;margin-bottom:8px">🏆 오늘의 띠 순위</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:26px">
+        <div>${ord.slice(0, 6).map(row).join('')}</div><div>${ord.slice(6).map(row).join('')}</div></div>
+    </div></div>`, 'rank' + DATE);
 }
 
-function slidePair(T, g, M, pair, idx) {
-  const a = pair[0].f.z.i, b = pair[1].f.z.i;
-  const img = artImg('pair' + idx + '.jpg') || scene('pair|' + idx + '|' + M, 290, M,
-    seal(BR_H[a], 450, 140, EL_COL[BR_EL[a]], 0.95) + seal(BR_H[b], 630, 140, EL_COL[BR_EL[b]], 0.95));
-  const block = ({ f, t }, last) => {
-    const z = f.z;
-    return `<div style="padding:24px 0 22px;${last ? '' : 'border-bottom:2px solid #e2dacb'}">
-      <div style="display:flex;gap:24px;align-items:center">
-        <div style="flex:0 0 104px;height:104px;border-radius:18px;background:${EL_COL[BR_EL[z.i]]};color:#fbf3df;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid #e9dcbc">
-          <span style="font-family:S;font-weight:900;font-size:56px;line-height:1">${BR_H[z.i]}</span><span style="font-size:18px;font-weight:900;margin-top:4px">${z.name}띠</span></div>
-        <div style="flex:1">
-          <div><span style="font-weight:900;font-size:52px;vertical-align:middle">${z.name}띠</span><span class="chip">행운 색 · ${f.color.name}</span><span class="chip g">총운 ${f.total}</span></div>
-          <div style="font-weight:900;font-size:33px;color:#b8833a;margin-top:2px">${t.head}</div>
-        </div></div>
-      <p style="font-size:28px;line-height:1.58;color:#333;margin-top:14px">${t.body}</p>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;background:#ece6d8;border-radius:14px;padding:12px 18px;margin-top:12px;font-size:22px;color:#555">
-        ${t.tips.map((x) => `<span><b style="color:#2f5d4e">${x.y}년생</b> ${x.t}</span>`).join('')}
-      </div></div>`;
-  };
-  return page(`<img class="art" src="${img}" style="height:290px;margin-top:14px">
-  <div style="padding:0 70px">
-    <div class="meta"><b>${T.md} (${T.wd1}) · ${g.day.name}일</b><span>오늘의 띠별 운세 · ${String(idx).padStart(2, '0')} / 06</span></div>
-    ${block(pair[0], false)}${block(pair[1], true)}
-  </div>`);
+function slideZodiac(T, g, f, t, r, n) {
+  const z = f.z;
+  const score = (label, v, col) => `<div style="flex:1"><div style="display:flex;justify-content:space-between;font-weight:900;font-size:24px;margin-bottom:6px"><span>${label}</span><span>${v}</span></div>${bar(v, col, 196)}</div>`;
+  return page(`<img src="${ZART(z.i)}" style="display:block;width:1080px;height:360px;object-fit:cover;border-bottom:5px solid ${INK}">
+  <div style="padding:26px ${SAFE.side}px 0">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="pill" style="font-size:26px">${T.md} (${T.wd1}) · ${g.day.name}일</span>
+      <span class="j" style="font-size:28px">띠별 운세 ${n} / 12</span></div>
+    <div class="paper" style="margin-top:22px;padding:28px 34px 26px;position:relative">
+      <div style="position:absolute;right:28px;top:-30px;transform:rotate(4deg)">${rankTag(r, true)}</div>
+      <div style="font-weight:900;font-size:26px;color:#8a7560">${z.name}띠 · ${z.years.split('·').map((y) => y.slice(2)).join('·')}년생</div>
+      <div class="j" style="font-size:58px;line-height:1.15;margin-top:4px">${t.head}</div>
+      <div style="display:flex;gap:22px;align-items:center;margin-top:20px;padding:18px 22px;background:#fff6d6;border-radius:22px">
+        <div style="text-align:center;flex:0 0 130px"><div style="font-weight:900;font-size:22px">총운</div><div class="j" style="font-size:70px;line-height:1;color:${ORG}">${f.total}</div></div>
+        ${score('💰 재물', f.money, '#e9a92c')}${score('💗 애정', f.love, '#ef8aa6')}${score('💼 일', f.work, '#6aa57a')}
+      </div>
+      <p style="font-size:27px;line-height:1.58;margin-top:16px">${t.body}</p>
+    </div>
+    <div style="display:flex;gap:14px;margin-top:16px">
+      <div class="chip" style="flex:1"><span style="width:40px;height:40px;border-radius:50%;background:${f.color.hex};border:3px solid ${INK};flex:0 0 40px"></span><span><small>행운 색</small>${f.color.name}</span></div>
+      <div class="chip" style="flex:1"><span style="font-size:36px">🍀</span><span><small>행운 숫자</small>${f.num}</span></div>
+      <div class="chip" style="flex:1.3"><span style="font-size:36px">⏰</span><span><small>좋은 시간</small>${f.time}</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;margin-top:14px;font-size:23px">
+      ${t.tips.map((x) => `<span><b class="j" style="font-size:25px;color:${ORG}">${x.y}년생</b> ${x.t}</span>`).join('')}
+    </div>
+  </div>`, 'z' + z.i + DATE);
 }
 
-function slideCta(T, M, shots) {
-  const img = artImg('cta.jpg') || scene('cta|' + M, 170, M);
-  const phone = (src, label) => `<div style="flex:1;background:#fff;border-radius:28px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.12);border:2px solid #e2dacb">
-    <div style="height:470px;border-radius:18px;overflow:hidden;background:#0e1015"><img src="${src}" style="width:100%;display:block"></div>
-    <div style="text-align:center;font-weight:900;font-size:26px;margin-top:10px;color:#2f5d4e">${label}</div></div>`;
-  return page(`<div style="text-align:center;padding:52px 70px 0">
-    <span class="badge">${BRAND}</span>
-    <div style="font-weight:900;font-size:74px;line-height:1.2;margin-top:24px">2027 <span style="color:#b8833a">신년운세</span>,<br>내 띠로 확인하세요</div>
-    <div style="font-size:31px;color:#555;margin-top:12px">태어난 해만 넣으면 월별 흐름 · 띠 궁합까지 무료</div>
-    <div style="display:flex;gap:26px;margin-top:30px">${phone(shots[0], '2027 신년운세')}${phone(shots[1], '띠 궁합')}</div>
-    <div style="display:inline-block;margin-top:26px;background:#b8833a;color:#fff;font-weight:900;font-size:40px;padding:20px 54px;border-radius:999px">프로필 링크에서 무료로 보기 →</div>
-    <div style="font-size:26px;color:#666;margin-top:12px">카톡에서 '${CHANNEL}' 채널 추가하면 매일 아침 받아요</div>
-  </div>
-  <img class="art" src="${img}" style="height:170px;position:absolute;bottom:14px">`);
+function slideCta(T, shots) {
+  const phone = (src, label) => `<div style="flex:1"><div style="background:#fff;border:4px solid ${INK};border-radius:30px;padding:12px;box-shadow:0 8px 0 rgba(61,43,31,.22)">
+    <div style="height:430px;border-radius:20px;overflow:hidden;background:#0e1015"><img src="${src}" style="width:100%;display:block"></div></div>
+    <div class="j" style="text-align:center;font-size:32px;margin-top:12px">${label}</div></div>`;
+  return page(`<div style="text-align:center;padding:${SAFE.top}px ${SAFE.side}px 0">
+    <span class="pill">${BRAND}</span>
+    <div class="j" style="font-size:80px;line-height:1.15;margin-top:22px">2027 신년운세,<br><span style="color:#fff;-webkit-text-stroke:5px ${INK};paint-order:stroke">내 띠로 확인!</span></div>
+    <div style="font-weight:900;font-size:30px;margin-top:12px">태어난 해만 넣으면 월별 흐름 · 띠 궁합까지 무료</div>
+    <div style="display:flex;gap:26px;margin-top:28px">${phone(shots[0], '2027 신년운세')}${phone(shots[1], '띠 궁합')}</div>
+    <div class="j" style="display:inline-block;margin-top:24px;background:${ORG};color:#fff;font-size:44px;padding:20px 56px;border-radius:999px;border:4px solid ${INK};box-shadow:0 6px 0 ${INK}">프로필 링크에서 무료로 보기 →</div>
+    <div style="font-weight:900;font-size:26px;margin-top:22px">💬 오늘 내 띠는 몇 위? 댓글로 남기고 · 🔖 저장 · 👫 친구 태그</div>
+    <div style="font-size:24px;margin-top:6px">카톡에서 '${CHANNEL}' 채널 추가하면 매일 아침 받아요</div>
+  </div>`, 'cta' + DATE);
 }
 
 /* ---------------- 캡션 · 다운로드 페이지 ---------------- */
-function captions(T, g, list, texts) {
+function captions(T, g, list, texts, rank) {
   const rel = REL[relation(g)];
-  const lines = list.map((f, i) => `${f.z.emoji} ${f.z.name}띠 — ${texts[i].head}`).join('\n');
-  const head = `🍀${T.y}년 ${T.md}(${T.wd}) 오늘의 운세🍀\n${g.year.name}년 · ${g.month.name}월 · ${g.day.name}일\n\n` +
-    `📜 ${g.day.name}일은 '${rel.sub}'입니다.\n\n${lines}\n\n`;
+  const top = list.map((f) => f.z.i).sort((a, b) => rank[a] - rank[b]).slice(0, 3);
+  const lines = list.map((f, i) => `${f.z.emoji} ${f.z.name}띠 (${rank[i]}위) — ${texts[i].head}`).join('\n');
+  const head = `🍀${T.y}년 ${T.md}(${T.wd}) 오늘의 띠별 운세🍀\n${g.year.name}년 · ${g.month.name}월 · ${g.day.name}일\n\n` +
+    `🏆 오늘의 TOP3: 🥇${list[top[0]].z.name}띠 🥈${list[top[1]].z.name}띠 🥉${list[top[2]].z.name}띠\n` +
+    `📜 ${g.day.name}일은 '${rel.sub}'입니다.\n\n${lines}\n\n💬 내 띠는 몇 위였나요? 댓글로 알려주세요!\n\n`;
   const tags = `#오늘의운세 #띠별운세 #오늘운세 #운세 #일진 #${g.day.name}일 #무료운세 #2027신년운세 #신년운세 #정미년 #띠궁합 #${T.md.replace(/\s/g, '')}운세`;
   return {
     insta: head + '👉 내 띠 자세한 풀이 · 2027 신년운세 · 띠 궁합은 프로필 링크에서 (무료)\n' +
@@ -342,9 +329,15 @@ ${btn('cf', '페이스북 캡션 복사')}<pre id="cf">${esc(cap.fb)}</pre></mai
   const g = ganji(DATE);
   const texts = list.map((f) => zodiacText(f, g));
 
-  const slides = [slideCover(T, g, m), slideDay(T, g, m)];
-  for (let k = 0; k < 6; k++) slides.push(slidePair(T, g, m, [0, 1].map((j) => ({ f: list[k * 2 + j], t: texts[k * 2 + j] })), k + 1));
-  slides.push(slideCta(T, m, shots));
+  // 순위: 총운 → 세 운의 합 → 띠 순서
+  const sum = (f) => f.money + f.love + f.work;
+  const rank = [];
+  list.map((f) => f.z.i).sort((a, b) => list[b].total - list[a].total || sum(list[b]) - sum(list[a]) || a - b)
+    .forEach((zi, k) => { rank[zi] = k + 1; });
+
+  const slides = [slideCover(T, g), slideRank(T, g, list, rank)];
+  list.forEach((f, k) => slides.push(slideZodiac(T, g, f, texts[k], rank[k], k + 1)));
+  slides.push(slideCta(T, shots));
 
   const pg = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
   const tmp = path.join(OUT, '.slide.html');
@@ -353,12 +346,16 @@ ${btn('cf', '페이스북 캡션 복사')}<pre id="cf">${esc(cap.fb)}</pre></mai
     await pg.goto('file://' + tmp);
     await pg.evaluate(() => document.fonts.ready);
     await pg.waitForTimeout(200);
+    if (k > 0) { // 안전지대 확인: 글자가 아래 아이콘 자리까지 내려가면 알림
+      const bottom = await pg.evaluate(() => Math.max(...[...document.querySelectorAll('.wrap *:not(img)')].map((e) => e.getBoundingClientRect().bottom)));
+      if (bottom > 1350 - SAFE.bottom) console.warn(`! ${k + 1}장: 내용이 아래 안전지대를 ${Math.round(bottom - (1350 - SAFE.bottom))}px 넘었습니다`);
+    }
     await pg.screenshot({ path: path.join(OUT, String(k + 1).padStart(2, '0') + '.jpg'), type: 'jpeg', quality: 88 });
   }
   await browser.close();
   ['.slide.html', '.s1.jpg', '.s2.jpg'].forEach((f) => fs.rmSync(path.join(OUT, f), { force: true }));
 
-  const cap = captions(T, g, list, texts);
+  const cap = captions(T, g, list, texts, rank);
   fs.writeFileSync(path.join(OUT, 'caption_instagram.txt'), cap.insta);
   fs.writeFileSync(path.join(OUT, 'caption_facebook.txt'), cap.fb);
   fs.writeFileSync(path.join(OUT, 'index.html'), galleryHtml(T, slides.length, cap));
