@@ -764,3 +764,67 @@ body{
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .sm-note{ margin: 6px 0 0; font-size: 9px; line-height: 1.5; color: var(--muted-2); }
+
+/* 띠 선택 후 펼쳐지는 출생연도 줄 */
+.year-strip{
+  margin-top: 12px; padding: 12px 10px 10px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(230, 198, 117, .09), rgba(230, 198, 117, .03));
+  border: 1px solid rgba(230, 198, 117, .28);
+  transform-origin: top center;
+}
+.year-strip.is-open{ animation: ysDrop .38s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes ysDrop{ from{ opacity: 0; transform: translateY(-10px) scaleY(.85); } to{ opacity: 1; transform: none; } }
+.ys-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 10px; }
+.ys-head b{ font-size: 14px; font-weight: 900; color: var(--gold-bright); }
+.ys-skip{
+  flex: 0 0 auto; border: 0; background: none; padding: 2px 0; cursor: pointer;
+  font: inherit; font-size: 11.5px; font-weight: 700; color: var(--muted);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.ys-row{ display: flex; align-items: center; gap: 6px; }
+.ys-arrow{
+  flex: 0 0 34px; width: 34px; height: 64px; border-radius: 11px; cursor: pointer;
+  font: inherit; font-size: 26px; font-weight: 700; line-height: 1; color: var(--gold-bright);
+  background: rgba(255, 255, 255, .05); border: 1px solid var(--line);
+}
+.ys-arrow:disabled{ opacity: .28; cursor: default; }
+.ys-track{
+  flex: 1 1 auto; min-width: 0; display: flex; gap: 7px; overflow-x: auto;
+  scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px 1px;
+}
+.ys-track::-webkit-scrollbar{ display: none; }
+.ys-chip{
+  flex: 0 0 auto; min-width: 88px; scroll-snap-align: center; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 9px 8px; border-radius: 12px; font: inherit; color: #e8e3d6;
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--line);
+  transition: background .15s ease, border-color .15s ease, transform .12s ease;
+}
+.year-strip.is-open .ys-chip{ animation: ysChip .32s ease both; animation-delay: var(--d, 0ms); }
+@keyframes ysChip{ from{ opacity: 0; transform: translateY(-8px); } to{ opacity: 1; transform: none; } }
+.ys-chip b{ font-size: 15px; font-weight: 900; }
+.ys-chip span{ font-size: 10.5px; color: var(--muted); }
+.ys-chip em{ font-style: normal; font-size: 10px; color: var(--muted-2); }
+.ys-chip:active{ transform: scale(.96); }
+.ys-chip.is-active{
+  color: #1a1508; border-color: var(--gold);
+  background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+}
+.ys-chip.is-active span, .ys-chip.is-active em{ color: rgba(26, 21, 8, .75); }
+.ys-hint{ margin: 8px 2px 0; font-size: 10.5px; color: var(--muted-2); line-height: 1.5; }
+
+/* 결과 속 출생연도 풀이 */
+.year-detail{
+  margin: 14px 0 4px; padding: 12px 13px; border-radius: 14px;
+  background: rgba(230, 198, 117, .06); border: 1px solid rgba(230, 198, 117, .25);
+}
+.yd-top{ display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.yd-top b{ font-size: 13.5px; font-weight: 900; color: #f1ead8; line-height: 1.45; }
+.yd-badge{
+  flex: 0 0 auto; font-size: 11px; font-weight: 900; color: #1a1508;
+  background: linear-gradient(160deg, var(--gold-bright), var(--gold));
+  border-radius: 999px; padding: 3px 9px;
+}
+.year-detail p{ margin: 6px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+.year-detail p b{ color: #e8e3d6; }
+.year-detail .yd-age{ margin-top: 0; font-size: 12px; color: var(--muted-2); }

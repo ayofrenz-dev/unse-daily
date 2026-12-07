@@ -1066,6 +1066,7 @@
         '</div>' +
         '<div class="chips">' + z.kw.map(function (k) { return '<span class="chip">#' + k + '</span>'; }).join('') + '</div>' +
 
+        yearDetailHTML(z, f.birthYear, f) +
         '<div class="prose">' + paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
         pickCard(z, 'total', '2027년을 받쳐 줄 아이템') +
 
@@ -1107,11 +1108,12 @@
         '<div class="result-head">' +
           '<div class="zodiac-badge match-badge">' + a.emoji + '<i>💗</i>' + b.emoji + '</div>' +
           '<div class="head-text">' +
-            '<h2>' + a.name + '띠 × ' + b.name + '띠</h2>' +
+            '<h2>' + (f.ya ? String(f.ya).slice(2) + '년생 ' : '') + a.name + '띠 × ' + (f.yb ? String(f.yb).slice(2) + '년생 ' : '') + b.name + '띠</h2>' +
             '<p class="date-line">' + M.label + ' · ' + M.title + '</p>' +
           '</div>' +
           ringHTML(f.score, '궁합') +
         '</div>' +
+        matchYearHTML(f) +
         '<div class="prose">' + paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
         '<p class="section-label">잘 맞는 점</p>' +
         '<ul class="match-good">' + M.good.map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ul>' +
@@ -1230,39 +1232,45 @@
     track('view_fortune', { kind: 'today', zodiac: z.name });
   }
 
-  function show2027(z, birthYear) {
+  function show2027(z, birthYear, noScroll) {
     var f = y2027Fortune(z);
     f.birthYear = birthYear || '';
     els.res2027.hidden = false;
     els.res2027.innerHTML = y2027HTML(f);
     setActive(els.grid2027, z.i);
-    scrollToResult(els.res2027);
+    if (!noScroll) scrollToResult(els.res2027);
     bindResultActions(els.res2027, 'y2027', z, f);
     setHash('2027-' + SLUGS[z.i]);
     track('view_fortune', { kind: 'y2027', zodiac: z.name });
   }
 
-  var matchSel = { me: null, you: null };
-  function showMatch() {
+  var matchSel = { me: null, you: null, meYear: null, youYear: null };
+  function showMatch(noScroll) {
     if (!matchSel.me || !matchSel.you) return;
     var f = matchFortune(matchSel.me, matchSel.you);
+    f.ya = matchSel.meYear; f.yb = matchSel.youYear;
     els.resMatch.hidden = false;
     els.resMatch.innerHTML = matchHTML(f);
-    scrollToResult(els.resMatch);
+    if (!noScroll) scrollToResult(els.resMatch);
     bindResultActions(els.resMatch, 'match', matchSel.me, f);
     setHash('match-' + SLUGS[matchSel.me.i] + '-' + SLUGS[matchSel.you.i]);
     track('view_fortune', { kind: 'match', zodiac: matchSel.me.name + '-' + matchSel.you.name });
   }
 
   function pickMatch(which, z) {
+    if (matchSel[which] !== z) matchSel[which + 'Year'] = null;
     matchSel[which] = z;
     setActive(which === 'me' ? els.gridMe : els.gridYou, z.i);
+    openStrip(which, z, matchSel[which + 'Year'], true);
+    showMatch(true);
+  }
+
+  function pickMatchYear(which, y) {
+    matchSel[which + 'Year'] = y;
     if (which === 'me' && !matchSel.you) {
-      var y = els.gridYou;
-      if (y) {
-        var top = y.getBoundingClientRect().top + window.pageYOffset - 120;
-        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-      }
+      var top = els.gridYou.getBoundingClientRect().top + window.pageYOffset - 120;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      return;
     }
     showMatch();
   }
@@ -1422,18 +1430,201 @@
     var m;
     if (tti && zodiacByKey(tti)) {
       var tab = q.get('tab');
-      if (tab === '2027' || tab === 'newyear') { openTab('y2027'); show2027(zodiacByKey(tti), ''); }
+      if (tab === '2027' || tab === 'newyear') { openTab('y2027'); openStrip('y2027', zodiacByKey(tti), null, false); show2027(zodiacByKey(tti), ''); }
       else showToday(zodiacByKey(tti));
       return;
     }
     if (h === 'newyear' || h === '2027') { openTab('y2027'); return; }
     if (h === 'match') { openTab('match'); return; }
-    if ((m = h.match(/^(?:2027|newyear)-(.+)$/)) && zodiacByKey(m[1])) { openTab('y2027'); show2027(zodiacByKey(m[1]), ''); return; }
+    if ((m = h.match(/^(?:2027|newyear)-(.+)$/)) && zodiacByKey(m[1])) { openTab('y2027'); openStrip('y2027', zodiacByKey(m[1]), null, false); show2027(zodiacByKey(m[1]), ''); return; }
     if ((m = h.match(/^today-(.+)$/)) && zodiacByKey(m[1])) { showToday(zodiacByKey(m[1])); return; }
     if ((m = h.match(/^match-([a-z]+)(?:-([a-z]+))?$/)) && zodiacByKey(m[1])) {
       openTab('match');
       pickMatch('me', zodiacByKey(m[1]));
       if (m[2] && zodiacByKey(m[2])) pickMatch('you', zodiacByKey(m[2]));
+    }
+  }
+
+
+  /* ---------------------------------------------------------
+     출생년도 (띠별 연도 선택 · 간지 · 나이대 풀이)
+     --------------------------------------------------------- */
+  var STEMS = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+  var STEMS_H = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  var BRANCHES = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+  var BRANCHES_H = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  var STEM_COLOR = ['푸른', '푸른', '붉은', '붉은', '황금', '황금', '흰', '흰', '검은', '검은'];
+  var STEM_EL = ['목', '목', '화', '화', '토', '토', '금', '금', '수', '수'];
+  var EL_NATURE = {
+    '목': '곧게 뻗는 나무 기운이라 시작하는 힘이 좋고',
+    '화': '따뜻한 불 기운이라 사람을 끌어당기고',
+    '토': '넉넉한 흙 기운이라 버티는 힘이 좋고',
+    '금': '단단한 쇠 기운이라 결단이 빠르고',
+    '수': '깊은 물 기운이라 생각이 깊고 유연합니다'
+  };
+  // 2027 정(丁) = 화(火) 와의 관계
+  var EL_WITH_2027 = {
+    '목': '나무가 불을 살리듯, 올해는 <b>내가 판을 키워 주는 해</b>입니다. 베푼 만큼 돌아오니 아끼지 마세요.',
+    '화': '같은 불끼리 만나 <b>기세가 두 배</b>가 되는 해입니다. 다만 과열되기 쉬우니 속도 조절이 핵심입니다.',
+    '토': '불이 흙을 데워 주듯, 올해는 <b>도움을 받는 해</b>입니다. 주변의 제안과 소개를 놓치지 마세요.',
+    '금': '쇠가 불에 단련되듯, <b>압박 속에서 실력이 느는 해</b>입니다. 버티면 확실한 결과로 남습니다.',
+    '수': '물이 불을 다스리듯, 올해는 <b>내가 주도권을 쥐는 해</b>입니다. 다만 너무 밀어붙이면 반발이 생겨요.'
+  };
+  var AGE_BANDS = [
+    { max: 19, label: '10대', text: '공부 리듬을 만드는 해입니다. 시험·대회 같은 도전은 <b>{best}월</b>에 잘 풀리고, <b>{worst}월</b>에는 무리한 일정보다 휴식이 먼저입니다.' },
+    { max: 29, label: '20대', text: '진로와 커리어가 모양을 잡는 해입니다. 취업·이직·자격증·독립 같은 큰 시작은 <b>{best}월</b> 전후로 잡고, <b>{worst}월</b>에는 카드값과 지출부터 점검하세요.' },
+    { max: 39, label: '30대', text: '일과 가정, 두 축의 균형이 관건입니다. 승진·이직·내 집 마련 같은 결정은 <b>{best}월</b>에, <b>{worst}월</b>에는 계약서와 대출 조건을 한 번 더 보세요.' },
+    { max: 49, label: '40대', text: '쌓아 온 경력이 값으로 매겨지는 해입니다. 협상·투자 검토는 <b>{best}월</b>이 좋고, <b>{worst}월</b>에는 과로를 줄이고 건강검진을 챙기세요.' },
+    { max: 59, label: '50대', text: '인생 2막의 계획을 그리는 해입니다. 노후 자금·부업·새 배움은 <b>{best}월</b>에 시작하면 탄력이 붙고, <b>{worst}월</b>에는 보증과 큰 지출을 피하세요.' },
+    { max: 69, label: '60대', text: '건강과 사람이 곧 재산인 해입니다. 여행·모임은 <b>{best}월</b>에 잡고, <b>{worst}월</b>에는 무리한 산행·과음을 피하고 정기검진을 챙기세요.' },
+    { max: 999, label: '70대 이상', text: '편안함 속에 작은 즐거움을 늘리는 해입니다. 가족 행사는 <b>{best}월</b>에, <b>{worst}월</b>에는 환절기 건강과 낙상을 특히 조심하세요.' }
+  ];
+
+  function yearInfo(y) {
+    var s = ((y - 4) % 10 + 10) % 10, b = ((y - 4) % 12 + 12) % 12;
+    return {
+      y: y, short: String(y).slice(2), z: ZODIACS[b],
+      gz: STEMS[s] + BRANCHES[b], gzH: STEMS_H[s] + BRANCHES_H[b],
+      color: STEM_COLOR[s], el: STEM_EL[s], age: 2027 - y
+    };
+  }
+
+  function yearsOf(z) {
+    var out = [];
+    for (var y = 1924 + z.i; y <= 2026; y += 12) if (y >= 1935) out.push(y);
+    return out;
+  }
+
+  function yearDetailHTML(z, y, f) {
+    if (!y) return '';
+    var I = yearInfo(y);
+    var band = AGE_BANDS.filter(function (b) { return I.age <= b.max; })[0];
+    var tip = band.text.replace('{best}', f.bestIdx + 1).replace('{worst}', f.worstIdx + 1);
+    return '<div class="year-detail">' +
+      '<div class="yd-top"><span class="yd-badge">' + I.short + '년생</span>' +
+        '<b>' + y + '년 ' + I.gz + '(' + I.gzH + ')년 · ' + I.color + ' ' + z.name + '</b></div>' +
+      '<p class="yd-age">2027년 생일이 지나면 <b>만 ' + I.age + '세</b> · ' + band.label + '</p>' +
+      '<p><b>타고난 기운</b> — ' + I.color + ' ' + z.name + '띠는 ' + EL_NATURE[I.el] +
+        (I.el === '수' ? '. ' : '. ') + EL_WITH_2027[I.el] + '</p>' +
+      '<p><b>' + band.label + ' ' + z.name + '띠의 2027년</b> — ' + tip + '</p>' +
+    '</div>';
+  }
+
+  var EL_GEN = { '목': '화', '화': '토', '토': '금', '금': '수', '수': '목' };
+  function elRelation(a, b) {
+    if (a === b) return '같은 ' + a + ' 기운이라 생각하는 방식이 닮았습니다. 편하지만 고집이 부딪히면 둘 다 물러서지 않으니 양보 순서를 정해 두세요.';
+    if (EL_GEN[a] === b || EL_GEN[b] === a) return '서로를 살려 주는 <b>상생</b> 관계입니다. 한쪽이 힘을 주면 다른 쪽이 커지는 구도라 함께할수록 좋아집니다.';
+    return '서로를 다잡는 <b>상극</b> 관계입니다. 자극이 되지만 말투가 날카로워지기 쉬우니 칭찬을 먼저 건네세요.';
+  }
+  function ageGapText(g) {
+    if (g === 0) return '<b>동갑</b>이라 같은 시대를 지나 와 말이 잘 통합니다. 다만 은근한 경쟁심은 내려놓는 게 좋아요.';
+    if (g % 12 === 0) return '<b>' + g + '살 차이 띠동갑</b>입니다. 기질이 닮아 금방 편해지지만, 세대 차이는 대화로 맞춰 가세요.';
+    if (g <= 3) return '<b>' + g + '살 차이</b>로 또래 감각이 비슷합니다. 친구 같은 편안함이 큰 장점이에요.';
+    if (g <= 6) return '<b>' + g + '살 차이</b>로 서로 다른 경험이 빈틈을 채워 줍니다. 한쪽이 이끌고 한쪽이 받쳐 주는 균형이 좋아요.';
+    if (g <= 11) return '<b>' + g + '살 차이</b>로 한쪽이 이끄는 구도가 자연스럽습니다. 존중의 표현을 자주 할수록 오래 갑니다.';
+    return '<b>' + g + '살 차이</b>로 세대가 다른 만큼 서로 배울 게 많습니다. 가르치려 하기보다 물어보는 태도가 궁합을 살립니다.';
+  }
+  function matchYearHTML(f) {
+    if (!f.ya && !f.yb) return '';
+    var A = f.ya ? yearInfo(f.ya) : null, B = f.yb ? yearInfo(f.yb) : null;
+    var line = function (I, z) {
+      return I ? I.short + '년생 ' + I.gz + '(' + I.gzH + ') · ' + I.color + ' ' + z.name : z.name + '띠 (연도 미선택)';
+    };
+    var body = '';
+    if (A && B) {
+      body = '<p><b>나이 궁합</b> — ' + ageGapText(Math.abs(f.ya - f.yb)) + '</p>' +
+        '<p><b>타고난 기운</b> — ' + A.color + ' ' + f.a.name + '(' + A.el + ') × ' + B.color + ' ' + f.b.name + '(' + B.el + '): ' + elRelation(A.el, B.el) + '</p>';
+    } else {
+      body = '<p class="yd-age">' + (A ? '상대' : '내') + ' 출생연도도 고르면 <b>나이 궁합</b>과 <b>타고난 기운 궁합</b>까지 볼 수 있어요.</p>';
+    }
+    return '<div class="year-detail">' +
+      '<div class="yd-top"><span class="yd-badge">연도 궁합</span><b>' + line(A, f.a) + '<br>× ' + line(B, f.b) + '</b></div>' +
+      body + '</div>';
+  }
+
+  /* 띠를 고르면 아래로 펼쳐지는 출생연도 버튼 줄 */
+  function yearStripHTML(z, sel) {
+    var ys = yearsOf(z);
+    return '<div class="ys-head"><b>' + z.emoji + ' ' + z.name + '띠, 몇 년생이세요?</b>' +
+        '<button class="ys-skip" type="button">결과 바로 보기 ↓</button></div>' +
+      '<div class="ys-row">' +
+        '<button class="ys-arrow" type="button" data-dir="-1" aria-label="이전 연도">‹</button>' +
+        '<div class="ys-track">' + ys.map(function (y, k) {
+          var I = yearInfo(y);
+          return '<button class="ys-chip' + (y === sel ? ' is-active' : '') + '" type="button" data-y="' + y + '" style="--d:' + (k * 55) + 'ms">' +
+            '<b>' + I.short + '년생</b><span>' + y + ' · ' + I.gz + '</span><em>' + I.color + ' ' + z.name + '</em></button>';
+        }).join('') + '</div>' +
+        '<button class="ys-arrow" type="button" data-dir="1" aria-label="다음 연도">›</button>' +
+      '</div>' +
+      '<p class="ys-hint">입춘(2월 4일경) 이전 출생이면 앞 띠를 골라 주세요 · 연도 선택은 자유예요</p>';
+  }
+
+  var strips = {};
+  function makeStrip(key, grid, onYear, onSkip) {
+    if (!grid) return;
+    var el = document.createElement('div');
+    el.className = 'year-strip';
+    el.hidden = true;
+    grid.parentNode.insertBefore(el, grid.nextSibling);
+    var st = strips[key] = { el: el, z: null, onYear: onYear };
+    el.addEventListener('click', function (e) {
+      var chip = e.target.closest('.ys-chip');
+      if (chip) {
+        var y = Number(chip.getAttribute('data-y'));
+        Array.prototype.forEach.call(el.querySelectorAll('.ys-chip'), function (c) { c.classList.toggle('is-active', c === chip); });
+        onYear(st.z, y);
+        return;
+      }
+      var arrow = e.target.closest('.ys-arrow');
+      if (arrow) {
+        var tr = el.querySelector('.ys-track');
+        tr.scrollBy({ left: Number(arrow.getAttribute('data-dir')) * tr.clientWidth * 0.7, behavior: 'smooth' });
+        return;
+      }
+      if (e.target.closest('.ys-skip')) onSkip();
+    });
+    el.addEventListener('scroll', updateArrows, true);
+    function updateArrows() {
+      var tr = el.querySelector('.ys-track');
+      if (!tr) return;
+      var a = el.querySelectorAll('.ys-arrow');
+      a[0].disabled = tr.scrollLeft < 4;
+      a[1].disabled = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 4;
+    }
+    st.updateArrows = updateArrows;
+  }
+  function openStrip(key, z, sel, scrollIntoView) {
+    var st = strips[key];
+    if (!st) return;
+    var same = st.z === z && !st.el.hidden;
+    st.z = z;
+    if (!same) {
+      st.el.innerHTML = yearStripHTML(z, sel);
+      st.el.hidden = false;
+      st.el.classList.remove('is-open');
+      void st.el.offsetWidth;
+      st.el.classList.add('is-open');
+    } else {
+      Array.prototype.forEach.call(st.el.querySelectorAll('.ys-chip'), function (c) {
+        c.classList.toggle('is-active', Number(c.getAttribute('data-y')) === sel);
+      });
+    }
+    // 선택된 연도(없으면 30~50대 쯤)를 가운데로
+    var tr = st.el.querySelector('.ys-track');
+    var target = st.el.querySelector('.ys-chip.is-active');
+    if (!target) {
+      var best = null, bd = 1e9;
+      Array.prototype.forEach.call(st.el.querySelectorAll('.ys-chip'), function (c) {
+        var d = Math.abs(Number(c.getAttribute('data-y')) - 1984);
+        if (d < bd) { bd = d; best = c; }
+      });
+      target = best;
+    }
+    if (tr && target) tr.scrollLeft = target.offsetLeft - (tr.clientWidth - target.offsetWidth) / 2;
+    st.updateArrows();
+    if (scrollIntoView) {
+      var top = st.el.getBoundingClientRect().top + window.pageYOffset - 170;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
   }
 
@@ -1464,6 +1655,7 @@
     els.yearHint.textContent = '입춘(2월 4일경) 이전 출생은 전년 띠로 계산해 주세요. 음력 생일은 그 해 띠 기준입니다.';
     var z = zodiacFromYear(y);
     els.yearInput.value = String(y);
+    openStrip('y2027', z, y, false);
     show2027(z, y);
   }
 
@@ -1502,8 +1694,15 @@
       els.yearInput.value = '';
       els.yearHint.classList.remove('is-error');
       els.yearHint.textContent = '입춘(2월 4일경) 이전 출생은 전년 띠로 계산해 주세요. 음력 생일은 그 해 띠 기준입니다.';
-      show2027(ZODIACS[Number(b.getAttribute('data-i'))], '');
+      var z27 = ZODIACS[Number(b.getAttribute('data-i'))];
+      openStrip('y2027', z27, null, true);
+      show2027(z27, '', true);
     });
+
+    makeStrip('y2027', els.grid2027, function (z, y) {
+      els.yearInput.value = String(y);
+      show2027(z, y);
+    }, function () { scrollToResult(els.res2027); });
 
     if (els.gridMe && els.gridYou) {
       els.gridMe.innerHTML = zodiacButtons('me');
@@ -1515,6 +1714,13 @@
       els.gridYou.addEventListener('click', function (e) {
         var b = e.target.closest('.zodiac');
         if (b) pickMatch('you', ZODIACS[Number(b.getAttribute('data-i'))]);
+      });
+      makeStrip('me', els.gridMe, function (z, y) { pickMatchYear('me', y); }, function () {
+        if (matchSel.you) scrollToResult(els.resMatch);
+        else window.scrollTo({ top: Math.max(0, els.gridYou.getBoundingClientRect().top + window.pageYOffset - 120), behavior: 'smooth' });
+      });
+      makeStrip('you', els.gridYou, function (z, y) { pickMatchYear('you', y); }, function () {
+        if (matchSel.me) scrollToResult(els.resMatch);
       });
     }
 
