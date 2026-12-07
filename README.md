@@ -70,3 +70,13 @@ git add -A && git commit -m "config 수정" && git push
 - 운세 문구나 상품을 바꾸면 `node tools/build-seo.js` 로 다시 만들어 주세요 (playwright 필요).
 - 네이버 서치어드바이저 · 구글 서치콘솔에 사이트를 등록하고 `sitemap.xml` 주소를 제출하세요.
 - 카톡·SNS 미리보기 이미지는 `assets/og.png` (1200×630) 입니다.
+
+## 인스타·페이스북 카드뉴스 (매일 자동)
+
+- **매일 밤 9시(KST)** GitHub Actions(`.github/workflows/cardnews.yml`)가 다음 날 카드뉴스 9장을 만들어 올립니다.
+- 휴대폰에서 보기: `https://ayofrenz-dev.github.io/unse-daily/cardnews/` → 날짜 누르기 → 사진 길게 눌러 저장 → 캡션 복사
+- 직접 만들기: `node tools/cardnews.js 2026-12-08` (날짜를 비우면 내일). GitHub 웹 → Actions → '매일 카드뉴스 만들기' → Run workflow 로도 됩니다.
+- 구성: 1 표지(일진) → 2 오늘은 어떤 날 → 3~8 띠별 운세(2띠씩, 연생별 한 줄) → 9 2027 신년운세·궁합 안내
+- 띠별 총운·행운의 색·할 일은 사이트와 같은 계산이라 카드와 사이트 결과가 같습니다.
+- 그림 바꾸기: `tools/art/` 에 `cover.jpg`(1080×800), `day.jpg`(1080×320), `pair1~6.jpg`(1080×290, 쥐·소 / 호랑이·토끼 / 용·뱀 / 말·양 / 원숭이·닭 / 개·돼지), `cta.jpg`(1080×170)를 넣으면 자동 그림 대신 씁니다.
+- 14일이 지난 카드는 자동으로 지워집니다.

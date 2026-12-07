@@ -555,6 +555,9 @@
 
   function kstToday() {
     var now = new Date();
+    /* ?date=2026-12-08 로 특정 날짜 보기 (카드뉴스 미리 만들기용) */
+    var qd = (location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/) || [])[1];
+    if (qd) now = new Date(qd + 'T12:00:00+09:00');
     var p = {};
     new Intl.DateTimeFormat('en-US', {
       timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
@@ -612,6 +615,7 @@
     return {
       z: z, total: total, money: money, love: love, work: work, band: band,
       summary: openLine + ' ' + bodyLine + ' ' + closeLine,
+      openLine: openLine, bodyLine: bodyLine, closeLine: closeLine, dominant: dominant,
       kws: kws, color: color, num: num, time: time, doIt: doIt, dontIt: dontIt
     };
   }
@@ -1510,6 +1514,9 @@
     bindClickTracking();
     route();
   }
+
+  /* 카드뉴스 생성기(tools/cardnews.js)가 같은 운세를 쓰도록 공개 */
+  window.UNSE_API = { ZODIACS: ZODIACS, SLUGS: SLUGS, TODAY: TODAY, todayFortune: todayFortune };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
