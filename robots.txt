@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ayofrenz-dev.github.io/unse-daily/sitemap.xml

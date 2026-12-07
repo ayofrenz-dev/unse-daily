@@ -22,6 +22,14 @@ window.UNSE_CONFIG = {
   kakaoChannelUrl: 'http://pf.kakao.com/_xmxnxlxib',
   kakaoChannelName: '운세',
 
+  /* 방문 통계 (Google Analytics 4) -----------------------
+     analytics.google.com 에서 '측정 ID'(G-로 시작)를 만들어 넣으면
+     방문자 수와 쿠팡·뉴스·카톡 버튼 클릭 수를 볼 수 있습니다.
+     예) ga4Id: 'G-ABCD123456' */
+  analytics: {
+    ga4Id: ''
+  },
+
   /* 2) 광고(애드센스 / 제휴 배너) -------------------------
      [방법 A] 애드센스 승인 후
         - enabled: true

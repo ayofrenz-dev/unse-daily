@@ -402,6 +402,74 @@
     '15:00~17:00', '17:00~19:00', '19:00~21:00', '21:00~23:00'
   ];
 
+  /* 주소용 영문 이름 (#today-sheep, #2027-sheep, #match-sheep-horse, ?tti=양) */
+  var SLUGS = ['rat', 'ox', 'tiger', 'rabbit', 'dragon', 'snake', 'horse', 'sheep', 'monkey', 'rooster', 'dog', 'pig'];
+
+  /* ---------------------------------------------------------
+     띠 궁합 — 지지(子丑寅…) 관계로 판정
+     --------------------------------------------------------- */
+  var YUKHAP = { 0: 1, 1: 0, 2: 11, 11: 2, 3: 10, 10: 3, 4: 9, 9: 4, 5: 8, 8: 5, 6: 7, 7: 6 };
+  var SAMHAP = [[8, 0, 4], [11, 3, 7], [2, 6, 10], [5, 9, 1]];
+  var WONJIN = { 0: 7, 7: 0, 1: 6, 6: 1, 2: 9, 9: 2, 3: 8, 8: 3, 4: 11, 11: 4, 5: 10, 10: 5 };
+  var MATCH = {
+    yukhap: { base: 92, label: '육합(六合)', title: '서로의 빈 곳을 채우는 짝',
+      text: '두 띠는 짝을 이루어 하나가 되는 <b>육합</b>의 관계입니다. 한 사람이 부족한 부분을 다른 사람이 자연스럽게 메워 주기 때문에, 함께 있을수록 편안해지고 일도 수월하게 풀립니다.',
+      love: '말하지 않아도 마음이 통하는 편이라 오래 갈수록 더 단단해집니다.',
+      work: '역할을 나누면 손발이 척척 맞습니다. 동업·협업 궁합으로도 좋습니다.',
+      good: ['함께 있으면 마음이 놓입니다', '서로의 약점을 덮어 줍니다', '오래 갈수록 깊어집니다'],
+      care: '너무 편해서 고마움을 잊기 쉽습니다. 작은 표현을 아끼지 마세요.' },
+    samhap: { base: 88, label: '삼합(三合)', title: '같은 방향을 보는 동료',
+      text: '두 띠는 같은 기운으로 뭉치는 <b>삼합</b>의 관계입니다. 목표와 가치관이 비슷해 대화가 잘 통하고, 함께 무언가를 이뤄 낼 때 힘이 배로 커집니다.',
+      love: '친구 같은 연인입니다. 함께 계획을 세울 때 가장 행복합니다.',
+      work: '같은 목표를 향해 달릴 때 최고의 팀이 됩니다.',
+      good: ['대화가 잘 통합니다', '목표를 함께 세우기 좋습니다', '서로를 응원하는 힘이 큽니다'],
+      care: '둘 다 같은 쪽만 보다 놓치는 것이 생길 수 있습니다. 가끔은 반대 의견도 들어 보세요.' },
+    same: { base: 76, label: '같은 띠', title: '거울을 보는 듯한 사이',
+      text: '같은 띠끼리는 성격과 생활 리듬이 비슷해 처음부터 쉽게 친해집니다. 서로를 잘 이해하지만, 단점까지 닮아 있어 부딪힐 때는 둘 다 물러서지 않을 수 있습니다.',
+      love: '공감은 최고, 다만 고집이 부딪히는 날엔 한 사람이 먼저 웃어 주세요.',
+      work: '호흡은 잘 맞지만 같은 실수를 함께 할 수 있으니 확인 담당을 정하세요.',
+      good: ['취향과 리듬이 비슷합니다', '설명하지 않아도 이해합니다', '함께하는 시간이 편합니다'],
+      care: '비슷한 만큼 경쟁심이 생길 수 있습니다. 서로의 몫을 나눠 두면 좋습니다.' },
+    normal: { base: 70, label: '평(平)', title: '노력할수록 좋아지는 사이',
+      text: '두 띠는 특별히 끌어당기지도, 밀어내지도 않는 <b>무난한 관계</b>입니다. 처음엔 잔잔하지만, 함께 보내는 시간과 노력에 따라 얼마든지 좋은 궁합으로 자랄 수 있습니다.',
+      love: '서로에게 관심을 표현할수록 온도가 올라갑니다.',
+      work: '역할과 기한을 분명히 하면 무리 없이 잘 굴러갑니다.',
+      good: ['큰 갈등이 적습니다', '서로의 영역을 존중합니다', '노력한 만큼 가까워집니다'],
+      care: '무심함이 쌓이면 거리가 생깁니다. 정기적으로 함께하는 시간을 만드세요.' },
+    wonjin: { base: 58, label: '원진(怨嗔)', title: '끌리지만 오해가 잦은 사이',
+      text: '두 띠는 <b>원진</b>의 관계로, 서로 끌리면서도 사소한 일로 서운함이 쌓이기 쉽습니다. 나쁜 궁합이라기보다 <b>말하는 방식</b>이 달라 생기는 오해가 많은 사이입니다.',
+      love: '서운한 건 그날 바로, 부드럽게 말하는 것이 이 궁합의 비결입니다.',
+      work: '구두 약속보다 메시지로 정리해 두면 오해가 크게 줄어듭니다.',
+      good: ['서로에게 묘하게 끌립니다', '다른 시각을 배울 수 있습니다', '오해만 풀면 깊어집니다'],
+      care: '추측으로 판단하지 말고, 궁금하면 직접 물어보세요.' },
+    chung: { base: 54, label: '충(沖)', title: '부딪히며 단단해지는 사이',
+      text: '두 띠는 정반대 자리에서 마주 보는 <b>충</b>의 관계입니다. 성향이 달라 자주 부딪히지만, 그만큼 서로에게 자극이 되고 혼자서는 못 볼 것을 보게 해 줍니다.',
+      love: '다름을 인정하는 순간 오히려 가장 역동적인 커플이 됩니다.',
+      work: '서로 다른 강점을 나눠 맡으면 빈틈없는 팀이 됩니다.',
+      good: ['서로에게 좋은 자극이 됩니다', '부족한 점을 정확히 짚어 줍니다', '함께 성장하는 사이입니다'],
+      care: '같은 일을 같은 방식으로 하려 하면 부딪힙니다. 역할을 나누세요.' }
+  };
+
+  function matchType(a, b) {
+    if (a === b) return 'same';
+    if (YUKHAP[a] === b) return 'yukhap';
+    for (var g = 0; g < SAMHAP.length; g++) {
+      if (SAMHAP[g].indexOf(a) > -1 && SAMHAP[g].indexOf(b) > -1) return 'samhap';
+    }
+    if (Math.abs(a - b) === 6) return 'chung';
+    if (WONJIN[a] === b) return 'wonjin';
+    return 'normal';
+  }
+
+  function matchFortune(za, zb) {
+    var type = matchType(za.i, zb.i);
+    var M = MATCH[type];
+    var lo = Math.min(za.i, zb.i), hi = Math.max(za.i, zb.i);
+    var r = seeded(hash32('unse|match|' + lo + '|' + hi));
+    var score = clamp(M.base + Math.round(r() * 6 - 3), 40, 98);
+    return { a: za, b: zb, type: type, M: M, score: score };
+  }
+
   var OH_KR = { '수': '물', '목': '나무', '화': '불', '토': '흙', '금': '쇠' };
 
   /* ---------------------------------------------------------
@@ -848,7 +916,7 @@
   function actionsHTML(kind) {
     return '<div class="actions">' +
       '<button class="btn btn-outline" type="button" data-act="share" data-kind="' + kind + '">🔗 ' +
-        (kind === 'today' ? '오늘의 운세 공유하기' : '2027 운세 공유하기') + '</button>' +
+        (kind === 'today' ? '오늘의 운세 공유하기' : (kind === 'match' ? '궁합 결과 공유하기' : '2027 운세 공유하기')) + '</button>' +
       '<button class="btn btn-kakao" type="button" data-act="kakao">💬 카톡 \'' +
         (CFG.kakaoChannelName || '운세') + '\' 채널 소식 받기</button>' +
       '<p class="actions-note">공유 버튼을 누르면 결과가 복사됩니다. 카톡에 붙여넣기만 하면 돼요.</p>' +
@@ -1008,11 +1076,91 @@
   /* ---------------------------------------------------------
      화면 조작
      --------------------------------------------------------- */
+  function matchHTML(f) {
+    var a = f.a, b = f.b, M = f.M;
+    var paras = [
+      a.name + '띠와 ' + b.name + '띠의 궁합은 <b>' + f.score + '점</b>입니다. ' + M.text,
+      '<b>연애 궁합</b> — ' + M.love,
+      '<b>일·친구 궁합</b> — ' + M.work
+    ];
+    return '<article class="card">' +
+        '<div class="result-head">' +
+          '<div class="zodiac-badge match-badge">' + a.emoji + '<i>💗</i>' + b.emoji + '</div>' +
+          '<div class="head-text">' +
+            '<h2>' + a.name + '띠 × ' + b.name + '띠</h2>' +
+            '<p class="date-line">' + M.label + ' · ' + M.title + '</p>' +
+          '</div>' +
+          ringHTML(f.score, '궁합') +
+        '</div>' +
+        '<div class="prose">' + paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
+        '<p class="section-label">잘 맞는 점</p>' +
+        '<ul class="match-good">' + M.good.map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ul>' +
+        '<p class="section-label">조심할 점</p>' +
+        '<div class="year-oneline">' + M.care + '</div>' +
+        pickCard(a, 'love', '두 사람을 위한 아이템') +
+        ((CFG.coupang || {}).enabled ? '<p class="disclosure">' + escapeHtml((CFG.coupang || {}).disclosure || '') + '</p>' : '') +
+        newsInline(a, 2) +
+      '</article>' +
+      actionsHTML('match');
+  }
+
+  /* ---------------------------------------------------------
+     주소(해시) — 결과를 바로 여는 링크
+     --------------------------------------------------------- */
+  function zodiacByKey(key) {
+    key = String(key || '').trim().toLowerCase();
+    if (!key) return null;
+    var idx = SLUGS.indexOf(key);
+    if (idx > -1) return ZODIACS[idx];
+    for (var k = 0; k < ZODIACS.length; k++) {
+      if (ZODIACS[k].name === key || ZODIACS[k].name + '띠' === key) return ZODIACS[k];
+    }
+    return null;
+  }
+
+  function setHash(h) {
+    try { history.replaceState(null, '', location.pathname + (h ? '#' + h : '')); } catch (e) {}
+  }
+
+  /* ---------------------------------------------------------
+     방문 통계 (GA4) — config.js 의 analytics.ga4Id 를 넣으면 켜집니다
+     --------------------------------------------------------- */
+  function loadAnalytics() {
+    var id = String(((CFG.analytics || {}).ga4Id) || '').trim();
+    if (!id) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(s);
+  }
+
+  function track(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  }
+
+  function bindClickTracking() {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      if (/coupang\.com/.test(href)) track('click_coupang', { link_url: href, link_text: label });
+      else if (/newspic\.kr/.test(href)) track('click_news', { link_url: href, link_text: label });
+    }, true);
+  }
+
   var els = {
     gridToday: document.getElementById('zodiac-grid-today'),
     grid2027: document.getElementById('zodiac-grid-2027'),
     resToday: document.getElementById('today-result'),
     res2027: document.getElementById('y2027-result'),
+    resMatch: document.getElementById('match-result'),
+    gridMe: document.getElementById('zodiac-grid-me'),
+    gridYou: document.getElementById('zodiac-grid-you'),
     chip: document.getElementById('today-chip'),
     heroDate: document.getElementById('hero-date'),
     yearInput: document.getElementById('birth-year'),
@@ -1058,6 +1206,8 @@
     animateBars(els.resToday);
     scrollToResult(els.resToday);
     bindResultActions(els.resToday, 'today', z, f);
+    setHash('today-' + SLUGS[z.i]);
+    track('view_fortune', { kind: 'today', zodiac: z.name });
   }
 
   function show2027(z, birthYear) {
@@ -1068,6 +1218,33 @@
     setActive(els.grid2027, z.i);
     scrollToResult(els.res2027);
     bindResultActions(els.res2027, 'y2027', z, f);
+    setHash('2027-' + SLUGS[z.i]);
+    track('view_fortune', { kind: 'y2027', zodiac: z.name });
+  }
+
+  var matchSel = { me: null, you: null };
+  function showMatch() {
+    if (!matchSel.me || !matchSel.you) return;
+    var f = matchFortune(matchSel.me, matchSel.you);
+    els.resMatch.hidden = false;
+    els.resMatch.innerHTML = matchHTML(f);
+    scrollToResult(els.resMatch);
+    bindResultActions(els.resMatch, 'match', matchSel.me, f);
+    setHash('match-' + SLUGS[matchSel.me.i] + '-' + SLUGS[matchSel.you.i]);
+    track('view_fortune', { kind: 'match', zodiac: matchSel.me.name + '-' + matchSel.you.name });
+  }
+
+  function pickMatch(which, z) {
+    matchSel[which] = z;
+    setActive(which === 'me' ? els.gridMe : els.gridYou, z.i);
+    if (which === 'me' && !matchSel.you) {
+      var y = els.gridYou;
+      if (y) {
+        var top = y.getBoundingClientRect().top + window.pageYOffset - 120;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    }
+    showMatch();
   }
 
   /* ---------------------------------------------------------
@@ -1112,8 +1289,15 @@
 
   function siteUrl() {
     var u = (CFG.siteUrl || '').trim();
-    if (u) return u;
-    return location.origin + location.pathname;
+    if (!u) u = location.origin + location.pathname;
+    return u + (location.hash || '');
+  }
+
+  function shareTextMatch(f) {
+    return '💞 ' + f.a.name + '띠 × ' + f.b.name + '띠 궁합 ' + f.score + '점\n' +
+      f.M.label + ' · ' + f.M.title + '\n' +
+      '연애: ' + f.M.love + '\n\n' +
+      '우리 궁합도 무료로 보기 → ' + siteUrl();
   }
 
   function shareTextToday(z, f) {
@@ -1137,13 +1321,14 @@
     var shareBtn = root.querySelector('[data-act="share"]');
     if (shareBtn) {
       shareBtn.addEventListener('click', function () {
-        var text = kind === 'today' ? shareTextToday(z, f) : shareText2027(z, f);
+        var text = kind === 'today' ? shareTextToday(z, f) : (kind === 'match' ? shareTextMatch(f) : shareText2027(z, f));
+        track('share', { kind: kind, zodiac: z.name });
         copyShare(text, '운세를 복사했어요. 카톡에 붙여넣기 하세요!');
       });
     }
     var kBtn = root.querySelector('[data-act="kakao"]');
     if (kBtn) {
-      kBtn.addEventListener('click', openKakao);
+      kBtn.addEventListener('click', function () { track('click_kakao', { kind: kind }); openKakao(); });
     }
     pushAds(root);
   }
@@ -1192,15 +1377,43 @@
           x.classList.toggle('is-active', on);
           x.setAttribute('aria-selected', on ? 'true' : 'false');
         });
-        document.getElementById('panel-today').hidden = name !== 'today';
-        document.getElementById('panel-y2027').hidden = name !== 'y2027';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        ['today', 'y2027', 'match'].forEach(function (n) {
+          var panel = document.getElementById('panel-' + n);
+          if (panel) panel.hidden = name !== n;
+        });
+        if (!t._silent) window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
+  }
 
-    if (window.location.hash === '#newyear') {
-      var yTab = document.querySelector('.tab[data-tab="y2027"]');
-      if (yTab) yTab.click();
+  function openTab(name) {
+    var t = document.querySelector('.tab[data-tab="' + name + '"]');
+    if (!t) return;
+    t._silent = true; t.click(); t._silent = false;
+  }
+
+  /* 주소로 바로 열기
+     #newyear · #2027-sheep · #today-sheep · #match · #match-sheep-horse
+     ?tti=양 (오늘의 운세) · ?tti=양&tab=2027 */
+  function route() {
+    var h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    var q = new URLSearchParams(location.search);
+    var tti = q.get('tti');
+    var m;
+    if (tti && zodiacByKey(tti)) {
+      var tab = q.get('tab');
+      if (tab === '2027' || tab === 'newyear') { openTab('y2027'); show2027(zodiacByKey(tti), ''); }
+      else showToday(zodiacByKey(tti));
+      return;
+    }
+    if (h === 'newyear' || h === '2027') { openTab('y2027'); return; }
+    if (h === 'match') { openTab('match'); return; }
+    if ((m = h.match(/^(?:2027|newyear)-(.+)$/)) && zodiacByKey(m[1])) { openTab('y2027'); show2027(zodiacByKey(m[1]), ''); return; }
+    if ((m = h.match(/^today-(.+)$/)) && zodiacByKey(m[1])) { showToday(zodiacByKey(m[1])); return; }
+    if ((m = h.match(/^match-([a-z]+)(?:-([a-z]+))?$/)) && zodiacByKey(m[1])) {
+      openTab('match');
+      pickMatch('me', zodiacByKey(m[1]));
+      if (m[2] && zodiacByKey(m[2])) pickMatch('you', zodiacByKey(m[2]));
     }
   }
 
@@ -1272,6 +1485,19 @@
       show2027(ZODIACS[Number(b.getAttribute('data-i'))], '');
     });
 
+    if (els.gridMe && els.gridYou) {
+      els.gridMe.innerHTML = zodiacButtons('me');
+      els.gridYou.innerHTML = zodiacButtons('you');
+      els.gridMe.addEventListener('click', function (e) {
+        var b = e.target.closest('.zodiac');
+        if (b) pickMatch('me', ZODIACS[Number(b.getAttribute('data-i'))]);
+      });
+      els.gridYou.addEventListener('click', function (e) {
+        var b = e.target.closest('.zodiac');
+        if (b) pickMatch('you', ZODIACS[Number(b.getAttribute('data-i'))]);
+      });
+    }
+
     els.yearBtn.addEventListener('click', handleYear);
     els.yearInput.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); handleYear(); }
@@ -1280,6 +1506,9 @@
     bindTabs();
     renderMonetize();
     loadAdsScript();
+    loadAnalytics();
+    bindClickTracking();
+    route();
   }
 
   if (document.readyState === 'loading') {

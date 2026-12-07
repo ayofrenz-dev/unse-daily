@@ -11,13 +11,19 @@
 <meta property="og:title" content="운세 · 오늘의 띠별 운세 (무료)">
 <meta property="og:description" content="띠만 고르면 끝. 오늘의 총운·재물·연애·일/건강과 행운의 한 수, 2027 정미년 신년운세까지 무료로.">
 <meta property="og:url" content="https://ayofrenz-dev.github.io/unse-daily/">
+<meta property="og:image" content="https://ayofrenz-dev.github.io/unse-daily/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="운세">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ayofrenz-dev.github.io/unse-daily/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=20261206k">
+<link rel="stylesheet" href="style.css?v=20261207a">
 </head>
 <body>
 <div class="app">
@@ -36,6 +42,7 @@
   <nav class="tabs" role="tablist" aria-label="운세 종류">
     <button class="tab is-active" role="tab" aria-selected="true" data-tab="today">오늘의 띠별 운세</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="y2027">2027 신년운세</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="match">띠 궁합</button>
   </nav>
 
   <main>
@@ -90,6 +97,36 @@
       </details>
 
       <div id="y2027-result" class="results" hidden></div>
+
+      <nav class="seo-links" aria-label="띠별 2027 신년운세">
+        <p class="picker-label">띠별 2027 신년운세 전체 보기</p>
+        <div class="seo-link-grid">
+          <a href="2027/rat.html">쥐띠</a><a href="2027/ox.html">소띠</a><a href="2027/tiger.html">호랑이띠</a><a href="2027/rabbit.html">토끼띠</a>
+          <a href="2027/dragon.html">용띠</a><a href="2027/snake.html">뱀띠</a><a href="2027/horse.html">말띠</a><a href="2027/sheep.html">양띠</a>
+          <a href="2027/monkey.html">원숭이띠</a><a href="2027/rooster.html">닭띠</a><a href="2027/dog.html">개띠</a><a href="2027/pig.html">돼지띠</a>
+        </div>
+      </nav>
+    </section>
+
+    <!-- ============ 띠 궁합 ============ -->
+    <section class="panel" id="panel-match" role="tabpanel" hidden>
+      <div class="hero">
+        <p class="hero-kicker">띠 궁합 · 연애 · 친구 · 동료</p>
+        <h2 class="hero-title">우리 둘, 잘 맞을까?</h2>
+        <p class="hero-sub">내 띠와 상대 띠를 고르면 <b>궁합 점수</b>와 연애·일 궁합, 잘 맞는 점과 조심할 점을 바로 알려드려요.</p>
+      </div>
+
+      <div class="picker">
+        <p class="picker-label">① 내 띠</p>
+        <div class="zodiac-grid zodiac-grid-sm" id="zodiac-grid-me"></div>
+      </div>
+      <div class="picker">
+        <p class="picker-label">② 상대 띠</p>
+        <div class="zodiac-grid zodiac-grid-sm" id="zodiac-grid-you"></div>
+        <p class="picker-hint">궁합은 띠(지지)끼리의 합·충 관계로 본 <b>재미용</b> 풀이예요.</p>
+      </div>
+
+      <div id="match-result" class="results" hidden></div>
     </section>
 
   </main>
@@ -104,7 +141,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="config.js?v=20261206k"></script>
-<script src="app.js?v=20261206k"></script>
+<script src="config.js?v=20261207a"></script>
+<script src="app.js?v=20261207a"></script>
 </body>
 </html>

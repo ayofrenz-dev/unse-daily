@@ -16,6 +16,7 @@
 | 메인 '오늘의 이슈' 뉴스 카드 | `news.items` (제목·출처·시간·링크·`thumb` 사진), `news.nativeHtml` (애드핏·데이블·타불라·애드센스 광고 코드) |
 | 메인 '오늘의 인기 개운 아이템' | `coupang.main.items` (3개), `coupang.main.allUrl` (쿠팡에서 확인하기 버튼) |
 | 결과 화면 오행별 추천템 | `coupang.items` (오행별 3개), 각 상품의 `link` |
+| 방문 통계 (GA4) | `analytics.ga4Id` (G-로 시작하는 측정 ID) |
 | 상품 사진·한 줄 코멘트 | 각 상품의 `image`(assets/products/ 안 파일), `reason`(운세·개운 한 줄, 15~25자) |
 
 > 상품 `price` 값은 참고용으로만 남아 있고 **화면에는 표시되지 않습니다**. 카드에는 사진·상품명·`reason` 한 줄만 나옵니다.
@@ -47,3 +48,25 @@ git add -A && git commit -m "config 수정" && git push
 - 오늘의 운세: `날짜(KST) + 띠` 해시 → 같은 날 같은 띠는 항상 같은 결과, 날짜가 바뀌면 새로 바뀝니다.
 - 2027 신년운세: `띠` 해시 → 12개월 점수와 조언이 고정되어 매번 같은 결과가 나옵니다.
 - 모든 결과는 오락·참고용입니다.
+
+## 바로가기 주소 (카톡 메시지 버튼·SNS용)
+
+| 주소 | 열리는 화면 |
+|---|---|
+| `…/unse-daily/#today-sheep` 또는 `?tti=양` | 양띠 오늘의 운세 |
+| `…/unse-daily/#2027-sheep` 또는 `?tti=양&tab=2027` | 양띠 2027 신년운세 |
+| `…/unse-daily/#newyear` | 2027 신년운세 탭 |
+| `…/unse-daily/#match` | 띠 궁합 탭 |
+| `…/unse-daily/#match-sheep-horse` | 양띠 × 말띠 궁합 |
+| `…/unse-daily/2027/sheep.html` | 검색용 양띠 2027 신년운세 페이지 |
+
+띠 영문 이름: rat(쥐) ox(소) tiger(호랑이) rabbit(토끼) dragon(용) snake(뱀) horse(말) sheep(양) monkey(원숭이) rooster(닭) dog(개) pig(돼지)
+
+결과를 보면 주소가 자동으로 바뀌어서, '공유하기'로 복사한 링크를 누르면 같은 결과가 바로 열립니다.
+
+## 검색 노출 (띠별 페이지 · sitemap)
+
+- `2027/*.html` 12개는 글이 처음부터 보이는 검색용 페이지입니다. `sitemap.xml`, `robots.txt` 포함.
+- 운세 문구나 상품을 바꾸면 `node tools/build-seo.js` 로 다시 만들어 주세요 (playwright 필요).
+- 네이버 서치어드바이저 · 구글 서치콘솔에 사이트를 등록하고 `sitemap.xml` 주소를 제출하세요.
+- 카톡·SNS 미리보기 이미지는 `assets/og.png` (1200×630) 입니다.
