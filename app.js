@@ -939,13 +939,13 @@
       '<span class="bar-val">' + value + '</span></div>';
   }
 
-  function actionsHTML(kind) {
-    return '<div class="actions">' +
+  function actionsHTML(kind, top) {
+    return '<div class="actions' + (top ? ' actions-top' : '') + '">' +
       '<button class="btn btn-outline" type="button" data-act="share" data-kind="' + kind + '">🔗 ' +
         (kind === 'today' ? '오늘의 운세 공유하기' : (kind === 'match' ? '궁합 결과 공유하기' : '2027 운세 공유하기')) + '</button>' +
       '<button class="btn btn-kakao" type="button" data-act="kakao">💬 카톡 \'' +
         (CFG.kakaoChannelName || '운세') + '\' 채널 소식 받기</button>' +
-      '<p class="actions-note">공유 버튼을 누르면 결과가 복사됩니다. 카톡에 붙여넣기만 하면 돼요.</p>' +
+      (top ? '' : '<p class="actions-note">공유 버튼을 누르면 결과가 복사됩니다. 카톡에 붙여넣기만 하면 돼요.</p>') +
       '</div>';
   }
 
@@ -967,7 +967,8 @@
       dayPick('md|' + z.i, D.mind)
     ];
 
-    return '<article class="card">' +
+    return actionsHTML('today', true) +
+      '<article class="card">' +
         '<div class="result-head">' +
           '<div class="zodiac-badge">' + z.emoji + '</div>' +
           '<div class="head-text">' +
@@ -1352,18 +1353,16 @@
   }
 
   function bindResultActions(root, kind, z, f) {
-    var shareBtn = root.querySelector('[data-act="share"]');
-    if (shareBtn) {
+    Array.prototype.forEach.call(root.querySelectorAll('[data-act="share"]'), function (shareBtn) {
       shareBtn.addEventListener('click', function () {
         var text = kind === 'today' ? shareTextToday(z, f) : (kind === 'match' ? shareTextMatch(f) : shareText2027(z, f));
         track('share', { kind: kind, zodiac: z.name });
         copyShare(text, '운세를 복사했어요. 카톡에 붙여넣기 하세요!');
       });
-    }
-    var kBtn = root.querySelector('[data-act="kakao"]');
-    if (kBtn) {
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-act="kakao"]'), function (kBtn) {
       kBtn.addEventListener('click', function () { track('click_kakao', { kind: kind }); openKakao(); });
-    }
+    });
     pushAds(root);
   }
 
