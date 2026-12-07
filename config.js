@@ -140,7 +140,7 @@ window.UNSE_CONFIG = {
        해당 자리에 맞는 상품 하나가 골라져 나옵니다. 여러 개 넣으면 띠마다 바뀝니다. */
     picks: {
       total: [
-        { image: 'assets/products/julliette-necklace.jpg', emoji: '💍', reason: '오늘의 총운을 받쳐 주는 금의 기운', name: '주리에떼 14K 18K 금 목걸이', desc: '오늘의 총운을 받쳐 주는 금(金) 기운', price: '178,800원', keyword: '14K 금 목걸이', link: 'https://link.coupang.com/a/jg0Wu3qMCW' },
+        { image: 'assets/products/julliette-necklace.jpg', emoji: '💍', reason: '총운을 받쳐 주는 금(金)의 기운', name: '주리에떼 14K 18K 금 목걸이', desc: '오늘의 총운을 받쳐 주는 금(金) 기운', price: '178,800원', keyword: '14K 금 목걸이', link: 'https://link.coupang.com/a/jg0Wu3qMCW' },
         { image: 'assets/products/dreame-robot.jpg', emoji: '🤖', reason: '흐름을 놓치지 않게 집안을 정리하는', name: '드리미 L10s Ultra Gen3 로봇청소기', desc: '흐름을 놓치지 않는 집안 정리', price: '532,530원', keyword: '물걸레 로봇청소기', link: 'https://link.coupang.com/a/jg0GmUMVPM' }
       ],
       money: [
