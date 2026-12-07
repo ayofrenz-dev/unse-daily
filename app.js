@@ -1576,6 +1576,13 @@
       '<p class="yd-age">올해 생일이 지나면 <b>만 ' + age + '세</b> · ' + AGE_BANDS[bi].label + '</p>' +
       '<p><b>타고난 기운</b> — ' + I.color + ' ' + z.name + '띠는 ' + EL_NATURE[I.el] + '.</p>' +
       '<p><b>' + AGE_BANDS[bi].label + ' ' + z.name + '띠 오늘의 한 마디</b> — ' + dayPick('age|' + z.i + '|' + bi, AGE_TODAY[bi]) + '</p>' +
+      (function () {
+        var r = seeded(hash32('unse|todayyear|' + TODAY.key + '|' + b.y));
+        var star = 3 + Math.floor(r() * 3);
+        var EL_LUCK = { '목': '초록색 · 동쪽', '화': '빨간색 · 남쪽', '토': '노란색 · 집 가까운 곳', '금': '흰색 · 서쪽', '수': '남색 · 북쪽' };
+        return '<p><b>' + I.short + '년생 오늘의 기운</b> — <span class="yd-star">' +
+          '★★★★★'.slice(0, star) + '<i>' + '★★★★★'.slice(star) + '</i></span> · 기운을 보태는 색·방향: ' + EL_LUCK[I.el] + '</p>';
+      })() +
     '</div>';
   }
 

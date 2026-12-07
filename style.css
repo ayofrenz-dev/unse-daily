@@ -859,3 +859,5 @@ body{
   position: absolute; top: 6px; right: 9px;
   font-size: 8.5px; font-weight: 800; letter-spacing: .06em; color: var(--muted-2); opacity: .8;
 }
+.yd-star{ color: var(--gold-bright); letter-spacing: 1px; }
+.yd-star i{ font-style: normal; color: rgba(255, 255, 255, .18); }
