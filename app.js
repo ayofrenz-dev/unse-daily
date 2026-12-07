@@ -763,6 +763,25 @@
     return '';
   }
 
+  // 신년운세 본문 사이사이에 넣는 작은 개운 아이템 (기존 카드의 약 50% 크기)
+  function coupangMini(z, start, withNote) {
+    var C = CFG.coupang || {};
+    if (!C.enabled || !C.items) return '';
+    var all = C.items[z.ohaeng] || [];
+    if (!all.length) return '';
+    var picks = [];
+    for (var i = 0; i < Math.min(2, all.length); i++) picks.push(all[(start + i) % all.length]);
+    return '<div class="shop-mini">' +
+      '<div class="sm-head"><b>오늘의 개운 아이템</b><span>AD · 쿠팡 파트너스</span></div>' +
+      '<div class="sm-list">' + picks.map(function (it) {
+        return '<a class="sm-card" href="' + escapeHtml(shopHref(it)) + '" target="_blank" rel="noopener sponsored">' +
+          thumbHTML(it, 'sm-thumb') +
+          '<span class="sm-name">' + escapeHtml(it.name) + '</span></a>';
+      }).join('') + '</div>' +
+      (withNote && C.disclosure ? '<p class="sm-note">' + C.disclosure + '</p>' : '') +
+      '</div>';
+  }
+
   function coupangSection(z) {
     var C = CFG.coupang || {};
     if (!C.enabled || !C.items) return '';
@@ -777,7 +796,6 @@
           '<strong>' + escapeHtml(it.name) + '</strong>' +
           (it.reason ? '<span class="shop-reason">' + escapeHtml(it.reason) + '</span>' : '') +
           '<p>' + escapeHtml(it.desc) + '</p>' +
-          '<div class="shop-foot"><span class="btn-mini">쿠팡에서 확인하기</span></div>' +
         '</div></a>';
     }).join('');
 
@@ -1035,7 +1053,7 @@
         '<span style="font-size:11px;color:var(--muted-2)">' + it.theme + '</span>' + tag +
         '<span class="m-score">' + it.score + '</span></div>' +
         '<p>' + it.text + '</p></li>';
-    }).join('');
+    });
 
     return '<article class="card">' +
         '<div class="result-head">' +
@@ -1054,6 +1072,7 @@
         '<p class="section-label">분기별 흐름</p>' +
         quarterHTML(f, z) +
         newsInline(z, 1) +
+        coupangMini(z, 0) +
 
         '<p class="section-label">월별 흐름</p>' +
         '<div class="chart">' + chart + '</div>' +
@@ -1065,11 +1084,12 @@
           (f.worstIdx + 1) + '월</b>입니다. 중요한 일은 좋은 달에, 큰 결정은 약한 달을 피해 잡아 보세요.</div>' +
 
         '<p class="section-label">1월부터 12월까지</p>' +
-        '<ul class="month-list">' + list + '</ul>' +
+        '<ul class="month-list">' + list.slice(0, 6).join('') + '</ul>' +
+        coupangMini(z, 2, true) +
+        '<ul class="month-list">' + list.slice(6).join('') + '</ul>' +
 
         '<div class="year-oneline" style="margin-top:16px">🔮 <b>2027년 한 마디</b><br>' + z.oneLine + '</div>' +
       '</article>' +
-      coupangSection(z) +
       actionsHTML('y2027');
   }
 
