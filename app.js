@@ -812,7 +812,6 @@
     return '<a class="news-card" href="' + escapeHtml(href) + '" target="_blank" rel="noopener sponsored">' +
       '<div class="news-thumb ' + tone + (img ? ' has-photo' : '') + '">' + media +
         (it.badge ? '<span class="news-badge">' + escapeHtml(it.badge) + '</span>' : '') +
-        '<span class="news-ad">AD</span>' +
       '</div>' +
       '<div class="news-body">' +
         '<strong class="news-title">' + escapeHtml(it.title) + '</strong>' +
