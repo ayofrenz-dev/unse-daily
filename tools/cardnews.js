@@ -6,7 +6,7 @@
    - 띠별 총운·행운의 색·할 일은 사이트(app.js)와 같은 계산이라 카드와 사이트가 항상 일치합니다.
    - 그림: tools/art/cover.jpg (표지 1080×1350, 아래쪽 날짜 칸은 매일 새로 씀)
            tools/art/zodiac/00.jpg ~ 11.jpg (띠별 상단 배너 3:1, 쥐=00 … 돼지=11)
-   - 글자는 인스타 안전지대 안에 둡니다: 오른쪽 140px(하트·댓글·공유·저장), 아래 200px(아이디·캡션), 위 110px(장 번호).
+   - 글자는 인스타 안전지대(위 110 · 아래 130 · 양옆 70px) 안에 둡니다.
 */
 const fs = require('fs');
 const path = require('path');
@@ -148,18 +148,11 @@ function zodiacText(f, g) {
 const ZART = (i) => 'file://' + path.join(__dirname, 'art', 'zodiac', String(i).padStart(2, '0') + '.jpg');
 const ZFACE = (i) => 'file://' + path.join(__dirname, 'art', 'zodiac', 'face_' + String(i).padStart(2, '0') + '.jpg'); // 표지에서 잘라 낸 얼굴
 const INK = '#3d2b1f', YEL = '#fcde7f', CREAM = '#fffaea', ORG = '#ef7f3a';
-/* 카드 바탕색 (배너의 노랑과 구분되게). 표지는 그림 그대로 */
-const THEMES = {
-  yellow: { bg: YEL, fg: INK, pillBg: INK, pillFg: YEL, dot: '#fff' },
-  cream: { bg: '#fbf4e2', fg: INK, pillBg: INK, pillFg: YEL, dot: '#f2cf6b' },
-  peach: { bg: '#fbe3d2', fg: INK, pillBg: INK, pillFg: YEL, dot: '#fff' },
-  choco: { bg: '#4a3426', fg: '#fff1cf', pillBg: YEL, pillFg: INK, dot: YEL }
-};
-const TH = THEMES[process.env.THEME] || THEMES.cream;
+/* 카드 바탕: 배너의 노랑과 구분되는 크림색 (표지는 그림 그대로) */
+const BG = '#fbf4e2';
 const MEDAL = ['#f2b51f', '#b9c1cc', '#d08a4e'];
-/* 인스타 안전지대: 오른쪽(하트·댓글·공유·저장 버튼), 아래(아이디·캡션), 위 오른쪽(장 번호)을 피해 글자를 둡니다 */
-const SAFE = { top: 110, bottom: 200, left: 64, right: 140 };
-const PAD = `padding-left:${SAFE.left}px;padding-right:${SAFE.right}px`;
+/* 인스타 안전지대: 위 오른쪽(장 번호), 아래(태그·음소거 아이콘), 프로필 격자(3:4)로 잘리는 양옆을 피해 글자를 둡니다 */
+const SAFE = { top: 110, bottom: 130, side: 70 };
 
 function avatar(i, size, ring = '#fff') {
   return `<div style="width:${size}px;height:${size}px;border-radius:50%;flex:0 0 ${size}px;background:url(${ZFACE(i)}) center/112% no-repeat ${YEL};border:${Math.max(4, size * .045)}px solid ${ring};box-shadow:0 ${size * .05}px 0 rgba(61,43,31,.18)"></div>`;
@@ -174,8 +167,8 @@ function doodles(seedKey) { // 배경 낙서 별·반짝이
   for (let k = 0; k < 26; k++) {
     const x = (r() * 1080).toFixed(0), y = (r() * 1350).toFixed(0), sz = 10 + r() * 16, rot = (r() * 90).toFixed(0);
     s += r() < .5
-      ? `<path transform="translate(${x} ${y}) rotate(${rot}) scale(${(sz / 20).toFixed(2)})" d="M0-10 Q2-2 10 0 Q2 2 0 10 Q-2 2-10 0 Q-2-2 0-10Z" fill="${TH.dot}" opacity=".55"/>`
-      : `<circle cx="${x}" cy="${y}" r="${(sz / 5).toFixed(1)}" fill="${TH.dot}" opacity=".45"/>`;
+      ? `<path transform="translate(${x} ${y}) rotate(${rot}) scale(${(sz / 20).toFixed(2)})" d="M0-10 Q2-2 10 0 Q2 2 0 10 Q-2 2-10 0 Q-2-2 0-10Z" fill="#f2cf6b" opacity=".55"/>`
+      : `<circle cx="${x}" cy="${y}" r="${(sz / 5).toFixed(1)}" fill="#f2cf6b" opacity=".45"/>`;
   }
   return `<svg style="position:absolute;inset:0;z-index:0" width="1080" height="1350">${s}</svg>`;
 }
@@ -190,13 +183,13 @@ const CSS = `
 @font-face{font-family:J;src:url(${font('jua-latin-400-normal.woff2')});unicode-range:U+0000-024F,U+2000-206F}
 @font-face{font-family:J;src:url(${font('jua-korean-400-normal.woff2')});unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3,U+4E00-9FFF}
 *{margin:0;box-sizing:border-box}
-body{position:relative;width:1080px;height:1350px;overflow:hidden;background:${TH.bg};color:${TH.fg};font-family:K,"Noto Color Emoji",sans-serif;letter-spacing:-.015em;word-break:keep-all}
+body{position:relative;width:1080px;height:1350px;overflow:hidden;background:${BG};color:${INK};font-family:K,"Noto Color Emoji",sans-serif;letter-spacing:-.015em;word-break:keep-all}
 .wrap{position:relative;z-index:1}
-.paper{background:${CREAM};color:${INK};border:4px solid ${INK};border-radius:36px;box-shadow:0 10px 0 rgba(61,43,31,.22)}
+.paper{background:${CREAM};border:4px solid ${INK};border-radius:36px;box-shadow:0 10px 0 rgba(61,43,31,.22)}
 .j{font-family:J,K,sans-serif;font-weight:400;letter-spacing:0}
 mark{background:linear-gradient(transparent 55%,#ffe27a 55%);color:${INK};font-weight:900}
-.pill{display:inline-block;font-family:J;font-size:30px;padding:10px 26px;border-radius:999px;background:${TH.pillBg};color:${TH.pillFg}}
-.chip{display:flex;align-items:center;gap:12px;background:#fff;color:${INK};border:3px solid ${INK};border-radius:20px;padding:10px 16px;font-weight:900;font-size:31px}
+.pill{display:inline-block;font-family:J;font-size:30px;padding:10px 26px;border-radius:999px;background:${INK};color:${YEL}}
+.chip{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid ${INK};border-radius:20px;padding:10px 16px;font-weight:900;font-size:31px}
 .chip small{display:block;font-size:22px;color:#8a7560;font-weight:500}
 `;
 const page = (inner, seed) => `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${doodles(seed || DATE)}<div class="wrap">${inner}</div></body></html>`;
@@ -206,71 +199,73 @@ function slideCover(T, g) {
   // tools/art/cover.jpg 의 아래쪽 날짜 글씨를 덮고 매일 날짜를 새로 씁니다
   return page(`<img src="${'file://' + path.join(__dirname, 'art', 'cover.jpg')}" style="position:absolute;left:0;top:0;width:1080px;height:1350px">
   <div style="position:absolute;left:0;top:1062px;width:1080px;height:288px;background:${YEL}"></div>
-  <div style="position:absolute;left:0;right:0;top:22px;text-align:center"><span class="pill" style="background:${INK};color:${YEL};font-size:34px">${T.y}년 ${T.md} ${T.wd} · ${g.day.name}일</span></div>
-  <div class="j" style="position:absolute;left:0;right:0;top:1060px;text-align:center;font-size:80px;line-height:1.05;color:${INK}">오늘의 띠별 운세 <span style="font-size:66px">👉</span></div>`, 'cover' + DATE);
+  <div style="position:absolute;left:${SAFE.side}px;right:${SAFE.side}px;top:1066px;text-align:center">
+    <div class="j" style="font-size:40px">${T.y}년 ${T.md} ${T.wd} · ${g.day.name}일</div>
+    <div class="j" style="font-size:84px;line-height:1.1;margin-top:4px">오늘의 띠별 운세 <span style="font-size:70px">👉</span></div>
+  </div>`, 'cover' + DATE);
 }
 
 function slideRank(T, g, list, rank) {
   const rel = REL[relation(g)];
   const ord = list.map((f) => f.z.i).sort((a, b) => rank[a] - rank[b]);
-  const row = (i) => { const f = list[i], r = rank[i]; return `<div style="display:flex;align-items:center;gap:12px;height:68px">
-      <span class="j" style="width:46px;text-align:center;font-size:38px;color:${r <= 3 ? MEDAL[r - 1] : INK};${r <= 3 ? `-webkit-text-stroke:2px ${INK}` : ''}">${r}</span>
-      ${avatar(i, 58)}<span class="j" style="flex:1;font-size:35px">${f.z.name}띠</span>
-      <b style="font-size:31px;color:${r <= 3 ? ORG : INK}">${f.total}점</b></div>`; };
-  return page(`<div style="padding-top:${SAFE.top - 20}px;${PAD}">
+  const row = (i) => { const f = list[i], r = rank[i]; return `<div style="display:flex;align-items:center;gap:14px;height:76px">
+      <span class="j" style="width:54px;text-align:center;font-size:38px;color:${r <= 3 ? MEDAL[r - 1] : INK};${r <= 3 ? `-webkit-text-stroke:2px ${INK}` : ''}">${r}</span>
+      ${avatar(i, 60)}<span class="j" style="width:132px;font-size:35px">${f.z.name}띠</span>
+      ${bar(f.total, r <= 3 ? ORG : '#e0b84a', 74)}<b style="font-size:31px;width:44px">${f.total}</b></div>`; };
+  return page(`<div style="padding:${SAFE.top}px ${SAFE.side}px 0">
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">${T.md} (${T.wd1}) · ${g.day.name}일</span><span class="j" style="font-size:30px">저장해 두고 보기 📌</span></div>
-    <div class="paper" style="margin-top:20px;padding:24px 32px">
-      <div class="j" style="font-size:50px">${g.day.name}일은 어떤 날?</div>
+    <div class="paper" style="margin-top:26px;padding:30px 36px">
+      <div class="j" style="font-size:52px">${g.day.name}일은 어떤 날?</div>
       <div style="font-weight:900;font-size:32px;color:${ORG};margin-top:4px">${rel.sub}</div>
-      <p style="font-size:29px;line-height:1.5;margin-top:10px">${rel.flow}</p>
-      <p style="font-size:29px;line-height:1.5;margin-top:10px;padding-top:10px;border-top:3px dashed #e6d9b5">⚠️ ${rel.care}</p>
+      <p style="font-size:31px;line-height:1.5;margin-top:12px">${rel.flow}</p>
+      <p style="font-size:31px;line-height:1.55;margin-top:10px;padding-top:10px;border-top:3px dashed #e6d9b5">⚠️ ${rel.care}</p>
     </div>
-    <div class="paper" style="margin-top:20px;padding:18px 28px 14px">
-      <div class="j" style="font-size:42px;text-align:center;margin-bottom:4px">🏆 오늘의 띠 순위</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:34px">
+    <div class="paper" style="margin-top:26px;padding:22px 30px 18px">
+      <div class="j" style="font-size:44px;text-align:center;margin-bottom:8px">🏆 오늘의 띠 순위</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:26px">
         <div>${ord.slice(0, 6).map(row).join('')}</div><div>${ord.slice(6).map(row).join('')}</div></div>
     </div></div>`, 'rank' + DATE);
 }
 
 function slideZodiac(T, g, f, t, r, n) {
   const z = f.z;
-  const score = (label, v, col) => `<div style="flex:1"><div style="display:flex;justify-content:space-between;font-weight:900;font-size:30px;margin-bottom:6px"><span>${label}</span><span>${v}</span></div>${bar(v, col, 168)}</div>`;
-  const lucky = (icon, label, val) => `<div style="flex:1;display:flex;align-items:center;gap:10px;padding:0 14px"><span style="flex:0 0 auto">${icon}</span><span><small style="display:block;font-size:24px;color:#8a7560;font-weight:500">${label}</small>${val}</span></div>`;
-  return page(`<img src="${ZART(z.i)}" style="display:block;width:1080px;height:202px;object-fit:cover;border-bottom:5px solid ${INK}">
-  <div style="position:absolute;left:${SAFE.left}px;right:${SAFE.right}px;top:178px;display:flex;justify-content:space-between;align-items:center">
-    <span class="pill" style="font-size:30px;border:4px solid ${TH.bg}">${T.md} (${T.wd1}) ${g.day.name}일 · ${z.name}띠 ${n}/12</span></div>
-  <div style="padding-top:34px;${PAD}">
-    <div class="paper" style="margin-top:28px;padding:44px 32px 24px;position:relative">
-      <div style="position:absolute;right:24px;top:-34px;transform:rotate(3deg)">${rankTag(r, true)}</div>
-      <div class="j" style="font-size:${t.head.length > 12 ? 60 : 68}px;line-height:1.15;white-space:nowrap">${t.head}</div>
-      <div style="display:flex;gap:20px;align-items:center;margin-top:14px;padding:12px 20px;background:#fff6d6;border-radius:22px">
-        <div style="text-align:center;flex:0 0 104px"><div style="font-weight:900;font-size:28px">총운</div><div class="j" style="font-size:80px;line-height:1;color:${ORG}">${f.total}</div></div>
+  const score = (label, v, col) => `<div style="flex:1"><div style="display:flex;justify-content:space-between;font-weight:900;font-size:28px;margin-bottom:6px"><span>${label}</span><span>${v}</span></div>${bar(v, col, 196)}</div>`;
+  return page(`<img src="${ZART(z.i)}" style="display:block;width:1080px;height:270px;object-fit:cover;border-bottom:5px solid ${INK}">
+  <div style="padding:26px ${SAFE.side}px 0">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="pill" style="font-size:30px">${T.md} (${T.wd1}) · ${g.day.name}일</span>
+      <span class="j" style="font-size:34px">${z.name}띠 · ${n} / 12</span></div>
+    <div class="paper" style="margin-top:34px;padding:50px 34px 26px;position:relative">
+      <div style="position:absolute;right:28px;top:-36px;transform:rotate(3deg)">${rankTag(r, true)}</div>
+      <div class="j" style="font-size:${t.head.length > 12 ? 58 : 64}px;line-height:1.15;white-space:nowrap">${t.head}</div>
+      <div style="display:flex;gap:22px;align-items:center;margin-top:16px;padding:14px 22px;background:#fff6d6;border-radius:22px">
+        <div style="text-align:center;flex:0 0 130px"><div style="font-weight:900;font-size:26px">총운</div><div class="j" style="font-size:78px;line-height:1;color:${ORG}">${f.total}</div></div>
         ${score('💰 재물', f.money, '#e9a92c')}${score('💗 애정', f.love, '#ef8aa6')}${score('💼 일', f.work, '#6aa57a')}
       </div>
-      <p class="fit" style="font-size:38px;line-height:1.5;margin-top:14px">${t.cardBody}</p>
+      <p class="fit" style="font-size:33px;line-height:1.5;margin-top:14px">${t.cardBody}</p>
     </div>
-    <div style="display:flex;margin-top:16px;background:#fff;color:${INK};border:3px solid ${INK};border-radius:22px;padding:12px 4px;font-weight:900;font-size:33px">
-      ${lucky(`<span style="display:inline-block;width:38px;height:38px;border-radius:50%;background:${f.color.hex};border:3px solid ${INK};vertical-align:middle"></span>`, '행운 색', f.color.name)}
-      ${lucky('<span style="font-size:34px">🍀</span>', '행운 숫자', f.num)}
-      ${lucky('<span style="font-size:34px">⏰</span>', '좋은 시간', f.time.replace(/:00/g, '').replace(/^0/, '') + '시')}
+    <div style="display:flex;gap:14px;margin-top:16px">
+      <div class="chip" style="flex:1"><span style="width:40px;height:40px;border-radius:50%;background:${f.color.hex};border:3px solid ${INK};flex:0 0 40px"></span><span><small>행운 색</small>${f.color.name}</span></div>
+      <div class="chip" style="flex:1"><span style="font-size:36px">🍀</span><span><small>행운 숫자</small>${f.num}</span></div>
+      <div class="chip" style="flex:1.3"><span style="font-size:36px">⏰</span><span><small>좋은 시간</small>${f.time}</span></div>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px;margin-top:16px;font-size:33px">
-      ${t.tips.map((x) => `<span><b class="j" style="font-size:35px;color:${ORG}">${x.y}년생</b> ${x.t}</span>`).join('')}
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px 20px;margin-top:14px;font-size:29px">
+      ${t.tips.map((x) => `<span><b class="j" style="font-size:31px;color:${ORG}">${x.y}년생</b> ${x.t}</span>`).join('')}
     </div>
   </div>`, 'z' + z.i + DATE);
 }
 
 function slideCta(T, shots) {
   const phone = (src, label) => `<div style="flex:1"><div style="background:#fff;border:4px solid ${INK};border-radius:30px;padding:12px;box-shadow:0 8px 0 rgba(61,43,31,.22)">
-    <div style="height:380px;border-radius:20px;overflow:hidden;background:#0e1015"><img src="${src}" style="width:100%;display:block"></div></div>
+    <div style="height:430px;border-radius:20px;overflow:hidden;background:#0e1015"><img src="${src}" style="width:100%;display:block"></div></div>
     <div class="j" style="text-align:center;font-size:32px;margin-top:12px">${label}</div></div>`;
-  return page(`<div style="text-align:center;padding-top:${SAFE.top - 30}px;${PAD}">
+  return page(`<div style="text-align:center;padding:${SAFE.top}px ${SAFE.side}px 0">
     <span class="pill">${BRAND}</span>
-    <div class="j" style="font-size:76px;line-height:1.15;margin-top:18px">2027 신년운세,<br><span style="color:#fff;-webkit-text-stroke:5px ${INK};paint-order:stroke">내 띠로 확인!</span></div>
+    <div class="j" style="font-size:80px;line-height:1.15;margin-top:22px">2027 신년운세,<br><span style="color:#fff;-webkit-text-stroke:5px ${INK};paint-order:stroke">내 띠로 확인!</span></div>
     <div style="font-weight:900;font-size:30px;margin-top:12px">태어난 해만 넣으면 월별 흐름 · 띠 궁합까지 무료</div>
     <div style="display:flex;gap:26px;margin-top:28px">${phone(shots[0], '2027 신년운세')}${phone(shots[1], '띠 궁합')}</div>
-    <div class="j" style="display:inline-block;margin-top:24px;background:${ORG};color:#fff;font-size:40px;padding:18px 44px;border-radius:999px;border:4px solid ${INK};box-shadow:0 6px 0 ${INK}">프로필 링크에서 무료로 보기 →</div>
-    <div style="font-weight:900;font-size:28px;margin-top:20px">💬 내 띠는 몇 위? 댓글로 남겨 주세요<br>🔖 저장 · 👫 친구 태그</div>
+    <div class="j" style="display:inline-block;margin-top:24px;background:${ORG};color:#fff;font-size:44px;padding:20px 56px;border-radius:999px;border:4px solid ${INK};box-shadow:0 6px 0 ${INK}">프로필 링크에서 무료로 보기 →</div>
+    <div style="font-weight:900;font-size:26px;margin-top:22px">💬 오늘 내 띠는 몇 위? 댓글로 남기고 · 🔖 저장 · 👫 친구 태그</div>
     <div style="font-size:24px;margin-top:6px">카톡에서 '${CHANNEL}' 채널 추가하면 매일 아침 받아요</div>
   </div>`, 'cta' + DATE);
 }
@@ -357,15 +352,10 @@ ${btn('cf', '페이스북 캡션 복사')}<pre id="cf">${esc(cap.fb)}</pre></mai
       const bottom = await pg.evaluate((limit) => {
         const low = () => Math.max(...[...document.querySelectorAll('.wrap *:not(img)')].map((e) => e.getBoundingClientRect().bottom));
         const p = document.querySelector('.fit');
-        while (p && low() > limit && parseFloat(p.style.fontSize) > 31) p.style.fontSize = (parseFloat(p.style.fontSize) - 1) + 'px';
-        const rs = [...document.querySelectorAll('.wrap .paper, .wrap .pill')].map((e) => e.getBoundingClientRect().right);
-        const tw = document.createTreeWalker(document.querySelector('.wrap'), NodeFilter.SHOW_TEXT);
-        for (let n; (n = tw.nextNode());) { if (!n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const b of rg.getClientRects()) rs.push(b.right); }
-        const right = Math.max(...rs);
-        return [low(), right];
+        while (p && low() > limit && parseFloat(p.style.fontSize) > 28) p.style.fontSize = (parseFloat(p.style.fontSize) - 1) + 'px';
+        return low();
       }, 1350 - SAFE.bottom);
-      if (bottom[0] > 1350 - SAFE.bottom) console.warn(`! ${k + 1}장: 내용이 아래 안전지대를 ${Math.round(bottom[0] - (1350 - SAFE.bottom))}px 넘었습니다`);
-      if (bottom[1] > 1080 - SAFE.right + 2) console.warn(`! ${k + 1}장: 내용이 오른쪽 버튼 자리를 ${Math.round(bottom[1] - (1080 - SAFE.right))}px 넘었습니다`);
+      if (bottom > 1350 - SAFE.bottom) console.warn(`! ${k + 1}장: 내용이 아래 안전지대를 ${Math.round(bottom - (1350 - SAFE.bottom))}px 넘었습니다`);
     }
     await pg.screenshot({ path: path.join(OUT, String(k + 1).padStart(2, '0') + '.jpg'), type: 'jpeg', quality: 88 });
   }
