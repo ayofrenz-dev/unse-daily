@@ -14,7 +14,7 @@
 | 애드센스 사용 | `adsense.enabled`, `adsense.client`, `adsense.slots` |
 | 배너 HTML 직접 넣기 | `adsense.customMidHtml`, `adsense.customBottomHtml` |
 | 메인 '오늘의 이슈' 뉴스 카드 | `news.items` (제목·출처·시간·링크·`thumb` 사진), `news.nativeHtml` (애드핏·데이블·타불라·애드센스 광고 코드) |
-| 메인 '오늘의 인기 개운 아이템' | `coupang.main.items` (3개), `coupang.main.allUrl` (쿠팡에서 확인하기 버튼) |
+| 메인 '오늘의 인기 개운 아이템' | `coupang.main.items` (3개, 카드를 누르면 상품으로 이동) |
 | 결과 화면 오행별 추천템 | `coupang.items` (오행별 3개), 각 상품의 `link` |
 | 방문 통계 (GA4) | `analytics.ga4Id` (G-로 시작하는 측정 ID) |
 | 상품 사진·한 줄 코멘트 | 각 상품의 `image`(assets/products/ 안 파일), `reason`(운세·개운 한 줄, 15~25자) |

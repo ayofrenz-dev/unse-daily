@@ -114,8 +114,7 @@ window.UNSE_CONFIG = {
 
   /* 4) 쿠팡 파트너스 --------------------------------------
      [main] 메인 화면(띠 선택 전)에 바로 보이는 '오늘의 인기 개운 아이템'
-        - items 3개를 가로 카드로 보여 주고 아래에 '쿠팡에서 확인하기' 버튼이 붙습니다.
-        - allText / allUrl: 아래 버튼 문구와 링크. allUrl 을 비우면 첫 상품 링크로 갑니다.
+        - items 3개를 가로 카드로 보여 줍니다 (카드를 누르면 그 상품으로 이동).
      [items] 띠를 고른 뒤 결과 화면의 '오행별 개운 아이템'
         - 오행(수/목/화/토/금)별로 묶여 있고, 그날 띠의 오행에 맞는 아이템이 나옵니다.
      - 각 상품의 link 에 파트너스 단축 링크(https://link.coupang.com/a/...)를 넣으세요.
@@ -134,8 +133,6 @@ window.UNSE_CONFIG = {
       enabled: true,
       title: '오늘의 인기 개운 아이템',
       subtitle: '지금 많이 챙기는 프리미엄 행운템',
-      allText: '쿠팡에서 확인하기',
-      allUrl: 'https://link.coupang.com/a/jg0GmUMVPM',
       items: [
         { image: 'assets/products/dreame-robot.jpg', emoji: '🤖', reason: '집 안의 탁한 기운을 쓸어 담는 개운템', name: '드리미 L10s Ultra Gen3 로봇청소기', desc: '집안의 기운을 정리하는', price: '532,530원', keyword: '물걸레 로봇청소기', link: 'https://link.coupang.com/a/jg0GmUMVPM' },
         { image: 'assets/products/philips-espresso.jpg', emoji: '☕', reason: '아침의 흐름을 깨우는 향기 한 잔', name: '필립스 2200 전자동 에스프레소 머신', desc: '하루의 시작을 올리는', price: '321,180원', keyword: '전자동 에스프레소 머신', link: 'https://link.coupang.com/a/jg0K1pVimG' },

@@ -524,6 +524,7 @@ body{
 /* ---------- 메인 수익화 영역 ---------- */
 .monetize{ display: grid; gap: 22px; margin-top: 20px; }
 .monetize:empty{ display: none; }
+.monetize-top{ margin: 4px 0 26px; }
 .mn-block{ min-width: 0; }
 .mn-head{
   display: flex; align-items: baseline; gap: 7px;

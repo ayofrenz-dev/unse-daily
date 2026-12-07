@@ -862,14 +862,9 @@
         '</a>';
     }).join('');
 
-    var allHref = String(M.allUrl || '').trim() || shopHref(items[0]);
-
     return '<section class="mn-block shop-block">' +
       blockHead(M.title || '오늘의 인기 개운 아이템', M.subtitle || '', '쿠팡 파트너스') +
       '<div class="shop-grid">' + tiles + '</div>' +
-      '<a class="shop-cta" href="' + escapeHtml(allHref) + '" target="_blank" rel="noopener sponsored">' +
-        '🛒 ' + escapeHtml(M.allText || '쿠팡에서 확인하기') +
-      '</a>' +
       '<p class="disclosure">' + escapeHtml(C.disclosure || '') + '</p>' +
       '</section>';
   }
@@ -886,11 +881,13 @@
   }
 
   function renderMonetize() {
-    var holder = document.getElementById('monetize');
-    if (!holder) return;
-    var html = newsSection() + mainShopSection();
-    mountHTML(holder, html);
-    if (html) pushAds(holder);
+    // 오늘의 이슈는 맨 위(운세보다 먼저), 인기 아이템은 띠 고르기 아래
+    [['monetize-news', newsSection()], ['monetize', mainShopSection()]].forEach(function (p) {
+      var holder = document.getElementById(p[0]);
+      if (!holder) return;
+      mountHTML(holder, p[1]);
+      if (p[1]) pushAds(holder);
+    });
   }
 
   /* ---------------------------------------------------------

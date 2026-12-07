@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=20261207a">
+<link rel="stylesheet" href="style.css?v=20261207b">
 </head>
 <body>
 <div class="app">
@@ -49,6 +49,9 @@
 
     <!-- ============ 오늘의 띠별 운세 ============ -->
     <section class="panel" id="panel-today" role="tabpanel">
+      <!-- 오늘의 이슈(뉴스·클릭형 광고): 맨 위 -->
+      <div class="monetize monetize-top" id="monetize-news"></div>
+
       <div class="hero">
         <p class="hero-kicker" id="hero-date">오늘의 운세</p>
         <h1 class="hero-title">오늘, 내 띠의 운세는?</h1>
@@ -62,7 +65,7 @@
         <p class="trust-line"><b>매일 새로</b><span>·</span><b>생일 입력 없음</b><span>·</span><b>전부 무료</b></p>
       </div>
 
-      <!-- 메인 수익화 영역: 오늘의 이슈(뉴스·클릭형 광고) + 쿠팡 파트너스 인기 개운 아이템 -->
+      <!-- 쿠팡 파트너스 인기 개운 아이템 -->
       <div class="monetize" id="monetize"></div>
 
       <div id="today-result" class="results" hidden></div>
@@ -141,7 +144,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="config.js?v=20261207a"></script>
-<script src="app.js?v=20261207a"></script>
+<script src="config.js?v=20261207b"></script>
+<script src="app.js?v=20261207b"></script>
 </body>
 </html>
