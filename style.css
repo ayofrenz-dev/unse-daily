@@ -638,6 +638,19 @@ body{
 }
 .shop-cta:active{ transform: scale(.985); }
 .shop-block .disclosure{ margin-top: 8px; }
+/* 메인 '오늘의 인기 개운 아이템' 약 120% 크기 */
+#monetize .shop-block .mn-head{ margin-bottom: 12px; }
+#monetize .shop-block .mn-title{ font-size: 18px; }
+#monetize .shop-grid{ gap: 9px; }
+#monetize .shop-tile{ padding: 13px 7px 13px; border-radius: 16px; }
+#monetize .shop-tile .t-thumb{ margin-bottom: 10px; border-radius: 13px; }
+#monetize .shop-tile .t-name{ font-size: 13.5px; -webkit-line-clamp: 3; min-height: 4.2em; }
+#monetize .shop-tile .t-reason{ margin-top: 5px; font-size: 11.5px; -webkit-line-clamp: 3; }
+#monetize .shop-block .disclosure{ margin-top: 12px; font-size: 12px; }
+@media (max-width: 360px){
+  #monetize .shop-tile .t-name{ font-size: 12.5px; }
+  #monetize .shop-tile .t-reason{ font-size: 10.5px; }
+}
 
 /* ---------- 설명(접이식) ---------- */
 .about{
