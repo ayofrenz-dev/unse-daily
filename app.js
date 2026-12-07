@@ -600,6 +600,22 @@
     });
   }
 
+  /* 상품·기사 썸네일 — 실제 사진(1:1 정사각)으로 표시하고, 사진이 없거나
+     로드에 실패했을 때만 이모지로 조용히 대체합니다. */
+  function thumbHTML(it, cls, extraClass) {
+    var img = String(it.image || it.thumb || '').trim();
+    var fb = it.emoji || '🎁';
+    var base = cls + ' ph' + (extraClass ? ' ' + extraClass : '');
+    if (!img) {
+      return '<span class="' + base + ' is-fallback"><span class="ph-fb">' + fb + '</span></span>';
+    }
+    return '<span class="' + base + '">' +
+      '<img src="' + escapeHtml(img) + '" alt="' + escapeHtml(it.name || it.title || '') + '"' +
+      ' loading="lazy" decoding="async"' +
+      ' onerror="this.parentNode.classList.add(\'is-fallback\');this.remove();">' +
+      '<span class="ph-fb">' + fb + '</span></span>';
+  }
+
   function shopHref(it) {
     var link = String((it && it.link) || '').trim();
     if (link) return link;
@@ -629,13 +645,12 @@
     return '<div class="pick-wrap">' +
       '<p class="pick-label"><span>AD</span>' + escapeHtml(caption || '이어서 챙겨 보세요') + '</p>' +
       '<a class="pick-card" href="' + escapeHtml(shopHref(it)) + '" target="_blank" rel="noopener sponsored">' +
-        '<span class="pick-emoji">' + (it.emoji || '🎁') + '</span>' +
+        thumbHTML(it, 'pick-thumb') +
         '<span class="pick-body">' +
           '<strong>' + escapeHtml(it.name) + '</strong>' +
-          '<span class="pick-desc">' + escapeHtml(it.desc || '쿠팡 파트너스 추천') + '</span>' +
+          (it.reason ? '<span class="pick-reason">' + escapeHtml(it.reason) + '</span>' : '') +
         '</span>' +
-        '<span class="pick-right"><b>' + escapeHtml(it.price || '') + '</b>' +
-        '<span class="pick-btn">보기</span></span>' +
+        '<span class="pick-right"><span class="pick-btn">보기</span></span>' +
       '</a></div>';
   }
 
@@ -649,7 +664,7 @@
     var href = String(it.link || '').trim()
       || ('https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(it.query || it.title || ''));
     return '<a class="news-inline" href="' + escapeHtml(href) + '" target="_blank" rel="noopener sponsored">' +
-      '<span class="ni-thumb tone-' + (it.tone || 'gold') + '">' + (it.emoji || '📰') + '</span>' +
+      thumbHTML(it, 'ni-thumb', 'tone-' + (it.tone || 'gold')) +
       '<span class="ni-body">' +
         '<span class="ni-tag">AD · ' + escapeHtml(it.badge || '소식') + '</span>' +
         '<strong>' + escapeHtml(it.title) + '</strong>' +
@@ -684,13 +699,13 @@
 
     var cards = list.slice(0, 3).map(function (it) {
       return '<a class="shop-card" href="' + escapeHtml(shopHref(it)) + '" target="_blank" rel="noopener sponsored">' +
-        '<div class="shop-thumb">' + (it.emoji || '🎁') + '</div>' +
+        thumbHTML(it, 'shop-thumb') +
         '<div class="shop-body">' +
           '<span class="shop-tag">쿠팡 파트너스</span>' +
           '<strong>' + escapeHtml(it.name) + '</strong>' +
+          (it.reason ? '<span class="shop-reason">' + escapeHtml(it.reason) + '</span>' : '') +
           '<p>' + escapeHtml(it.desc) + '</p>' +
-          '<div class="shop-foot"><span class="price">' + escapeHtml(it.price || '') + '</span>' +
-          '<span class="btn-mini">쿠팡에서 확인하기</span></div>' +
+          '<div class="shop-foot"><span class="btn-mini">쿠팡에서 확인하기</span></div>' +
         '</div></a>';
     }).join('');
 
@@ -717,11 +732,13 @@
     var href = String(it.link || '').trim()
       || ('https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(it.query || it.title || ''));
     var tone = 'tone-' + (it.tone || 'gold');
-    var thumb = String(it.thumb || '').trim()
-      ? '<img src="' + escapeHtml(it.thumb) + '" alt="" loading="lazy">'
+    var img = String(it.thumb || '').trim();
+    var media = img
+      ? '<img src="' + escapeHtml(img) + '" alt="" loading="lazy" decoding="async"' +
+        ' onerror="this.parentNode.classList.add(\'is-fallback\');this.remove();">'
       : (it.emoji || '📰');
     return '<a class="news-card" href="' + escapeHtml(href) + '" target="_blank" rel="noopener sponsored">' +
-      '<div class="news-thumb ' + tone + '">' + thumb +
+      '<div class="news-thumb ' + tone + (img ? ' has-photo' : '') + '">' + media +
         (it.badge ? '<span class="news-badge">' + escapeHtml(it.badge) + '</span>' : '') +
         '<span class="news-ad">AD</span>' +
       '</div>' +
@@ -767,9 +784,9 @@
 
     var tiles = items.map(function (it) {
       return '<a class="shop-tile" href="' + escapeHtml(shopHref(it)) + '" target="_blank" rel="noopener sponsored">' +
-        '<span class="t-emoji">' + (it.emoji || '🎁') + '</span>' +
+        thumbHTML(it, 't-thumb') +
         '<span class="t-name">' + escapeHtml(it.name) + '</span>' +
-        '<span class="t-price">' + escapeHtml(it.price || '') + '</span>' +
+        (it.reason ? '<span class="t-reason">' + escapeHtml(it.reason) + '</span>' : '') +
         '</a>';
     }).join('');
 
