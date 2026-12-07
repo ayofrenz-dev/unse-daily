@@ -1109,7 +1109,8 @@
       '<b>연애 궁합</b> — ' + M.love,
       '<b>일·친구 궁합</b> — ' + M.work
     ];
-    return '<article class="card">' +
+    return actionsHTML('match', true) +
+      '<article class="card">' +
         '<div class="result-head">' +
           '<div class="zodiac-badge match-badge">' + a.emoji + '<i>💗</i>' + b.emoji + '</div>' +
           '<div class="head-text">' +
