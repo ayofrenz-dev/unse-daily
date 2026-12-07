@@ -745,11 +745,8 @@
       || ('https://search.naver.com/search.naver?where=news&query=' + encodeURIComponent(it.query || it.title || ''));
     return '<a class="news-inline" href="' + escapeHtml(href) + '" target="_blank" rel="noopener sponsored">' +
       thumbHTML(it, 'ni-thumb', 'tone-' + (it.tone || 'gold')) +
-      '<span class="ni-body">' +
-        '<span class="ni-tag">AD · ' + escapeHtml(it.badge || '소식') + '</span>' +
-        '<strong>' + escapeHtml(it.title) + '</strong>' +
-        '<span class="ni-meta">' + escapeHtml(it.source || '') + ' · ' + escapeHtml(it.time || '') + '</span>' +
-      '</span>' +
+      '<span class="ni-ad">AD</span>' +
+      '<span class="ni-body"><strong>' + escapeHtml(it.title) + '</strong></span>' +
       '<span class="ni-go">›</span></a>';
   }
 

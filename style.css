@@ -850,3 +850,12 @@ body{
 .year-detail .yd-age{ margin-top: 0; font-size: 12px; color: var(--muted-2); }
 .pick-group .pick-card + .pick-card{ margin-top: 8px; }
 .actions.actions-top{ margin: 0 0 14px; }
+
+/* 본문 사이 뉴스 카드: 출처·날짜 없이 제목 크게, AD는 오른쪽 위 작게 */
+.news-inline{ position: relative; padding: 12px 30px 12px 12px; }
+.news-inline .ni-thumb{ flex-basis: 58px; width: 58px; height: 58px; }
+.news-inline .ni-body strong{ font-size: 15px; line-height: 1.45; }
+.ni-ad{
+  position: absolute; top: 6px; right: 9px;
+  font-size: 8.5px; font-weight: 800; letter-spacing: .06em; color: var(--muted-2); opacity: .8;
+}
