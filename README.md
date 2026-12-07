@@ -13,15 +13,25 @@
 | 카카오톡 채널 주소 | `kakaoChannelUrl` |
 | 애드센스 사용 | `adsense.enabled`, `adsense.client`, `adsense.slots` |
 | 배너 HTML 직접 넣기 | `adsense.customMidHtml`, `adsense.customBottomHtml` |
-| 메인 '오늘의 이슈' 뉴스 카드 | `news.items` (제목·출처·시간·링크), `news.nativeHtml` (애드핏·데이블·타불라·애드센스 광고 코드) |
+| 메인 '오늘의 이슈' 뉴스 카드 | `news.items` (제목·출처·시간·링크·`thumb` 사진), `news.nativeHtml` (애드핏·데이블·타불라·애드센스 광고 코드) |
 | 메인 '오늘의 인기 개운 아이템' | `coupang.main.items` (3개), `coupang.main.allUrl` (쿠팡에서 확인하기 버튼) |
 | 결과 화면 오행별 추천템 | `coupang.items` (오행별 3개), 각 상품의 `link` |
+| 상품 사진·한 줄 코멘트 | 각 상품의 `image`(assets/products/ 안 파일), `reason`(운세·개운 한 줄, 15~25자) |
+
+> 상품 `price` 값은 참고용으로만 남아 있고 **화면에는 표시되지 않습니다**. 카드에는 사진·상품명·`reason` 한 줄만 나옵니다.
 
 `config.js` 를 고친 뒤 아래처럼 올리면 1~2분 안에 반영됩니다.
 
 ```bash
 git add -A && git commit -m "config 수정" && git push
 ```
+
+## 사진 파일 (assets/)
+
+- `assets/products/` — 쿠팡 상품 사진 14종(420×420, 1:1). 카드에서 정사각으로 꺼내 씁니다.
+- `assets/news/` — 뉴스픽 기사 썸네일 5종(480×270).
+- 둘 다 로컬 파일이라 핫링크 차단 없이 뜨고, 사진이 없거나 로드에 실패하면 그 자리만 이모지로 조용히 대체됩니다.
+- 상품을 바꿀 때는 쿠팡 상품 페이지의 `og:image`(thumbnail.coupangcdn.com)를 받아 정사각으로 잘라 같은 이름으로 넣으면 됩니다.
 
 ## 화면 구성
 
