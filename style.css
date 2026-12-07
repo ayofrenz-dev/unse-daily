@@ -765,9 +765,9 @@ body{
 }
 .sm-note{ margin: 6px 0 0; font-size: 9px; line-height: 1.5; color: var(--muted-2); }
 
-/* 띠 선택 후 펼쳐지는 생년월일 휠 */
+/* 띠 선택 후 펼쳐지는 출생연도 줄 */
 .year-strip{
-  margin-top: 12px; padding: 12px 11px 11px; border-radius: 16px;
+  margin-top: 12px; padding: 12px 10px 10px; border-radius: 16px;
   background: linear-gradient(180deg, rgba(230, 198, 117, .09), rgba(230, 198, 117, .03));
   border: 1px solid rgba(230, 198, 117, .28);
   transform-origin: top center;
@@ -781,57 +781,37 @@ body{
   font: inherit; font-size: 11.5px; font-weight: 700; color: var(--muted);
   text-decoration: underline; text-underline-offset: 3px;
 }
-.ys-field{
-  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 12px 14px; border-radius: 12px; cursor: pointer; text-align: left;
-  font: inherit; font-size: 14px; color: #efeadd;
-  background: rgba(0, 0, 0, .25); border: 1.5px solid var(--gold);
+.ys-row{ display: flex; align-items: center; gap: 6px; }
+.ys-arrow{
+  flex: 0 0 34px; width: 34px; height: 64px; border-radius: 11px; cursor: pointer;
+  font: inherit; font-size: 26px; font-weight: 700; line-height: 1; color: var(--gold-bright);
+  background: rgba(255, 255, 255, .05); border: 1px solid var(--line);
 }
-.ys-val small{ font-size: 11px; color: var(--muted-2); }
-.ys-val b{ color: var(--gold-bright); font-weight: 900; }
-.ys-caret{ font-style: normal; font-size: 18px; color: var(--gold-bright); transition: transform .2s ease; }
-.year-strip.is-collapsed .ys-caret{ transform: rotate(180deg); }
-.ys-panel{
-  margin-top: 10px; border-radius: 14px; overflow: hidden;
-  background: rgba(255, 255, 255, .03); border: 1px solid var(--line);
-  animation: ysDrop .3s ease both;
+.ys-arrow:disabled{ opacity: .28; cursor: default; }
+.ys-track{
+  flex: 1 1 auto; min-width: 0; display: flex; gap: 7px; overflow-x: auto;
+  scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px 1px;
 }
-.ys-cols{ display: grid; grid-template-columns: 1.25fr 1fr 1fr; }
-.ys-col + .ys-col{ border-left: 1px solid var(--line-soft); }
-.ys-col-h{
-  margin: 0; padding: 9px 0; text-align: center; font-size: 12.5px; font-weight: 700;
-  color: var(--muted); border-bottom: 1px solid var(--line-soft);
+.ys-track::-webkit-scrollbar{ display: none; }
+.ys-chip{
+  flex: 0 0 auto; min-width: 88px; scroll-snap-align: center; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 9px 8px; border-radius: 12px; font: inherit; color: #e8e3d6;
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--line);
+  transition: background .15s ease, border-color .15s ease, transform .12s ease;
 }
-.ys-wheel-wrap{ position: relative; height: 200px; }
-.ys-wheel-wrap::before{
-  content: ""; position: absolute; left: 0; right: 0; top: 80px; height: 40px; pointer-events: none;
-  background: rgba(230, 198, 117, .12); border-top: 1px solid rgba(230, 198, 117, .35); border-bottom: 1px solid rgba(230, 198, 117, .35);
-}
-.ys-wheel-wrap::after{
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(20, 22, 30, .85), rgba(20, 22, 30, 0) 35%, rgba(20, 22, 30, 0) 65%, rgba(20, 22, 30, .85));
-}
-.ys-wheel{
-  position: relative; height: 200px; overflow-y: auto; padding: 80px 0;
-  scroll-snap-type: y mandatory; scroll-padding: 80px 0; scrollbar-width: none; overscroll-behavior: contain;
-}
-.ys-wheel::-webkit-scrollbar{ display: none; }
-.ys-item{
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  width: 100%; height: 40px; border: 0; background: none; cursor: pointer; scroll-snap-align: start;
-  font: inherit; font-size: 15px; color: var(--muted); line-height: 1.15;
-}
-.ys-item small{ font-size: 9.5px; color: var(--muted-2); }
-.ys-item.is-active{ color: var(--gold-bright); font-weight: 900; font-size: 16px; }
-.ys-item.is-active small{ color: rgba(230, 198, 117, .85); }
-.ys-apply{
-  width: 100%; padding: 13px 0; border: 0; border-top: 1px solid var(--line); cursor: pointer;
-  font: inherit; font-size: 14.5px; font-weight: 900; color: #1a1508;
+.year-strip.is-open .ys-chip{ animation: ysChip .32s ease both; animation-delay: var(--d, 0ms); }
+@keyframes ysChip{ from{ opacity: 0; transform: translateY(-8px); } to{ opacity: 1; transform: none; } }
+.ys-chip b{ font-size: 15px; font-weight: 900; }
+.ys-chip span{ font-size: 10.5px; color: var(--muted); }
+.ys-chip em{ font-style: normal; font-size: 10px; color: var(--muted-2); }
+.ys-chip:active{ transform: scale(.96); }
+.ys-chip.is-active{
+  color: #1a1508; border-color: var(--gold);
   background: linear-gradient(160deg, var(--gold-bright), var(--gold));
 }
-.ys-note{ margin: 8px 2px 0; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
-.ys-note:empty{ display: none; }
-.ys-note b{ color: var(--gold-bright); }
+.ys-chip.is-active span, .ys-chip.is-active em{ color: rgba(26, 21, 8, .75); }
+.ys-hint{ margin: 8px 2px 0; font-size: 10.5px; color: var(--muted-2); line-height: 1.5; }
 
 /* 결과 속 출생연도 풀이 */
 .year-detail{

@@ -1586,129 +1586,87 @@
     '</div>';
   }
 
-  /* 띠를 고르면 아래로 펼쳐지는 생년월일 선택 (년·월·일 휠) */
-  var WH = 40; // 휠 한 칸 높이
-  function wheelHTML(col, title, items) {
-    return '<div class="ys-col"><p class="ys-col-h">' + title + '</p>' +
-      '<div class="ys-wheel-wrap"><div class="ys-wheel" data-col="' + col + '">' +
-      items.map(function (it, k) {
-        return '<button class="ys-item" type="button" data-k="' + k + '" data-v="' + it.v + '">' + it.t + '</button>';
-      }).join('') + '</div></div></div>';
-  }
-  function yearStripHTML(z) {
-    var ys = yearsOf(z).map(function (y) {
-      var I = yearInfo(y);
-      return { v: y, t: '<b>' + y + '</b><small>' + I.short + '년생 · ' + I.gz + '</small>' };
-    });
-    var ms = [{ v: 0, t: '모름' }], ds = [{ v: 0, t: '모름' }];
-    for (var m = 1; m <= 12; m++) ms.push({ v: m, t: m + '월' });
-    for (var d = 1; d <= 31; d++) ds.push({ v: d, t: d + '일' });
-    return '<div class="ys-head"><b>' + z.emoji + ' ' + z.name + '띠, 언제 태어나셨어요?</b>' +
-        '<button class="ys-skip" type="button">건너뛰기 ↓</button></div>' +
-      '<button class="ys-field" type="button" aria-expanded="true">' +
-        '<span class="ys-val">연도를 골라 주세요 <small>(월·일은 선택)</small></span><i class="ys-caret">⌃</i></button>' +
-      '<div class="ys-panel">' +
-        '<div class="ys-cols">' +
-          wheelHTML('y', '년(Year)', ys) + wheelHTML('m', '월(Month)', ms) + wheelHTML('d', '일(Day)', ds) +
-        '</div>' +
-        '<button class="ys-apply" type="button">적용</button>' +
+  /* 띠를 고르면 아래로 펼쳐지는 출생연도 버튼 줄 */
+  function yearStripHTML(z, sel) {
+    var ys = yearsOf(z);
+    return '<div class="ys-head"><b>' + z.emoji + ' ' + z.name + '띠, 몇 년생이세요?</b>' +
+        '<button class="ys-skip" type="button">결과 바로 보기 ↓</button></div>' +
+      '<div class="ys-row">' +
+        '<button class="ys-arrow" type="button" data-dir="-1" aria-label="이전 연도">‹</button>' +
+        '<div class="ys-track">' + ys.map(function (y, k) {
+          var I = yearInfo(y);
+          return '<button class="ys-chip' + (y === sel ? ' is-active' : '') + '" type="button" data-y="' + y + '" style="--d:' + (k * 55) + 'ms">' +
+            '<b>' + I.short + '년생</b><span>' + y + ' · ' + I.gz + '</span><em>' + I.color + ' ' + z.name + '</em></button>';
+        }).join('') + '</div>' +
+        '<button class="ys-arrow" type="button" data-dir="1" aria-label="다음 연도">›</button>' +
       '</div>' +
-      '<p class="ys-note"></p>';
+      '<p class="ys-hint">입춘(2월 4일경) 이전 출생이면 앞 띠를 골라 주세요 · 연도 선택은 자유예요</p>';
   }
 
   var strips = {};
-  function makeStrip(key, grid, onPick, onSkip) {
+  function makeStrip(key, grid, onYear, onSkip) {
     if (!grid) return;
     var el = document.createElement('div');
     el.className = 'year-strip';
     el.hidden = true;
     grid.parentNode.insertBefore(el, grid.nextSibling);
-    var st = strips[key] = { el: el, z: null, sel: { y: 0, m: 0, d: 0 } };
-
-    function setPanel(open) {
-      el.querySelector('.ys-panel').hidden = !open;
-      el.querySelector('.ys-field').setAttribute('aria-expanded', open ? 'true' : 'false');
-      el.classList.toggle('is-collapsed', !open);
-      if (open) centerAll(false);
-    }
-    function mark(wheel, k) {
-      Array.prototype.forEach.call(wheel.children, function (c, i) { c.classList.toggle('is-active', i === k); });
-      st.sel[wheel.getAttribute('data-col')] = Number(wheel.children[k].getAttribute('data-v'));
-    }
-    function centerAll(smooth) {
-      Array.prototype.forEach.call(el.querySelectorAll('.ys-wheel'), function (w) {
-        var act = w.querySelector('.ys-item.is-active');
-        var k = act ? Number(act.getAttribute('data-k')) : 0;
-        w.scrollTo({ top: k * WH, behavior: smooth ? 'smooth' : 'auto' });
-      });
-    }
-    st.setPanel = setPanel; st.mark = mark; st.centerAll = centerAll;
-
+    var st = strips[key] = { el: el, z: null, onYear: onYear };
     el.addEventListener('click', function (e) {
-      var item = e.target.closest('.ys-item');
-      if (item) {
-        var w = item.parentNode;
-        var k = Number(item.getAttribute('data-k'));
-        mark(w, k);
-        w.scrollTo({ top: k * WH, behavior: 'smooth' });
+      var chip = e.target.closest('.ys-chip');
+      if (chip) {
+        var y = Number(chip.getAttribute('data-y'));
+        Array.prototype.forEach.call(el.querySelectorAll('.ys-chip'), function (c) { c.classList.toggle('is-active', c === chip); });
+        onYear(st.z, { y: y, m: 0, d: 0 });
         return;
       }
-      if (e.target.closest('.ys-field')) { setPanel(el.querySelector('.ys-panel').hidden); return; }
-      if (e.target.closest('.ys-apply')) {
-        var b = { y: st.sel.y, m: st.sel.m, d: st.sel.m ? st.sel.d : 0 };
-        if (b.m && b.d) b.d = Math.min(b.d, new Date(b.y, b.m, 0).getDate());
-        el.querySelector('.ys-val').innerHTML = '<b>' + birthLabel(b) + '</b> · ' + yearInfo(b.y).gz + '년 ' + yearInfo(b.y).color + ' ' + st.z.name;
-        var note = el.querySelector('.ys-note');
-        if (b.m && (b.m === 1 || (b.m === 2 && b.d && b.d < 4))) {
-          var pz = zodiacFromYear(b.y - 1);
-          note.innerHTML = '💡 입춘(2월 4일경) 전 출생이라 정통 사주로는 <b>' + pz.name + '띠</b>에 가까워요. 위에서 ' + pz.name + '띠를 골라 함께 비교해 보세요.';
-        } else if (b.m === 2 && !b.d) {
-          note.innerHTML = '💡 2월 4일(입춘) 전 출생이면 앞 띠(' + zodiacFromYear(b.y - 1).name + '띠)로 보기도 해요.';
-        } else note.innerHTML = '';
-        setPanel(false);
-        onPick(st.z, b);
+      var arrow = e.target.closest('.ys-arrow');
+      if (arrow) {
+        var tr = el.querySelector('.ys-track');
+        tr.scrollBy({ left: Number(arrow.getAttribute('data-dir')) * tr.clientWidth * 0.7, behavior: 'smooth' });
         return;
       }
-      if (e.target.closest('.ys-skip')) { setPanel(false); onSkip(); }
+      if (e.target.closest('.ys-skip')) onSkip();
     });
-    // 휠을 굴리면 가운데 칸이 선택됨
-    el.addEventListener('scroll', function (e) {
-      var w = e.target;
-      if (!w.classList || !w.classList.contains('ys-wheel')) return;
-      clearTimeout(w._t);
-      w._t = setTimeout(function () {
-        var k = Math.max(0, Math.min(w.children.length - 1, Math.round(w.scrollTop / WH)));
-        mark(w, k);
-      }, 90);
-    }, true);
+    el.addEventListener('scroll', updateArrows, true);
+    function updateArrows() {
+      var tr = el.querySelector('.ys-track');
+      if (!tr) return;
+      var a = el.querySelectorAll('.ys-arrow');
+      a[0].disabled = tr.scrollLeft < 4;
+      a[1].disabled = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 4;
+    }
+    st.updateArrows = updateArrows;
   }
-
   function openStrip(key, z, sel, scrollIntoView) {
     var st = strips[key];
     if (!st) return;
-    if (typeof sel === 'number') sel = { y: sel, m: 0, d: 0 };
+    if (sel && typeof sel === 'object') sel = sel.y;
+    var same = st.z === z && !st.el.hidden;
     st.z = z;
-    st.el.innerHTML = yearStripHTML(z);
-    st.el.hidden = false;
-    st.el.classList.remove('is-open');
-    void st.el.offsetWidth;
-    st.el.classList.add('is-open');
-    // 기본 선택: 고른 값, 없으면 1984년 근처
-    var wy = st.el.querySelector('.ys-wheel[data-col="y"]');
-    var target = sel && sel.y ? sel.y : 1984, bk = 0, bd = 1e9;
-    Array.prototype.forEach.call(wy.children, function (c, k) {
-      var dd = Math.abs(Number(c.getAttribute('data-v')) - target);
-      if (dd < bd) { bd = dd; bk = k; }
-    });
-    st.mark(wy, bk);
-    st.mark(st.el.querySelector('.ys-wheel[data-col="m"]'), sel && sel.m ? sel.m : 0);
-    st.mark(st.el.querySelector('.ys-wheel[data-col="d"]'), sel && sel.d ? sel.d : 0);
-    if (sel && sel.y) {
-      st.el.querySelector('.ys-val').innerHTML = '<b>' + birthLabel(sel) + '</b> · ' + yearInfo(sel.y).gz + '년 ' + yearInfo(sel.y).color + ' ' + z.name;
-      st.setPanel(false);
+    if (!same) {
+      st.el.innerHTML = yearStripHTML(z, sel);
+      st.el.hidden = false;
+      st.el.classList.remove('is-open');
+      void st.el.offsetWidth;
+      st.el.classList.add('is-open');
     } else {
-      st.setPanel(true);
+      Array.prototype.forEach.call(st.el.querySelectorAll('.ys-chip'), function (c) {
+        c.classList.toggle('is-active', Number(c.getAttribute('data-y')) === sel);
+      });
     }
+    // 선택된 연도(없으면 30~50대 쯤)를 가운데로
+    var tr = st.el.querySelector('.ys-track');
+    var target = st.el.querySelector('.ys-chip.is-active');
+    if (!target) {
+      var best = null, bd = 1e9;
+      Array.prototype.forEach.call(st.el.querySelectorAll('.ys-chip'), function (c) {
+        var d = Math.abs(Number(c.getAttribute('data-y')) - 1984);
+        if (d < bd) { bd = d; best = c; }
+      });
+      target = best;
+    }
+    if (tr && target) tr.scrollLeft = target.offsetLeft - (tr.clientWidth - target.offsetWidth) / 2;
+    st.updateArrows();
     if (scrollIntoView) {
       var top = st.el.getBoundingClientRect().top + window.pageYOffset - 170;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
