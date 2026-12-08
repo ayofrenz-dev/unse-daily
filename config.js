@@ -122,74 +122,75 @@ window.UNSE_CONFIG = {
        비워 두면 그 상품 keyword 로 쿠팡 검색이 열립니다.
      - image : assets/products/ 안의 실제 상품 사진 (1:1 정사각). 비면 emoji 로 대체됩니다.
      - reason: 상품 사진 아래에 나오는 운세·개운 한 줄 코멘트 (15~25자).
-     - price : 참고용으로만 남겨 둡니다. 화면에는 표시되지 않습니다. */
+     - price : 참고용으로만 남겨 둡니다. 화면에는 표시되지 않습니다.
+     (2026-12-08 갱신: 네이버쇼핑 인기 베스트 상위템 기준, 가격대 무관) */
   coupang: {
     enabled: true,
     partnersId: '',   // 쿠팡 파트너스 ID (참고용, 링크에 자동 반영되지는 않습니다)
     disclosure: '이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
 
     /* 메인 화면 추천템 ------------------------------------
-       단가 10만 원 이상 고단가 상품만 넣었습니다. (수수료가 큰 상품 위주) */
+       네이버쇼핑 베스트에서 가장 많이 본·구매한 상위템과 같은 상품 */
     main: {
       enabled: true,
       title: '오늘의 인기 개운 아이템',
-      subtitle: '지금 많이 챙기는 프리미엄 행운템',
+      subtitle: '지금 네이버쇼핑에서 가장 많이 보는 행운템',
       allText: '쿠팡에서 확인하기',
-      allUrl: 'https://link.coupang.com/a/jiyqXxU6Uu',
+      allUrl: 'https://link.coupang.com/a/jiLKsdCT80',
       items: [
-        { image: 'assets/products/lg-robot-r5.jpg', emoji: '🤖', reason: '집 안의 탁한 기운을 쓸어 담는 개운템', name: 'LG 코드제로 R5 로봇청소기', desc: '집안의 기운을 정리하는', price: '513,360원', keyword: '물걸레 로봇청소기', link: 'https://link.coupang.com/a/jiyqXxU6Uu' },
-        { image: 'assets/products/philips-2200.jpg', emoji: '☕', reason: '아침의 흐름을 깨우는 향기 한 잔', name: '필립스 2200 전자동 에스프레소 머신', desc: '하루의 시작을 올리는', price: '318,270원', keyword: '전자동 에스프레소 머신', link: 'https://link.coupang.com/a/jiyAg1GQEe' },
-        { image: 'assets/products/amazfit-active-max.jpg', emoji: '⌚', reason: '시간과 기회를 손목에 쥐는 금의 기운', name: '어메이즈핏 ACTIVE MAX 스마트워치', desc: '시간과 기회를 쥐는', price: '239,000원', keyword: '스마트워치 GPS', link: 'https://link.coupang.com/a/jiyA4HuBWe' }
+        { image: 'assets/products/roborock-s10.jpg', emoji: '🤖', reason: '집 안의 탁한 기운을 쓸어 담는 개운템', name: '로보락 S10 MaxV Ultra 로봇청소기', desc: '집안의 기운을 정리하는', price: '1,640,000원', keyword: '로보락 로봇청소기', link: 'https://link.coupang.com/a/jiLKsdCT80' },
+        { image: 'assets/products/christmas-tree.jpg', emoji: '🎄', reason: '새 기운을 밝히는 연말 최고의 개운템', name: '원터치 프리미엄 크리스마스 PE 트리', desc: '연말 집안에 빛을 들이는', price: '198,000원', keyword: '크리스마스트리', link: 'https://link.coupang.com/a/jiLYzINdYq' },
+        { image: 'assets/products/techneez-humidifier.jpg', emoji: '💧', reason: '마른 기운을 채워 재물운을 부르는', name: '테크니즈 유리 가열식 가습기 4L', desc: '겨울 건조함을 눅여 주는', price: '99,000원', keyword: '가열식 가습기', link: 'https://link.coupang.com/a/jiLWlSPYR2' }
       ]
     },
 
-    /* 운세 풀이 사이사이 문맥 카드 (모두 단가 10만 원 이상) --
+    /* 운세 풀이 사이사이 문맥 카드 -------------------------
        total: 총운 풀이 뒤 / money: 재물운 뒤 / work: 일·건강운 뒤 / love: 연애·관계 뒤
        해당 자리에 맞는 상품 하나가 골라져 나옵니다. 여러 개 넣으면 띠마다 바뀝니다. */
     picks: {
       total: [
-        { image: 'assets/products/julliette-celina.jpg', emoji: '💍', reason: '총운을 받쳐 주는 금(金)의 기운', name: '주리에떼 14K 18K 금 목걸이', desc: '오늘의 총운을 받쳐 주는 금(金) 기운', price: '178,800원', keyword: '14K 금 목걸이', link: 'https://link.coupang.com/a/jiyB2c0KCO' },
-        { image: 'assets/products/lg-robot-r5.jpg', emoji: '🤖', reason: '흐름을 놓치지 않게 집안을 정리하는', name: 'LG 코드제로 R5 로봇청소기', desc: '흐름을 놓치지 않는 집안 정리', price: '513,360원', keyword: '물걸레 로봇청소기', link: 'https://link.coupang.com/a/jiyqXxU6Uu' }
+        { image: 'assets/products/roborock-s10.jpg', emoji: '🤖', reason: '묵은 기운을 걷어 새 흐름을 트는', name: '로보락 S10 MaxV Ultra 로봇청소기', desc: '오늘의 총운을 받쳐 주는 집안 정리', price: '1,640,000원', keyword: '로보락 로봇청소기', link: 'https://link.coupang.com/a/jiLKsdCT80' },
+        { image: 'assets/products/christmas-tree.jpg', emoji: '🎄', reason: '한 해의 끝에 빛을 세우는 개운템', name: '원터치 프리미엄 크리스마스 PE 트리', desc: '연말의 기운을 밝히는', price: '198,000원', keyword: '크리스마스트리', link: 'https://link.coupang.com/a/jiLYzINdYq' }
       ],
       money: [
-        { image: 'assets/products/julliette-celina.jpg', emoji: '💍', reason: '재물의 결을 다듬는 골드 포인트', name: '주리에떼 14K 18K 금 목걸이', desc: '재물의 결을 다듬는 금 기운', price: '178,800원', keyword: '14K 금 목걸이', link: 'https://link.coupang.com/a/jiyB2c0KCO' },
-        { image: 'assets/products/amazfit-active-max.jpg', emoji: '⌚', reason: '쥐는 시간이 곧 재물이 되는', name: '어메이즈핏 ACTIVE MAX 스마트워치', desc: '쥐는 시간이 곧 기회', price: '239,000원', keyword: '스마트워치 GPS', link: 'https://link.coupang.com/a/jiyA4HuBWe' }
+        { image: 'assets/products/garmin-forerunner165.jpg', emoji: '⌚', reason: '시간을 쥐는 사람이 기회를 쥐는', name: '가민 포러너 165 스마트워치', desc: '쥐는 시간이 곧 재물이 되는', price: '249,000원', keyword: '가민 스마트워치', link: 'https://link.coupang.com/a/jiL9RIrVbo' },
+        { image: 'assets/products/stanby-me-32.jpg', emoji: '📺', reason: '넓게 보는 눈이 큰돈을 부르는', name: 'LG 삼탠바이미 32인치 스마트TV', desc: '시야가 트이면 재물도 트이는', price: '419,000원', keyword: '삼탠바이미 32', link: 'https://link.coupang.com/a/jiMbWITQse' }
       ],
       work: [
-        { image: 'assets/products/lg-puricare-hit.jpg', emoji: '🌀', reason: '탁한 공기를 비워 판단을 맑게', name: 'LG 퓨리케어 360도 Hit 공기청정기', desc: '집중이 필요한 날, 공기를 먼저 바꿔 보세요', price: '343,290원', keyword: '공기청정기 프리미엄', link: 'https://link.coupang.com/a/jiyCOamV8C' },
-        { image: 'assets/products/zespa-zp4380.jpg', emoji: '👣', reason: '하루의 피로를 발끝부터 푸는 힐링', name: '제스파 발마사지기 ZP4380', desc: '하루의 피로를 발끝부터 푸는', price: '348,000원', keyword: '발마사지기 온열', link: 'https://link.coupang.com/a/jiyDt5umPs' }
+        { image: 'assets/products/carrier-dehumidifier.jpg', emoji: '🌫️', reason: '무거운 습기를 걷어 판단을 맑게', name: '캐리어 제습기 16L', desc: '머리 무거운 날, 공기부터 바꾸세요', price: '198,540원', keyword: '캐리어 제습기', link: 'https://link.coupang.com/a/jiMm6BXcaq' },
+        { image: 'assets/products/heaterfan-frombee.jpg', emoji: '🔥', reason: '몸이 풀려야 일도 풀리는 활력', name: '프롬비 히터팬 온풍기', desc: '하루의 피로를 데우는', price: '64,770원', keyword: '프롬비 히터팬', link: 'https://link.coupang.com/a/jiL4yxQUJU' }
       ],
       love: [
-        { image: 'assets/products/mojam-bedding.jpg', emoji: '🛏️', reason: '관계의 온도를 올리는 잠자리 기운', name: '모잠 텐셀모달 차렵이불세트', desc: '관계의 온도를 올리는 잠자리', price: '159,800원', keyword: '모달 차렵이불', link: 'https://link.coupang.com/a/jiyD9yCW1Q' },
-        { image: 'assets/products/korea-pottery.jpg', emoji: '🍽️', reason: '사람을 부르는 식탁, 중심을 잡는 그릇', name: '한국도자기 화이트블룸 다온 4인 식기', desc: '사람을 부르는 자리의 기본', price: '279,500원', keyword: '한국도자기 식기세트', link: 'https://link.coupang.com/a/jiyEOf336a' }
+        { image: 'assets/products/christmas-tree.jpg', emoji: '🎄', reason: '관계의 온도를 올리는 연말 불빛', name: '원터치 프리미엄 크리스마스 PE 트리', desc: '사람을 부르는 자리의 빛', price: '198,000원', keyword: '크리스마스트리', link: 'https://link.coupang.com/a/jiLYzINdYq' },
+        { image: 'assets/products/lemouton-sneakers.jpg', emoji: '👟', reason: '같이 걷는 사람과 더 멀리 가는', name: '르무통 메이트 메리노울 운동화', desc: '함께 걷는 발걸음을 가벼이', price: '113,900원', keyword: '르무통 메이트', link: 'https://link.coupang.com/a/jiMgiSQ5vw' }
       ]
     },
 
-    /* 결과 화면 오행별 추천템 (모두 단가 10만 원 이상) ------ */
+    /* 결과 화면 오행별 추천템 ------------------------------- */
     items: {
       '수': [
-        { image: 'assets/products/carepot-x50v.jpg', emoji: '💧', reason: '물의 기운을 집 안에 채우는 가습', name: '케어팟 저온 가열식 가습기 X50V', desc: '물의 기운을 집 안에 채우는 프리미엄 가습기. 건조한 계절 재물운·건강운에 좋습니다.', price: '231,280원', keyword: '가열식 가습기', link: 'https://link.coupang.com/a/jiyFuj6vcW' },
-        { image: 'assets/products/lg-puricare-hit.jpg', emoji: '🌀', reason: '탁한 공기를 걷어 맑은 판단을', name: 'LG 퓨리케어 360도 Hit 공기청정기', desc: '탁한 공기를 걷어내면 판단이 맑아집니다. 수(水)의 흐름을 정돈하는 개운템입니다.', price: '343,290원', keyword: '공기청정기 프리미엄', link: 'https://link.coupang.com/a/jiyCOamV8C' },
-        { image: 'assets/products/shinil-17l.jpg', emoji: '🌫️', reason: '무거운 기운을 걷어내는 쾌적한 습도', name: '신일 대용량 제습기 17L', desc: '습기를 잡으면 기운이 무겁지 않습니다. 집안 환경을 바로잡는 수(水) 기운 아이템입니다.', price: '159,000원', keyword: '제습기 17L', link: 'https://link.coupang.com/a/jiyGbhvzXw' }
+        { image: 'assets/products/techneez-humidifier.jpg', emoji: '💧', reason: '물의 기운을 집 안에 채우는 가습', name: '테크니즈 유리 가열식 가습기 4L', desc: '물의 기운을 집 안에 채우는 프리미엄 가열식 가습기. 건조한 계절 재물운·건강운에 좋습니다.', price: '99,000원', keyword: '가열식 가습기', link: 'https://link.coupang.com/a/jiLWlSPYR2' },
+        { image: 'assets/products/carrier-dehumidifier.jpg', emoji: '🌀', reason: '고인 물을 걷어 기운을 돌게 하는', name: '캐리어 제습기 16L', desc: '습기를 잡으면 기운이 무겁지 않습니다. 집안 환경을 바로잡는 수(水) 기운 아이템입니다.', price: '198,540원', keyword: '캐리어 제습기', link: 'https://link.coupang.com/a/jiMm6BXcaq' },
+        { image: 'assets/products/cellolab-serum.jpg', emoji: '🧴', reason: '마른 결을 채워 인상을 밝히는', name: '세포랩 바이오제닉 에센스', desc: '수(水)의 기운은 피부 결에도 머뭅니다. 마른 계절 인상 관리로 재물운을 다듬어 보세요.', price: '105,900원', keyword: '세포랩 에센스', link: 'https://link.coupang.com/a/jiMiC7MQU0' }
       ],
       '목': [
-        { image: 'assets/products/mojam-bedding.jpg', emoji: '🛏️', reason: '잠자리의 결이 하루의 기운을 올려', name: '모잠 텐셀모달 차렵이불세트', desc: '잠자리의 결이 좋아지면 하루의 기운도 올라갑니다. 목(木)의 생기를 담은 침구입니다.', price: '159,800원', keyword: '모달 차렵이불', link: 'https://link.coupang.com/a/jiyD9yCW1Q' },
-        { image: 'assets/products/olive-tree-90.jpg', emoji: '🪴', reason: '새 일을 틔우는 초록 생기의 기운', name: '올리브나무 대형 화분 90cm', desc: '키 큰 나무 한 그루가 방의 기운을 틔웁니다. 새 일을 시작할 때 가장 좋은 목 기운입니다.', price: '115,900원', keyword: '올리브 나무 화분 대형', link: 'https://link.coupang.com/a/jiyGPPIeoS' },
-        { image: 'assets/products/woodlamp-natural.jpg', emoji: '🪵', reason: '결정이 막힐 때 길을 밝히는 빛', name: '원목 장스탠드 조명', desc: '나무 소재 조명 하나로 공간이 정돈됩니다. 결정이 막힐 때 기운을 트여 주는 아이템입니다.', price: '163,000원', keyword: '원목 스탠드 조명', link: 'https://link.coupang.com/a/jiyHum5Ww0' }
+        { image: 'assets/products/christmas-tree.jpg', emoji: '🎄', reason: '새 일을 틔우는 초록 생기의 기운', name: '원터치 프리미엄 크리스마스 PE 트리', desc: '나무 한 그루가 방의 기운을 틔웁니다. 새 일을 시작할 때 가장 좋은 목(木) 기운입니다.', price: '198,000원', keyword: '크리스마스트리', link: 'https://link.coupang.com/a/jiLYzINdYq' },
+        { image: 'assets/products/lemouton-sneakers.jpg', emoji: '👟', reason: '멈춘 발걸음을 다시 트는 생기', name: '르무통 메이트 메리노울 운동화', desc: '발이 편하면 나가고 싶어집니다. 막힌 일을 트여 주는 목(木) 기운 아이템입니다.', price: '113,900원', keyword: '르무통 메이트', link: 'https://link.coupang.com/a/jiMgiSQ5vw' },
+        { image: 'assets/products/haatz-ventilator.jpg', emoji: '🌬️', reason: '막힌 공기를 돌려 기운을 트는', name: '하츠 티오람 미니 복합환풍기', desc: '바람이 도는 집은 기운도 돕니다. 정체된 흐름을 뚫어 주는 목(木) 기운 아이템입니다.', price: '159,000원', keyword: '하츠 환풍기', link: 'https://link.coupang.com/a/jiMpmdFN1w' }
       ],
       '화': [
-        { image: 'assets/products/zespa-zp4380.jpg', emoji: '👣', reason: '불의 기운으로 발끝을 데우는 활력', name: '제스파 발마사지기 ZP4380', desc: '불의 기운으로 발끝을 데우면 하루의 피로가 풀립니다. 관계운·활력을 채우는 개운템입니다.', price: '348,000원', keyword: '발마사지기 온열', link: 'https://link.coupang.com/a/jiyDt5umPs' },
-        { image: 'assets/products/hanil-carbonmat.jpg', emoji: '🔥', reason: '몸을 따뜻하게 데우는 화의 기본', name: '일신한일의료기 탄소매트', desc: '몸을 따뜻하게 하는 화(火)의 기본. 추위에 기운이 처질 때 가장 먼저 챙기세요.', price: '119,000원', keyword: '온열 탄소매트', link: 'https://link.coupang.com/a/jiyIaiWUWO' },
-        { image: 'assets/products/philips-2200.jpg', emoji: '☕', reason: '하루 한 잔의 온기로 기운을 깨우는', name: '필립스 2200 전자동 에스프레소 머신', desc: '하루 한 잔의 온기가 기운을 깨웁니다. 아침의 흐름을 여는 화(火) 기운 아이템입니다.', price: '318,270원', keyword: '전자동 에스프레소 머신', link: 'https://link.coupang.com/a/jiyAg1GQEe' }
+        { image: 'assets/products/heaterfan-frombee.jpg', emoji: '🔥', reason: '몸을 데워 하루의 활력을 올리는', name: '프롬비 히터팬 온풍기', desc: '불의 기운으로 몸을 데우면 하루가 풀립니다. 관계운·활력을 채우는 개운템입니다.', price: '64,770원', keyword: '프롬비 히터팬', link: 'https://link.coupang.com/a/jiL4yxQUJU' },
+        { image: 'assets/products/wood-stove-camping.jpg', emoji: '🪵', reason: '불멍으로 마음을 비우는 화의 정석', name: '캠핑 화목난로 3면 불보기창', desc: '불을 보면 마음이 가라앉습니다. 복잡한 날 기운을 태워 비우는 화(火) 기운 아이템입니다.', price: '199,000원', keyword: '캠핑 화목난로', link: 'https://link.coupang.com/a/jiL63llF6a' },
+        { image: 'assets/products/carbon-mat-caboni.jpg', emoji: '🧣', reason: '몸을 따뜻하게 눕히는 화의 기본', name: '카보니 IOT 탄소매트', desc: '몸을 따뜻하게 하는 화(火)의 기본. 추위에 기운이 처질 때 가장 먼저 챙기세요.', price: '169,000원', keyword: '카보니 탄소매트', link: 'https://link.coupang.com/a/jiL1CPatS8' }
       ],
       '토': [
-        { image: 'assets/products/korea-pottery.jpg', emoji: '🍽️', reason: '식탁을 차리면 집안 기운이 안정되는', name: '한국도자기 화이트블룸 다온 4인 식기', desc: '토(土)의 그릇은 중심을 잡아 줍니다. 식탁을 제대로 차리면 집안 기운이 안정됩니다.', price: '279,500원', keyword: '도자기 식기 세트 4인', link: 'https://link.coupang.com/a/jiyEOf336a' },
-        { image: 'assets/products/bedrium-mat.jpg', emoji: '🛌', reason: '회복을 부르는 편안한 잠자리', name: '베드리움 3단 접이식 매트리스', desc: '자는 자리가 편해야 일이 길게 갑니다. 안정과 회복의 토 기운을 더하는 아이템입니다.', price: '199,000원', keyword: '접이식 매트리스', link: 'https://link.coupang.com/a/jiyINyZfj2' },
-        { image: 'assets/products/hanil-carbonmat.jpg', emoji: '🧱', reason: '급한 마음과 얕은 잠을 잡아 주는', name: '일신한일의료기 탄소매트', desc: '따뜻한 온기가 몸을 편하게 눕힙니다. 마음이 급하고 잠이 얕을 때 중심을 잡아 줍니다.', price: '119,000원', keyword: '온열 탄소매트', link: 'https://link.coupang.com/a/jiyIaiWUWO' }
+        { image: 'assets/products/roborock-s10.jpg', emoji: '🤖', reason: '집의 중심을 바로 세우는 정리', name: '로보락 S10 MaxV Ultra 로봇청소기', desc: '사는 자리를 정돈하면 중심이 잡힙니다. 토(土)의 기운을 지키는 집안 관리 아이템입니다.', price: '1,640,000원', keyword: '로보락 로봇청소기', link: 'https://link.coupang.com/a/jiLKsdCT80' },
+        { image: 'assets/products/barimi-food-waste.jpg', emoji: '🍃', reason: '버려야 할 것을 버리는 중심 잡기', name: '바리미 미생물 음식물처리기', desc: '미련을 잘 버려야 자리가 납니다. 집 안의 군더더기를 없애는 토(土) 기운 아이템입니다.', price: '447,280원', keyword: '바리미 음식물처리기', link: 'https://link.coupang.com/a/jiMeitADng' },
+        { image: 'assets/products/carbon-mat-caboni.jpg', emoji: '🛌', reason: '회복을 부르는 편안한 잠자리', name: '카보니 IOT 탄소매트', desc: '자는 자리가 따뜻해야 일이 길게 갑니다. 안정과 회복의 토(土) 기운을 더하는 아이템입니다.', price: '169,000원', keyword: '카보니 탄소매트', link: 'https://link.coupang.com/a/jiL1CPatS8' }
       ],
       '금': [
-        { image: 'assets/products/julliette-celina.jpg', emoji: '💍', reason: '금전운과 행운을 끌어당기는 골드 포인트', name: '주리에떼 14K 18K 금 목걸이', desc: '금(金)은 재물의 결을 다듬습니다. 몸에 지니는 금 하나로 돈의 흐름을 정리해 보세요.', price: '178,800원', keyword: '14K 금 목걸이', link: 'https://link.coupang.com/a/jiyB2c0KCO' },
-        { image: 'assets/products/amazfit-active-max.jpg', emoji: '⌚', reason: '시간을 쥐는 사람이 기회를 쥐는', name: '어메이즈핏 ACTIVE MAX 스마트워치', desc: '시간을 쥐는 사람이 기회를 쥡니다. 금속 소재와 기능을 함께 갖춘 금(金) 기운 아이템입니다.', price: '239,000원', keyword: '스마트워치 GPS', link: 'https://link.coupang.com/a/jiyA4HuBWe' }
+        { image: 'assets/products/garmin-forerunner165.jpg', emoji: '⌚', reason: '시간을 쥐는 사람이 기회를 쥐는', name: '가민 포러너 165 스마트워치', desc: '시간을 쥐는 사람이 기회를 쥡니다. 금속 소재와 기능을 함께 갖춘 금(金) 기운 아이템입니다.', price: '249,000원', keyword: '가민 스마트워치', link: 'https://link.coupang.com/a/jiL9RIrVbo' },
+        { image: 'assets/products/northface-boreal-boots.jpg', emoji: '🥾', reason: '겨울 길을 막힘없이 걷는 준비', name: '노스페이스 보레알리스 방한 부츠', desc: '발이 따뜻하고 미끄럽지 않아야 길이 열립니다. 금(金)의 단단함을 담은 방한 아이템입니다.', price: '164,300원', keyword: '노스페이스 보레알리스', link: 'https://link.coupang.com/a/jiMkVnXsWW' }
       ]
     }
   }
