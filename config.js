@@ -79,11 +79,11 @@ window.UNSE_CONFIG = {
         query: '겨울 코트 관리법', link: 'https://im.newspic.kr/Z3EYQq8'
       },
       {
-        badge: '날씨', emoji: '🌨️', tone: 'mint',
-        thumb: 'assets/news/tomorrow-weather.jpg',
-        title: '월요일 출근길 흐림…강원 산지 최대 10㎝ 눈',
-        source: '아주경제', time: '12월 14일',
-        query: '월요일 출근길 날씨 눈', link: 'https://im.newspic.kr/Ujk3Xiw'
+        badge: '건강', emoji: '🪟', tone: 'mint',
+        thumb: 'assets/news/vent-health.jpg',
+        title: "손 씻기와 '환기'를 챙기세요…요리·샤워 뒤 짧게 열면 좋아요",
+        source: '위키트리', time: '12월 14일',
+        query: '겨울 환기 손 씻기', link: 'https://im.newspic.kr/J50HIyX'
       }
     ],
     /* 운세 풀이 사이사이에 들어가는 뉴스·클릭형 카드 */
