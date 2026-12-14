@@ -72,11 +72,11 @@ window.UNSE_CONFIG = {
     nativeHtml: '',
     items: [
       {
-        badge: '운세', emoji: '🔮', tone: 'violet',
-        thumb: 'assets/news/ttangbyeol-unse.jpg',
-        title: "12월 14~20일 띠별 운세…쥐띠만 '주의'",
+        badge: '생활', emoji: '🧥', tone: 'gold',
+        thumb: 'assets/news/coat-care.jpg',
+        title: '매번 세탁소에 맡겼는데…코트 오래 입는 사람들의 공통점',
         source: '위키트리', time: '12월 14일',
-        query: '12월 14일 띠별 운세', link: 'https://im.newspic.kr/OSh1m8C'
+        query: '겨울 코트 관리법', link: 'https://im.newspic.kr/Z3EYQq8'
       },
       {
         badge: '날씨', emoji: '🌨️', tone: 'mint',
