@@ -28,3 +28,13 @@
 14. 인라이프 국내 제조 프렌즈 핫팩 대용량 150g, 30개 → https://link.coupang.com/a/jubwZIbwqq | 11,970 | img https://thumbnail13.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2026/08/05/14/0/4fbf08a9-649c-4700-af11-1a81cf1be935.png
 15. 집앤콕 빨아쓰는 애착 경추베개, 실버그레이, 1개 → https://link.coupang.com/a/jubyTzRE7M | 18,000 | img https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0032/773b96be1f63af3b6608a2cfc61e79bff346bcddbde77ba729b1b81d6494.png
 16. 껍질째먹는 훈이네 경북 청송 가정용 선물용 꿀사과, 5kg(가정용 혼합) → https://link.coupang.com/a/jubANmdZM4 | 32,900 | img https://t5a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2b22/f207835547c65207e9f90e744620138551b13da01d38fbb3e8458223e498.PNG
+
+## 뉴스픽 파트너스 확정 링크 (만화·운세·날씨 제외, 2026-12-15)
+1. 소금이 뭉치거나 축축해졌다면… 버리지 않고 되살리는 세 가지 방법 (위키푸디 12-14) → https://im.newspic.kr/Tz26Hua | assets/news/salt-revive.jpg
+2. 몽클로스 “겨울철 푸석해진 머릿결 관리 이렇게” (이뉴스투데이 12-14) → https://im.newspic.kr/qGfIIrp | assets/news/hair-care-winter.jpg
+3. [이슈IN]『동물농장』은 왜 다시 베스트셀러가 되었나 (뉴스비전미디어 12-14) → https://im.newspic.kr/KkU3GOh | assets/news/animal-farm-book.jpg
+4. 나르시시스트와 돈, 연애 중에도 이별 뒤에도 얽히는 이유 (나만아는상담소 12-14) → https://im.newspic.kr/eqzI4Ow | assets/news/narcissist-money.jpg
+5. 진지하게 상향혼 꿀팁 준다는 글 (엠봉 12-14) → https://im.newspic.kr/4XMaaSa | assets/news/marry-up-tips.jpg
+
+## 배포
+- commit 9cbb45f → main push 완료, https://ayofrenz-dev.github.io/unse-daily/ HTTP 200·config.js 신규 링크 4회 노출·DOM(뉴스 2 + 메인 3 + 결과 오행 3) 확인, 상품·뉴스 이미지 전부 200.
