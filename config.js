@@ -72,42 +72,42 @@ window.UNSE_CONFIG = {
     nativeHtml: '',
     items: [
       {
-        badge: '생활', emoji: '🍠', tone: 'gold',
-        thumb: 'assets/news/steamed-sweet-potato.jpg',
-        title: "[위키꿀팁] '찐고구마' 보관, 2시간 안에 냉장하면 오래 둘 땐 냉동",
-        source: '위키트리', time: '12월 21일',
-        query: '찐고구마 보관법', link: 'https://im.newspic.kr/y31W3YG'
+        badge: '생활', emoji: '🥣', tone: 'gold',
+        thumb: 'assets/news/dongji-patjuk.jpg',
+        title: "동지 팥죽 레시피 만들기, 먹는 시간은 언제?",
+        source: '위키트리', time: '12월 22일',
+        query: '동지 팥죽 레시피', link: 'https://im.newspic.kr/zvIoRRG'
       },
       {
-        badge: '이슈', emoji: '🎟️', tone: 'mint',
-        thumb: 'assets/news/lotto-1st-14.jpg',
-        title: "로또 1등 14명 나왔다…각자 손에 쥐는 당첨금 무려",
-        source: '위키트리', time: '12월 20일',
-        query: '로또 1등 14명 당첨금', link: 'https://im.newspic.kr/9ktH2yu'
+        badge: '연예', emoji: '💐', tone: 'rose',
+        thumb: 'assets/news/heo-kyunghwan-wedding.jpg',
+        title: "4개월 전 예고가 현실로…허경환, 결혼·임신 동시 발표",
+        source: '지라운드', time: '12월 21일',
+        query: '허경환 결혼 임신', link: 'https://im.newspic.kr/JylHzLi'
       }
     ],
     /* 운세 풀이 사이사이에 들어가는 뉴스·클릭형 카드 */
     inline: [
       {
-        badge: '유머', emoji: '🏠', tone: 'violet',
-        thumb: 'assets/news/floor-noise-revenge.jpg',
-        title: '월셋방 얻어 층간소음 복수한 썰.txt',
-        source: '유머픽', time: '12월 19일',
-        query: '층간소음 복수 썰', link: 'https://im.newspic.kr/gX0i7Lp'
+        badge: '생활', emoji: '💍', tone: 'gold',
+        thumb: 'assets/news/silver-ring-polish.jpg',
+        title: '까맣게 변한 은반지 버리지 마세요… 집에서 새것처럼 광택 되살리는 법',
+        source: '위키푸디', time: '12월 22일',
+        query: '은반지 광택 되살리는 법', link: 'https://im.newspic.kr/nLKAol2'
       },
       {
-        badge: '연예', emoji: '💐', tone: 'rose',
-        thumb: 'assets/news/cha-jungwon-wedding.jpg',
-        title: '배우 차정원, 결혼 후 첫 웨딩 화보 공개',
-        source: '문화저널코리아', time: '12월 20일',
-        query: '차정원 웨딩 화보', link: 'https://im.newspic.kr/JqhGVw9'
+        badge: '건강', emoji: '💉', tone: 'mint',
+        thumb: 'assets/news/flu-vaccine-side-effects.jpg',
+        title: "[건강꿀팁] 독감 예방접종 후 정상적인 '이상반응' 7가지와 병원 가는 기준",
+        source: '위키트리', time: '12월 22일',
+        query: '독감 예방접종 이상반응', link: 'https://im.newspic.kr/sUSAPDJ'
       },
       {
-        badge: '연예', emoji: '💑', tone: 'gold',
-        thumb: 'assets/news/stephanie-bf.jpg',
-        title: '스테파니, 23살 연상 남자친구 브래디 앤더슨 누구?',
-        source: '국제뉴스', time: '12월 20일',
-        query: '스테파니 브래디 앤더슨', link: 'https://im.newspic.kr/waqsIDy'
+        badge: '푸드', emoji: '🌶️', tone: 'violet',
+        thumb: 'assets/news/incheon-tteokbokki-top4.jpg',
+        title: '"30년 넘은 노포부터 시장 분식집까지"… 김성은이 찾은 인천 떡볶이 맛집 TOP4',
+        source: '위키푸디', time: '12월 21일',
+        query: '인천 떡볶이 맛집', link: 'https://im.newspic.kr/5PCpeNE'
       }
     ]
   },
@@ -123,7 +123,7 @@ window.UNSE_CONFIG = {
      - image : assets/products/ 안의 실제 상품 사진 (1:1 정사각). 비면 emoji 로 대체됩니다.
      - reason: 상품 사진 아래에 나오는 운세·개운 한 줄 코멘트 (15~25자).
      - price : 참고용으로만 남겨 둡니다. 화면에는 표시되지 않습니다.
-     (2026-12-21 갱신: 네이버+ 스토어 베스트홈 트렌드 기준, 가격대 무관) */
+     (2026-12-22 갱신: 네이버+ 스토어 베스트홈 트렌드 기준, 가격대 무관) */
   coupang: {
     enabled: true,
     partnersId: '',   // 쿠팡 파트너스 ID (참고용, 링크에 자동 반영되지는 않습니다)
@@ -136,11 +136,11 @@ window.UNSE_CONFIG = {
       title: '오늘의 인기 개운 아이템',
       subtitle: '지금 네이버쇼핑에서 가장 많이 보는 행운템',
       allText: '쿠팡에서 확인하기',
-      allUrl: 'https://link.coupang.com/a/jD76R02oFw',
+      allUrl: 'https://link.coupang.com/a/jFNkLOH0nY',
       items: [
-        { image: 'assets/products/hanil-mini-heater.jpg', emoji: '🔥', reason: '찬 기운 걷고 하루의 열을 올리는', name: '한일 PTC 미니 온풍기 HEF-1000UE', desc: '오늘 네이버쇼핑 TODAY ITEM 1~2위 온풍기. 방의 찬 기운을 걷어야 기회도 들어옵니다', price: '47,500원', keyword: '한일 미니 온풍기', link: 'https://link.coupang.com/a/jD76R02oFw' },
-        { image: 'assets/products/paperplane-padding-shoes.jpg', emoji: '🥾', reason: '발끝부터 따뜻하게 발걸음을 세우는', name: '페이퍼플레인 보아털 패딩 방한화 PP1568', desc: '오늘 네이버쇼핑 패딩 슈즈 상위 브랜드. 발이 따뜻해야 바깥일도 흔들림 없이 풀립니다', price: '21,900원', keyword: '페이퍼플레인 방한화', link: 'https://link.coupang.com/a/jD8bngl0kC' },
-        { image: 'assets/products/ckd-vitac-1000.jpg', emoji: '🍊', reason: '하루의 활력과 맑은 기운을 채우는', name: '종근당건강 프리미엄 비타C 1000플러스 100정', desc: '오늘 네이버쇼핑 N배송 베스트 비타민C 계열. 몸의 활력이 곧 하루 운의 바탕입니다', price: '10,970원', keyword: '비타민C 1000', link: 'https://link.coupang.com/a/jD79yyzzm8' }
+        { image: 'assets/products/chiikawa-mcdonalds-figure.jpg', emoji: '🧸', reason: '귀여운 기운으로 하루의 웃음을 여는', name: '치이카와 X 맥도날드 콜라보 피규어 8종 세트', desc: '오늘 네이버쇼핑 베스트키워드 1위 치이카와맥도날드. 작은 굿즈 하나가 하루의 기분을 밝힙니다', price: '16,300원', keyword: '치이카와 맥도날드 피규어', link: 'https://link.coupang.com/a/jFNkLOH0nY' },
+        { image: 'assets/products/kleenex-silksoft-tissue.jpg', emoji: '🧻', reason: '묵은 것을 말끔히 닦아 내는', name: '크리넥스 실크 소프트 플러스 미용티슈 250매 6개', desc: '오늘 네이버쇼핑 베스트키워드 2위 티슈. 매일 쓰는 만큼 맑고 산뜻하게', price: '14,160원', keyword: '크리넥스 미용티슈', link: 'https://link.coupang.com/a/jFNmNVTxkq' },
+        { image: 'assets/products/bazar-winter-blanket.jpg', emoji: '🛌', reason: '겨울 밤을 따뜻하게 감싸는', name: '바자르 윈터빌리지 양면 극세사 겨울 차렵이불', desc: '오늘 네이버쇼핑 많이 본 BEST 1위 이불. 따뜻한 잠자리가 다음 날의 기운을 만듭니다', price: '40,410원', keyword: '바자르 극세사 차렵이불', link: 'https://link.coupang.com/a/jFNnQBNEcu' }
       ]
     },
 
@@ -149,7 +149,7 @@ window.UNSE_CONFIG = {
        해당 자리에 맞는 상품 하나가 골라져 나옵니다. 여러 개 넣으면 띠마다 바뀝니다. */
     picks: {
       total: [
-        { image: 'assets/products/hanil-mini-heater.jpg', emoji: '🔥', reason: '찬 기운 걷고 하루의 열을 올리는', name: '한일 PTC 미니 온풍기 HEF-1000UE', desc: '오늘의 총운을 데워 주는 인기 온풍기. 따뜻한 기운이 하루를 든든하게 받칩니다', price: '47,500원', keyword: '한일 미니 온풍기', link: 'https://link.coupang.com/a/jD76R02oFw' },
+        { image: 'assets/products/chiikawa-mcdonalds-figure.jpg', emoji: '🧸', reason: '귀여운 기운으로 하루의 웃음을 여는', name: '치이카와 X 맥도날드 콜라보 피규어 8종 세트', desc: '오늘의 총운을 밝혀 주는 인기 굿즈. 귀여운 기운이 하루의 문을 엽니다', price: '16,300원', keyword: '치이카와 맥도날드 피규어', link: 'https://link.coupang.com/a/jFNkLOH0nY' },
         { image: 'assets/products/jeju-bangeo-fillet.jpg', emoji: '🐟', reason: '한 해를 마무리하는 바다의 기운', name: '자연산 대방어 필렛 제주산 통영 500g', desc: '겨울 바다의 기운이 하루의 흐름을 든든하게 받칩니다', price: '38,950원', keyword: '대방어 필렛', link: 'https://link.coupang.com/a/jvP3ZM9YGG' }
       ],
       money: [
@@ -157,8 +157,8 @@ window.UNSE_CONFIG = {
         { image: 'assets/products/jeju-tangerine.jpg', emoji: '🍊', reason: '겨울 햇살을 닮은 열매의 기운', name: '제주 고당도 타이벡 감귤 5kg', desc: '새콤달콤한 기운으로 막힌 재물 흐름을 틔웁니다', price: '13,400원', keyword: '제주 타이벡 감귤', link: 'https://link.coupang.com/a/jua98bGJgW' }
       ],
       work: [
-        { image: 'assets/products/ckd-vitac-1000.jpg', emoji: '🍊', reason: '하루의 활력과 맑은 기운을 채우는', name: '종근당건강 프리미엄 비타C 1000플러스 100정', desc: '일운과 건강운의 바탕은 컨디션입니다. 상큼한 비타민으로 기운을 세우세요', price: '10,970원', keyword: '비타민C 1000', link: 'https://link.coupang.com/a/jD79yyzzm8' },
-        { image: 'assets/products/paperplane-padding-shoes.jpg', emoji: '🥾', reason: '발끝부터 따뜻하게 발걸음을 세우는', name: '페이퍼플레인 보아털 패딩 방한화 PP1568', desc: '오늘의 바깥일과 이동운을 단단히 받쳐 주는 겨울 방한화입니다', price: '21,900원', keyword: '페이퍼플레인 방한화', link: 'https://link.coupang.com/a/jD8bngl0kC' }
+        { image: 'assets/products/appzima-wrist-brace.jpg', emoji: '💪', reason: '손목의 기운을 단단히 잡아 주는', name: 'Appzima 고탄력 통기성 손목보호대 1세트', desc: '일운과 건강운의 바탕은 컨디션. 손목을 보호하면 하루의 일도 흔들림 없습니다', price: '7,900원', keyword: '손목 보호대', link: 'https://link.coupang.com/a/jFNqwvF8mq' },
+        { image: 'assets/products/ckd-vitac-1000.jpg', emoji: '🍊', reason: '하루의 활력과 맑은 기운을 채우는', name: '종근당건강 프리미엄 비타C 1000플러스 100정', desc: '일운과 건강운의 바탕은 컨디션입니다. 상큼한 비타민으로 기운을 세우세요', price: '10,970원', keyword: '비타민C 1000', link: 'https://link.coupang.com/a/jD79yyzzm8' }
       ],
       love: [
         { image: 'assets/products/nonsan-strawberry.jpg', emoji: '🍓', reason: '겨울 첫 열매로 마음을 여는', name: '논산 고당도 설향딸기 750g', desc: '달콤한 한 알이 굳은 대화를 풉니다', price: '21,900원', keyword: '설향 딸기', link: 'https://link.coupang.com/a/jvQbyov40q' },
@@ -169,6 +169,7 @@ window.UNSE_CONFIG = {
     /* 결과 화면 오행별 추천템 ------------------------------- */
     items: {
       '수': [
+        { image: 'assets/products/isseous-glass-cup.jpg', emoji: '🥛', reason: '맑은 잔에 새 물을 담는', name: '잇어스 플리츠 스택 유리컵 380ml 2개', desc: '오늘 네이버쇼핑 베스트키워드 4위 유리잔. 맑은 잔에 물을 담아 수(水)의 기운을 채워 보세요.', price: '7,900원', keyword: '잇어스 유리컵', link: 'https://link.coupang.com/a/jFNrGBNaKq' },
         { image: 'assets/products/jeju-bangeo-fillet.jpg', emoji: '🐟', reason: '한 해를 마무리하는 바다의 기운', name: '자연산 대방어 필렛 제주산 통영 500g', desc: '수(水)의 기운은 겨울 바다에서 옵니다. 오늘 가장 많이 본 1위 대방어로 한 해의 흐름을 다잡아 보세요.', price: '38,950원', keyword: '대방어 필렛', link: 'https://link.coupang.com/a/jvP3ZM9YGG' },
         { image: 'assets/products/tongyeong-oyster.jpg', emoji: '🦪', reason: '겨울 바다가 건네는 짭조름한 기운', name: '통영 산지직송 당일경매 최상급 생굴 1kg', desc: '많이 본 4·21·24위. 겨울 바다 기운을 그대로 담은 제철 별미입니다.', price: '15,400원', keyword: '통영 생굴', link: 'https://link.coupang.com/a/jvPTbyfuxM' },
         { image: 'assets/products/tongyeong-oyster.jpg', emoji: '🦪', reason: '바다가 골라 올린 신선한 기운', name: '바다의품격 통영 세척 깐 생굴 1kg', desc: '많이 본 10위 ‘바다의품격 통영 굴’과 같은 브랜드. 맑은 바다 기운으로 몸을 채워 보세요.', price: '12,770원', keyword: '통영 생굴', link: 'https://link.coupang.com/a/jua4TyF1Ii' },
@@ -177,6 +178,8 @@ window.UNSE_CONFIG = {
         { image: 'assets/products/guryongpo-gwamegi-set.jpg', emoji: '🐟', reason: '찬바람에 말린 기운이 코를 트는', name: '포항 구룡포 과메기 야채세트', desc: '많이 본 89·90·96위 과메기. 겨울 바닷바람이 만든 제철 별미로 막힌 기운을 틔웁니다.', price: '33,900원', keyword: '포항 과메기', link: 'https://link.coupang.com/a/jsv7QZSaUm' }
       ],
       '목': [
+        { image: 'assets/products/chiikawa-mcdonalds-figure.jpg', emoji: '🧸', reason: '귀여운 기운으로 하루의 웃음을 여는', name: '치이카와 X 맥도날드 콜라보 피규어 8종 세트', desc: '목(木)은 자라나는 기운입니다. 오늘 베스트키워드 1위 굿즈로 하루의 상상력을 키워 보세요.', price: '16,300원', keyword: '치이카와 맥도날드 피규어', link: 'https://link.coupang.com/a/jFNkLOH0nY' },
+        { image: 'assets/products/appzima-wrist-brace.jpg', emoji: '💪', reason: '손목의 기운을 단단히 잡아 주는', name: 'Appzima 고탄력 통기성 손목보호대 1세트', desc: '오늘 네이버쇼핑 베스트키워드 5위 손목밴드. 손목을 지키는 힘이 새 기운을 자라게 합니다.', price: '7,900원', keyword: '손목 보호대', link: 'https://link.coupang.com/a/jFNqwvF8mq' },
         { image: 'assets/products/ckd-vitac-1000.jpg', emoji: '🍊', reason: '하루의 활력과 맑은 기운을 채우는', name: '종근당건강 프리미엄 비타C 1000플러스 100정', desc: '목(木)은 생동하는 기운입니다. 비타민C로 몸의 활력을 끌어올려 보세요.', price: '10,970원', keyword: '비타민C 1000', link: 'https://link.coupang.com/a/jD79yyzzm8' },
         { image: 'assets/products/jeju-tangerine.jpg', emoji: '🍊', reason: '겨울 햇살을 닮은 열매의 기운', name: '제주 고당도 타이벡 감귤 5kg', desc: '목(木)은 자라나는 기운입니다. 타이벡귤로 새 기운을 들이세요.', price: '13,400원', keyword: '제주 타이벡 감귤', link: 'https://link.coupang.com/a/jua98bGJgW' },
         { image: 'assets/products/jeju-tangerine.jpg', emoji: '🍊', reason: '상큼한 겨울 귤의 새 기운', name: '제주 조생감귤 타이벡 3kg', desc: '많이 본 37위 타이벡 감귤 3kg. 새콤달콤한 기운으로 막힌 흐름을 틔웁니다.', price: '13,400원', keyword: '제주 감귤', link: 'https://link.coupang.com/a/jsv2rUEthY' },
@@ -192,13 +195,16 @@ window.UNSE_CONFIG = {
         { image: 'assets/products/homeplanet-convection-heater.jpg', emoji: '♨️', reason: '방의 온기를 고르게 채우는', name: '홈플래닛 리모컨 컨벡션 히터', desc: '겨울 방의 온기를 고르게 채우는 컨벡션 히터. 온기가 고르면 마음도 고르게 자리 잡습니다.', price: '49,990원', keyword: '컨벡션 히터', link: 'https://link.coupang.com/a/jvQg9dLNsG' }
       ],
       '토': [
+        { image: 'assets/products/bazar-winter-blanket.jpg', emoji: '🛌', reason: '겨울 밤을 따뜻하게 감싸는', name: '바자르 윈터빌리지 양면 극세사 겨울 차렵이불', desc: '오늘 네이버쇼핑 많이 본 BEST 1위 이불. 따뜻한 잠자리가 토(土)의 기운을 받쳐 줍니다.', price: '40,410원', keyword: '바자르 극세사 차렵이불', link: 'https://link.coupang.com/a/jFNnQBNEcu' },
         { image: 'assets/products/paperplane-padding-shoes.jpg', emoji: '🥾', reason: '발끝부터 따뜻하게 발걸음을 세우는', name: '페이퍼플레인 보아털 패딩 방한화 PP1568', desc: '땅을 딛는 발이 따뜻해야 토(土)의 기운이 단단해집니다. 겨울 인기 패딩 방한화입니다.', price: '21,900원', keyword: '페이퍼플레인 방한화', link: 'https://link.coupang.com/a/jD8bngl0kC' },
         { image: 'assets/products/bisulsan-rice-10kg.jpg', emoji: '🍚', reason: '한 해의 곳간을 채우는 첫 곡식', name: '비슬산 2026년 햅쌀 천년지기 백미 10kg', desc: '땅에서 난 것이 곳간을 채웁니다. 토(土)의 기운을 담아 보세요.', price: '30,800원', keyword: '햅쌀 10kg', link: 'https://link.coupang.com/a/jvP6rWU2Sq' },
         { image: 'assets/products/haenam-goguma.jpg', emoji: '🍠', reason: '땅속에서 여문 단맛의 기운', name: '똘순이네 해남 꿀고구마 베니하루카 2kg', desc: '많이 본 30·59·71위 꿀고구마와 같은 겨울 땅의 기운. 가장 진한 식재료입니다.', price: '8,890원', keyword: '해남 꿀고구마', link: 'https://link.coupang.com/a/jvP9bj1UxU' },
         { image: 'assets/products/angle-shelf-4tier.jpg', emoji: '🗄️', reason: '흩어진 것을 제자리에 세우는', name: '아이코지 철제 앵글 선반 4단', desc: '많이 본 57·72·95위 앵글 선반과 같은 철제 선반. 자리를 잡으면 기운도 잡힙니다.', price: '45,800원', keyword: '철제 앵글 선반', link: 'https://link.coupang.com/a/jvQeNw2JR6' },
-        { image: 'assets/products/kirue-hanger.png', emoji: '🧥', reason: '흩어진 옷과 기운을 제자리에 세우는', name: '키루에 이동식 행거 철제 옷걸이행거', desc: '오늘 69위 요쿤 파워행거와 같은 이동식 행거. 옷과 기운을 제자리에 세우면 하루가 가벼워집니다.', price: '23,000원', keyword: '이동식 행거', link: 'https://link.coupang.com/a/jAOCmRhw0y' }
+        { image: 'assets/products/kirue-hanger.png', emoji: '🧥', reason: '흩어진 옷과 기운을 제자리에 세우는', name: '키루에 이동식 행거 철제 옷걸이행거', desc: '오늘 69위 요쿤 파워행거와 같은 이동식 행거. 옷과 기운을 제자리에 세우면 하루가 가벼워집니다.', price: '23,000원', keyword: '이동식 행거', link: 'https://link.coupang.com/a/jAOCmRhw0y' },
+        { image: 'assets/products/troo-freeze-dried-fruit.jpg', emoji: '🍓', reason: '겨울 햇살을 말려 담은 한입', name: '트루나스 TROO 동결건조 과일칩 16g (9종 택1)', desc: '오늘 네이버쇼핑 베스트키워드 3위 건조과일. 겨울 땅이 키운 과일의 기운을 한입에 담았습니다.', price: '3,900원', keyword: 'TROO 동결건조 과일칩', link: 'https://link.coupang.com/a/jFNwEQ12ia' }
       ],
       '금': [
+        { image: 'assets/products/kleenex-silksoft-tissue.jpg', emoji: '🧻', reason: '묵은 것을 말끔히 닦아 내는', name: '크리넥스 실크 소프트 플러스 미용티슈 250매 6개', desc: '오늘 네이버쇼핑 베스트키워드 2위 티슈. 닦아 낼수록 금(金)의 기운이 맑아집니다.', price: '14,160원', keyword: '크리넥스 미용티슈', link: 'https://link.coupang.com/a/jFNmNVTxkq' },
         { image: 'assets/products/tapo-cctv-c200c.jpg', emoji: '📹', reason: '집안의 기운을 지켜보는 든든한 눈', name: '타포 360도 회전형 FHD 스마트 Wi-Fi 홈 CCTV Tapo C200C', desc: '오늘 78위 현관 CCTV와 같은 홈캠. 집을 지키는 눈이 있어야 금(金)의 기운이 단단해집니다.', price: '30,900원', keyword: '타포 홈CCTV', link: 'https://link.coupang.com/a/jCtkWDBKZE' },
         { image: 'assets/products/toilet-paper-30rolls.jpg', emoji: '🧻', reason: '묵은 것을 말끔히 씻어 내는', name: '쿠팡 베이직 천연펄프 3겹 롤 화장지 30m 30개입', desc: '많이 본 50위 롤화장지(30롤)와 같은 30개입. 묵은 기운을 씻어 금(金)의 흐름을 트세요.', price: '10,890원', keyword: '롤화장지 30롤', link: 'https://link.coupang.com/a/jCtkdkSUVg' },
         { image: 'assets/products/boasnet-business-card.jpg', emoji: '💼', reason: '이름을 내미는 일이 기회를 부르는', name: '보아스넷 명함제작 200매', desc: '많이 본 22·81위. 이름을 다듬어 내미는 일이 일운을 엽니다.', price: '19,000원', keyword: '명함 제작', link: 'https://link.coupang.com/a/jswh4oCxl6' },
