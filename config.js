@@ -72,42 +72,42 @@ window.UNSE_CONFIG = {
     nativeHtml: '',
     items: [
       {
-        badge: '건강', emoji: '🤧', tone: 'mint',
-        thumb: 'assets/news/cold-cough-hospital-signs.jpg',
-        title: "[건강꿀팁] 감기 후 '기침'이 오래갈 때 병원 가는 기준, 즉시 진료 신호",
-        source: '위키트리', time: '12월 23일',
-        query: '감기 후 기침 병원 가는 기준', link: 'https://im.newspic.kr/ZhlKX6l'
+        badge: '연예', emoji: '⌚', tone: 'rose',
+        thumb: 'assets/news/ssamdi-watch-theft.jpg',
+        title: "'라스' 쌈디 \"명품 시계 도난…로꼬·전 여친·친동생까지 의심\"",
+        source: 'iMBC 연예', time: '12월 23일',
+        query: '쌈디 명품 시계 도난', link: 'https://im.newspic.kr/FkUE0SC'
       },
       {
-        badge: '연예', emoji: '💔', tone: 'rose',
-        thumb: 'assets/news/ailee-choi-sihoon-divorce.jpg',
-        title: '에일리·최시훈 이혼했지만…SNS엔 결혼 사진 남기고 맞팔 유지',
-        source: '일간스포츠', time: '12월 22일',
-        query: '에일리 최시훈 이혼', link: 'https://im.newspic.kr/uVk5WBO'
+        badge: '생활', emoji: '🍚', tone: 'mint',
+        thumb: 'assets/news/leftover-rice-freezer.jpg',
+        title: "[위키꿀팁] 남은 '밥' 냉동 소분 방법과 냉장 보관 하루 기준, 데우는 법",
+        source: '위키트리', time: '12월 24일',
+        query: '남은 밥 냉동 보관', link: 'https://im.newspic.kr/EGISb3B'
       }
     ],
     /* 운세 풀이 사이사이에 들어가는 뉴스·클릭형 카드 */
     inline: [
       {
-        badge: '문화', emoji: '📚', tone: 'violet',
-        thumb: 'assets/news/book-mosum-trend.jpg',
-        title: '[서점가 화제] "28년 전 소설인데 20대 구매가 4.1배 뛰었다"… 양귀자 ‘모순’ 연간 3위의 비밀',
-        source: '뉴스앤북', time: '12월 22일',
-        query: '양귀자 모순', link: 'https://im.newspic.kr/fmffpKg'
+        badge: '건강', emoji: '🩺', tone: 'mint',
+        thumb: 'assets/news/uterine-fibroid-food.jpg',
+        title: "자궁근종 줄여준다는 식품…임신 준비 중이라면 '더' 주의하세요",
+        source: '헬스경향', time: '12월 23일',
+        query: '자궁근종 식품', link: 'https://im.newspic.kr/DABnLGy'
       },
       {
-        badge: '푸드', emoji: '🍙', tone: 'gold',
-        thumb: 'assets/news/dried-seaweed-tip.jpg',
-        title: '마른 김 굽기만 하지 마세요… 이 방법은 매일 먹어도 질리지 않습니다',
-        source: '위키푸디', time: '12월 22일',
-        query: '마른 김 맛있게 먹는 법', link: 'https://im.newspic.kr/kWS85n4'
+        badge: '생활', emoji: '🧼', tone: 'gold',
+        thumb: 'assets/news/baking-soda-bleach.jpg',
+        title: "[위키꿀팁] '베이킹소다'를 락스 쓴 자리에 뿌리지 마세요, 섞이면 위험합니다",
+        source: '위키트리', time: '12월 23일',
+        query: '베이킹소다 락스 섞으면', link: 'https://im.newspic.kr/FLGwJGg'
       },
       {
-        badge: '생활', emoji: '🥚', tone: 'gold',
-        thumb: 'assets/news/boiled-egg-time.jpg',
-        title: "[위키꿀팁] 달걀 삶는 시간, 반숙 6~7분·완숙 10~12분, '껍질' 까는 법",
-        source: '위키트리', time: '12월 22일',
-        query: '달걀 삶는 시간', link: 'https://im.newspic.kr/Ds4MlsY'
+        badge: '여행', emoji: '🎄', tone: 'violet',
+        thumb: 'assets/news/suncheon-garden-christmas.jpg',
+        title: "'겨울 요술정원' 순천만정원서 24∼25일 크리스마스축제",
+        source: '연합뉴스', time: '12월 23일',
+        query: '순천만정원 크리스마스축제', link: 'https://im.newspic.kr/NQJBPWD'
       }
     ]
   },
@@ -123,7 +123,7 @@ window.UNSE_CONFIG = {
      - image : assets/products/ 안의 실제 상품 사진 (1:1 정사각). 비면 emoji 로 대체됩니다.
      - reason: 상품 사진 아래에 나오는 운세·개운 한 줄 코멘트 (15~25자).
      - price : 참고용으로만 남겨 둡니다. 화면에는 표시되지 않습니다.
-     (2026-12-23 갱신: 네이버+ 스토어 베스트홈 트렌드 기준, 가격대 무관) */
+     (2026-12-24 갱신: 네이버+ 스토어 베스트홈 트렌드 기준, 가격대 무관) */
   coupang: {
     enabled: true,
     partnersId: '',   // 쿠팡 파트너스 ID (참고용, 링크에 자동 반영되지는 않습니다)
@@ -138,9 +138,9 @@ window.UNSE_CONFIG = {
       allText: '쿠팡에서 확인하기',
       allUrl: 'https://link.coupang.com/a/jvP3ZM9YGG',
       items: [
+        { image: 'assets/products/hatban-dongji-patjuk.jpg', emoji: '🥣', reason: '동지의 붉은 기운으로 액운을 씻어 내는', name: '햇반 동지팥죽 420g 2개', desc: '오늘 네이버쇼핑 인기키워드 1위 팥죽. 붉은 팥의 기운으로 한 해의 액운을 씻어 냅니다', price: '5,760원', keyword: '햇반 동지팥죽', link: 'https://link.coupang.com/a/jI6Ypfy0Ps' },
         { image: 'assets/products/jeju-bangeo-fillet.jpg', emoji: '🐟', reason: '한 해를 마무리하는 바다의 기운', name: '자연산 대방어 필렛 제주산 통영 500g', desc: '오늘 네이버쇼핑 많이 본 BEST 1위 대방어. 겨울 바다의 기운이 하루의 흐름을 든든하게 받칩니다', price: '38,950원', keyword: '대방어 필렛', link: 'https://link.coupang.com/a/jvP3ZM9YGG' },
-        { image: 'assets/products/hemon-egg-fog-humidifier.jpg', emoji: '💧', reason: '마른 기운을 채워 하루의 흐름을 눅이는', name: '헤몬 에그포그 미니가습기 무드등 탁상용', desc: '오늘 네이버쇼핑 많이 본 BEST 2위 미니가습기. 마른 겨울 방의 기운을 물로 채웁니다', price: '40,600원', keyword: '헤몬 에그포그 미니가습기', link: 'https://link.coupang.com/a/jHsdgMH7F6' },
-        { image: 'assets/products/casetify-ripple-case.jpg', emoji: '📱', reason: '손안의 기운을 단단히 감싸 지키는', name: '케이스티파이 Ripple 휴대폰 케이스', desc: '오늘 네이버쇼핑 인기키워드 1위 케이스티파이. 손에 쥔 하루의 기운을 단단히 감싸 줍니다', price: '64,710원', keyword: '케이스티파이 리플 케이스', link: 'https://link.coupang.com/a/jHseB4sXFQ' }
+        { image: 'assets/products/cheongsong-apple.jpg', emoji: '🍎', reason: '동글게 여무는 마음의 결실', name: '훈이네 경북 청송 꿀사과 5kg', desc: '오늘 네이버쇼핑 많이 본 BEST 2위 청송사과. 겨울 햇살을 머금은 결실의 기운이 마음을 든든하게 합니다', price: '32,900원', keyword: '청송 사과', link: 'https://link.coupang.com/a/jvQmPhNIwm' }
       ]
     },
 
@@ -149,6 +149,7 @@ window.UNSE_CONFIG = {
        해당 자리에 맞는 상품 하나가 골라져 나옵니다. 여러 개 넣으면 띠마다 바뀝니다. */
     picks: {
       total: [
+        { image: 'assets/products/hatban-dongji-patjuk.jpg', emoji: '🥣', reason: '동지의 붉은 기운으로 액운을 씻어 내는', name: '햇반 동지팥죽 420g 2개', desc: '한 해의 끝, 동지의 붉은 기운으로 묵은 액운을 씻어 내고 새 흐름을 엽니다', price: '5,760원', keyword: '햇반 동지팥죽', link: 'https://link.coupang.com/a/jI6Ypfy0Ps' },
         { image: 'assets/products/hemon-egg-fog-humidifier.jpg', emoji: '💧', reason: '마른 기운을 채워 하루의 흐름을 눅이는', name: '헤몬 에그포그 미니가습기 무드등 탁상용', desc: '오늘의 총운을 눅여 주는 인기 미니가습기. 물의 기운이 하루의 흐름을 고르게 합니다', price: '40,600원', keyword: '헤몬 에그포그 미니가습기', link: 'https://link.coupang.com/a/jHsdgMH7F6' },
         { image: 'assets/products/jeju-bangeo-fillet.jpg', emoji: '🐟', reason: '한 해를 마무리하는 바다의 기운', name: '자연산 대방어 필렛 제주산 통영 500g', desc: '겨울 바다의 기운이 하루의 흐름을 든든하게 받칩니다', price: '38,950원', keyword: '대방어 필렛', link: 'https://link.coupang.com/a/jvP3ZM9YGG' }
       ],
@@ -190,9 +191,10 @@ window.UNSE_CONFIG = {
         { image: 'assets/products/jeju-tangerine.jpg', emoji: '🍊', reason: '겨울 햇살을 닮은 열매의 기운', name: '제주 고당도 타이벡 감귤 5kg', desc: '목(木)은 자라나는 기운입니다. 타이벡귤로 새 기운을 들이세요.', price: '13,400원', keyword: '제주 타이벡 감귤', link: 'https://link.coupang.com/a/jua98bGJgW' },
         { image: 'assets/products/jeju-tangerine.jpg', emoji: '🍊', reason: '상큼한 겨울 귤의 새 기운', name: '제주 조생감귤 타이벡 3kg', desc: '많이 본 37위 타이벡 감귤 3kg. 새콤달콤한 기운으로 막힌 흐름을 틔웁니다.', price: '13,400원', keyword: '제주 감귤', link: 'https://link.coupang.com/a/jsv2rUEthY' },
         { image: 'assets/products/nonsan-strawberry.jpg', emoji: '🍓', reason: '겨울 첫 열매로 기운을 밝히는', name: '논산 고당도 설향딸기 750g', desc: '많이 본 48·61위 논산 딸기. 붉은 열매 하나가 굳은 기운을 풉니다.', price: '21,900원', keyword: '설향 딸기', link: 'https://link.coupang.com/a/jvQbyov40q' },
-        { image: 'assets/products/cheongsong-apple.jpg', emoji: '🍎', reason: '동글게 여무는 마음의 결실', name: '훈이네 경북 청송 꿀사과 5kg', desc: '많이 본 49·70·97위 사과. 사과처럼 단단하고 붉은 마음이 관계를 데웁니다.', price: '32,900원', keyword: '청송 사과', link: 'https://link.coupang.com/a/jvQmPhNIwm' }
+        { image: 'assets/products/cheongsong-apple.jpg', emoji: '🍎', reason: '동글게 여무는 마음의 결실', name: '훈이네 경북 청송 꿀사과 5kg', desc: '많이 본 2·8위 사과. 사과처럼 단단하고 붉은 마음이 관계를 데웁니다.', price: '32,900원', keyword: '청송 사과', link: 'https://link.coupang.com/a/jvQmPhNIwm' }
       ],
       '화': [
+        { image: 'assets/products/hatban-dongji-patjuk.jpg', emoji: '🥣', reason: '붉은 팥의 기운으로 액운을 씻어 내는', name: '햇반 동지팥죽 420g 2개', desc: '화(火)의 기운은 붉은색에서 옵니다. 오늘 인기키워드 1위 동지팥죽으로 한 해의 액운을 씻어 보세요.', price: '5,760원', keyword: '햇반 동지팥죽', link: 'https://link.coupang.com/a/jI6Ypfy0Ps' },
         { image: 'assets/products/hanil-mini-heater.jpg', emoji: '🔥', reason: '찬 기운 걷고 하루의 열을 올리는', name: '한일 PTC 미니 온풍기 HEF-1000UE', desc: '화(火)의 기운을 채우는 가장 빠른 방법. 오늘 네이버쇼핑 인기 온풍기로 찬 기운을 걷어 내세요.', price: '47,500원', keyword: '한일 미니 온풍기', link: 'https://link.coupang.com/a/jD76R02oFw' },
         { image: 'assets/products/shinil-heater-2in1.jpg', emoji: '🔥', reason: '몸을 데워 하루의 열을 올리는', name: '신일 2in1 전기히터 SEH-CB7788FU', desc: '화(火)의 기운을 채우는 가장 확실한 방법은 몸을 데우는 일입니다.', price: '118,000원', keyword: '신일 전기히터', link: 'https://link.coupang.com/a/jvPZRjDId2' },
         { image: 'assets/products/shinil-carbon-heater.jpg', emoji: '♨️', reason: '오방의 온기를 한 몸에 모으는', name: '신일 카본 전기히터 히트타워', desc: '많이 본 39위 신일 오방난로와 같은 신일 히터 계열. 온기를 사방으로 돌립니다.', price: '128,000원', keyword: '신일 전기히터', link: 'https://link.coupang.com/a/jua7yKV78e' },
