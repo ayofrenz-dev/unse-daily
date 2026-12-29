@@ -72,42 +72,42 @@ window.UNSE_CONFIG = {
     nativeHtml: '',
     items: [
       {
-        badge: '생활', emoji: '🥔', tone: 'mint',
-        thumb: 'assets/news/potato-sprout-storage-tip.jpg',
-        title: "[위키꿀팁] '감자' 싹 도려내는 법과 보관 방법, 버려야 하는 상태 정리",
-        source: '위키트리', time: '12월 29일',
-        query: '감자 싹 도려내는 법 보관 방법', link: 'https://im.newspic.kr/7nUB67w'
+        badge: '연예', emoji: '🏆', tone: 'gold',
+        thumb: 'assets/news/kim-yeonkyung-mbc-entertainment-awards.jpg',
+        title: '김연경, 여성 운동선수 최초 MBC 연예대상…"함께해서 행복"',
+        source: '연합뉴스', time: '12월 30일',
+        query: '김연경 MBC 연예대상', link: 'https://im.newspic.kr/zxNhW2k'
       },
       {
-        badge: '이슈', emoji: '🎙️', tone: 'gold',
-        thumb: 'assets/news/go-hyunjun-sbs-leave.jpg',
-        title: "9년간 휴가 딱 한 번 갔는데…SBS서 '하차 통보' 받은 방송인",
-        source: '위키트리', time: '12월 28일',
-        query: '고현준 SBS 하차 통보', link: 'https://im.newspic.kr/J4Kb5oQ'
+        badge: '경제', emoji: '💰', tone: 'mint',
+        thumb: 'assets/news/next-year-office-worker-tax-cut.jpg',
+        title: '내년 직장인 세금 얼마나 줄까…연봉 8천500만원 최대 55만원↓(종합)',
+        source: '연합뉴스', time: '12월 29일',
+        query: '내년 직장인 세금 인하 8500만원', link: 'https://im.newspic.kr/HHB7RJ2'
       }
     ],
     /* 운세 풀이 사이사이에 들어가는 뉴스·클릭형 카드 */
     inline: [
       {
-        badge: '연예', emoji: '🎓', tone: 'rose',
-        thumb: 'assets/news/sungdongil-daughter-sungbin-univ.jpg',
-        title: '성동일 딸 성빈, 성균관대·용인대 등 4개 대학 무용과 합격',
-        source: '인디뉴스', time: '12월 28일',
-        query: '성동일 딸 성빈 대학 합격', link: 'https://im.newspic.kr/E5ezzxF'
-      },
-      {
-        badge: '건강', emoji: '🧠', tone: 'violet',
-        thumb: 'assets/news/shortform-vs-gaming-brain.jpg',
-        title: '숏폼 볼 때 VS 게임할 때, 뇌 반응 달랐다',
-        source: '게임와이', time: '12월 28일',
-        query: '숏폼 게임 뇌 반응 차이', link: 'https://im.newspic.kr/8DmrPBY'
-      },
-      {
-        badge: '테크', emoji: '🚗', tone: 'mint',
-        thumb: 'assets/news/miata-claude-code-3d-manual.jpg',
-        title: '미아타 차주, 클로드 코드로 3D 정비 매뉴얼 제작…라이다는 외형 보정에만 썼다',
+        badge: '생활', emoji: '🧶', tone: 'mint',
+        thumb: 'assets/news/wool-knit-shrunk-wash-tip.jpg',
+        title: "[위키꿀팁] 울 니트 줄었을 때 세탁하고 모양 잡는 법, '찬물'과 수건 6단계",
         source: '위키트리', time: '12월 29일',
-        query: '미아타 클로드 코드 3D 정비 매뉴얼', link: 'https://im.newspic.kr/SsBzv9b'
+        query: '울 니트 줄었을 때 세탁', link: 'https://im.newspic.kr/jx5Bvti'
+      },
+      {
+        badge: '자동차', emoji: '🚗', tone: 'violet',
+        thumb: 'assets/news/winter-tire-braking-distance.jpg',
+        title: '눈길에 강한 4륜 구동, 제동거리는 취약⋯ 겨울용 타이어, 제동거리 51% 단축',
+        source: 'M투데이', time: '12월 29일',
+        query: '겨울용 타이어 제동거리', link: 'https://im.newspic.kr/7nWJWQG'
+      },
+      {
+        badge: '건강', emoji: '👃', tone: 'rose',
+        thumb: 'assets/news/one-side-nose-blocked-doctor-first.jpg',
+        title: "[건강꿀팁] 한쪽 코만 막히면 '식염수'부터 찾지 마세요, 진료가 먼저입니다",
+        source: '위키트리', time: '12월 30일',
+        query: '한쪽 코막힘 진료', link: 'https://im.newspic.kr/xfhOSZS'
       }
     ]
   },
@@ -123,7 +123,7 @@ window.UNSE_CONFIG = {
      - image : assets/products/ 안의 실제 상품 사진 (1:1 정사각). 비면 emoji 로 대체됩니다.
      - reason: 상품 사진 아래에 나오는 운세·개운 한 줄 코멘트 (15~25자).
      - price : 참고용으로만 남겨 둡니다. 화면에는 표시되지 않습니다.
-     (2026-12-29 갱신: 네이버+ 스토어 베스트홈 트렌드 기준, 가격대 무관) */
+     (2026-12-30 갱신: 네이버+ 스토어 베스트홈 트렌드 기준, 가격대 무관) */
   coupang: {
     enabled: true,
     partnersId: '',   // 쿠팡 파트너스 ID (참고용, 링크에 자동 반영되지는 않습니다)
@@ -138,9 +138,9 @@ window.UNSE_CONFIG = {
       allText: '쿠팡에서 확인하기',
       allUrl: 'https://link.coupang.com/a/jvP3ZM9YGG',
       items: [
-        { image: 'assets/products/domisol-kimchi.jpg', emoji: '🥬', reason: '겨울 곳간을 아삭하게 채우는', name: '아삭한 도미솔 포기김치 3kg', desc: '오늘 네이버쇼핑 인기키워드 1위 도미솔김치 라인. 아삭한 겨울 김치로 집안 곳간의 기운을 채워 보세요', price: '41,330원', keyword: '도미솔 포기김치', link: 'https://link.coupang.com/a/jRp33s0TZs' },
-        { image: 'assets/products/bestgold-24k-ring.jpg', emoji: '💍', reason: '금빛 행운을 손끝에 담아 두는', name: '베스트금거래소 24K 순금 캐릭터 돌반지 1g', desc: '오늘 네이버쇼핑 TODAY ITEM 1위 순금 반지 라인. 24K 금빛으로 한 해의 복과 재물운을 담아 보세요', price: '210,000원', keyword: '24K 순금 돌반지', link: 'https://link.coupang.com/a/jRp7qLllgO' },
-        { image: 'assets/products/hanil-mini-ptc-heater.jpg', emoji: '🔥', reason: '발끝부터 부드럽게 데우는 온기의 불꽃', name: '한일전기 미니 PTC 히터 HEF-BL15', desc: '오늘 네이버쇼핑 TODAY ITEM 2위 발 난로 라인. 발밑에서 올라오는 온기로 겨울의 찬 기운을 녹여 보세요', price: '40,900원', keyword: '한일전기 발난로', link: 'https://link.coupang.com/a/jRp9ShUB7k' }
+        { image: 'assets/products/glemguard-touch-gloves.jpg', emoji: '🧤', reason: '찬바람을 막아 손끝의 온기를 지키는', name: '1+1 글램가드 스마트폰 터치 기모 방한 장갑', desc: '오늘 네이버쇼핑 TODAY ITEM 1위 터치 장갑 라인. 손끝을 따뜻하게 감싸 겨울 행운을 잡아 보세요', price: '7,900원', keyword: '스마트폰 터치장갑', link: 'https://link.coupang.com/a/jS5qKOvPRA' },
+        { image: 'assets/products/medicalcore-waist-brace.jpg', emoji: '🧘', reason: '허리 중심을 바로 세워 일운을 받치는', name: '메디칼코어 의료용 허리보호대 1등급', desc: '오늘 네이버쇼핑 많이 본 BEST 4위 허리보호대 라인. 1등급 의료용 허리보호대로 하루의 중심을 세워 보세요', price: '34,320원', keyword: '의료용 허리보호대', link: 'https://link.coupang.com/a/jS5vlD74do' },
+        { image: 'assets/products/casetify-ripple-case.jpg', emoji: '📱', reason: '손안의 기기를 단단히 감싸 기운을 지키는', name: '케이스티파이 Ripple 휴대폰 케이스', desc: '오늘 네이버쇼핑 인기키워드 1위 케이스티파이 라인. 손에 쥔 기기를 감싸 금(金)의 기운을 단단히 지킵니다', price: '64,710원', keyword: '케이스티파이 케이스', link: 'https://link.coupang.com/a/jPKJcq6QBE' }
       ]
     },
 
@@ -149,25 +149,26 @@ window.UNSE_CONFIG = {
        해당 자리에 맞는 상품 하나가 골라져 나옵니다. 여러 개 넣으면 띠마다 바뀝니다. */
     picks: {
       total: [
-        { image: 'assets/products/domisol-kimchi.jpg', emoji: '🥬', reason: '겨울 곳간을 아삭하게 채우는', name: '아삭한 도미솔 포기김치 3kg', desc: '오늘의 총운을 든든히 채워 주는 김치. 곳간이 채워지면 하루의 기운도 넉넉해집니다', price: '41,330원', keyword: '도미솔 포기김치', link: 'https://link.coupang.com/a/jRp33s0TZs' },
-        { image: 'assets/products/bestgold-24k-ring.jpg', emoji: '💍', reason: '금빛 행운을 손끝에 담아 두는', name: '베스트금거래소 24K 순금 캐릭터 돌반지 1g', desc: '오늘의 총운을 금빛으로 빛내 주는 순금 반지. 반짝이는 기운이 좋은 소식을 부릅니다', price: '210,000원', keyword: '24K 순금 돌반지', link: 'https://link.coupang.com/a/jRp7qLllgO' },
-        { image: 'assets/products/hanil-mini-ptc-heater.jpg', emoji: '🔥', reason: '발끝부터 부드럽게 데우는 온기의 불꽃', name: '한일전기 미니 PTC 히터 HEF-BL15', desc: '오늘의 총운을 따뜻하게 데워 주는 발난로. 발끝이 따뜻해야 하루 전체가 녹아납니다', price: '40,900원', keyword: '한일전기 발난로', link: 'https://link.coupang.com/a/jRp9ShUB7k' }
+        { image: 'assets/products/glemguard-touch-gloves.jpg', emoji: '🧤', reason: '찬바람을 막아 손끝의 온기를 지키는', name: '1+1 글램가드 스마트폰 터치 기모 방한 장갑', desc: '오늘의 총운을 따뜻하게 감싸 주는 터치 장갑. 손끝이 따뜻하면 하루의 운이 따라옵니다', price: '7,900원', keyword: '스마트폰 터치장갑', link: 'https://link.coupang.com/a/jS5qKOvPRA' },
+        { image: 'assets/products/medicalcore-waist-brace.jpg', emoji: '🧘', reason: '허리 중심을 바로 세워 일운을 받치는', name: '메디칼코어 의료용 허리보호대 1등급', desc: '오늘의 총운을 바로 세워 주는 허리보호대. 허리 중심이 잡히면 하루 전체의 기운이 듭니다', price: '34,320원', keyword: '의료용 허리보호대', link: 'https://link.coupang.com/a/jS5vlD74do' },
+        { image: 'assets/products/casetify-ripple-case.jpg', emoji: '📱', reason: '손안의 기기를 단단히 감싸 기운을 지키는', name: '케이스티파이 Ripple 휴대폰 케이스', desc: '오늘의 총운을 단단히 지켜 주는 케이스티파이. 손에 쥔 기운이 흔들림 없이 빛납니다', price: '64,710원', keyword: '케이스티파이 케이스', link: 'https://link.coupang.com/a/jPKJcq6QBE' }
       ],
       money: [
         { image: 'assets/products/casio-ms-20yc-calculator.jpg', emoji: '🧮', reason: '숫자를 또박또박 세어 재물을 다잡는', name: '카시오 컬러 전자계산기 MS-20YC', desc: '오늘 네이버쇼핑 인기 계산기. 하루의 수를 또박또박 세면 재물운도 따라옵니다', price: '11,950원', keyword: '카시오 계산기', link: 'https://link.coupang.com/a/jHsioksioS' },
-        { image: 'assets/products/bisulsan-rice-10kg.jpg', emoji: '🍚', reason: '곳간을 채우는 든든한 한 포대', name: '비슬산 2026년 햅쌀 천년지기 백미 10kg', desc: '재물운의 기본은 곳간입니다. 많이 본 83위 햅쌀 라인으로 든든한 한 포대를 채우세요', price: '30,800원', keyword: '햅쌀 10kg', link: 'https://link.coupang.com/a/jvP6rWU2Sq' },
+        { image: 'assets/products/bisulsan-rice-10kg.jpg', emoji: '🍚', reason: '곳간을 채우는 든든한 한 포대', name: '비슬산 2026년 햅쌀 천년지기 백미 10kg', desc: '재물운의 기본은 곳간입니다. 많이 본 21위 햅쌀 라인으로 든든한 한 포대를 채우세요', price: '30,800원', keyword: '햅쌀 10kg', link: 'https://link.coupang.com/a/jvP6rWU2Sq' },
         { image: 'assets/products/jeju-tangerine.jpg', emoji: '🍊', reason: '겨울 햇살을 닮은 열매의 기운', name: '제주 고당도 타이벡 감귤 5kg', desc: '새콤달콤한 기운으로 막힌 재물 흐름을 틔웁니다', price: '13,400원', keyword: '제주 타이벡 감귤', link: 'https://link.coupang.com/a/jua98bGJgW' }
       ],
       work: [
         { image: 'assets/products/innobalance-belt.jpg', emoji: '🧘', reason: '허리 중심을 바로 세워 일운을 받치는', name: '이노밸런스 의료용 허리보호대', desc: '일운과 건강운의 중심은 허리입니다. 1등급 의료용 허리보호대로 하루의 자세를 세워 보세요', price: '26,900원', keyword: '의료용 허리보호대', link: 'https://link.coupang.com/a/jMrH3HSZ0m' },
-        { image: 'assets/products/jamdi-knee-brace.png', emoji: '🦵', reason: '무릎을 지켜 오래 걷게 하는', name: '잠디 메디컬 N-밴드 김남일 무릎보호대', desc: '오늘 네이버쇼핑 많이 본 22위 잠디 무릎보호대 라인. 무릎이 편해야 일의 걸음이 길어집니다', price: '41,600원', keyword: '잠디 무릎보호대', link: 'https://link.coupang.com/a/jMryofQKBM' },
-        { image: 'assets/products/appzima-wrist-brace.jpg', emoji: '💪', reason: '손목의 기운을 단단히 잡아 주는', name: 'Appzima 고탄력 통기성 손목보호대 1세트', desc: '일운과 건강운의 바탕은 컨디션. 손목을 보호하면 하루의 일도 흔들림 없습니다', price: '7,900원', keyword: '손목 보호대', link: 'https://link.coupang.com/a/jFNqwvF8mq' }
+        { image: 'assets/products/jamdi-knee-brace.png', emoji: '🦵', reason: '무릎을 지켜 오래 걷게 하는', name: '잠디 메디컬 N-밴드 김남일 무릎보호대', desc: '오늘 네이버쇼핑 많이 본 33위 잠디 무릎보호대 라인. 무릎이 편해야 일의 걸음이 길어집니다', price: '41,600원', keyword: '잠디 무릎보호대', link: 'https://link.coupang.com/a/jMryofQKBM' },
+        { image: 'assets/products/appzima-wrist-brace.jpg', emoji: '💪', reason: '손목의 기운을 단단히 잡아 주는', name: 'Appzima 고탄력 통기성 손목보호대 1세트', desc: '일운과 건강운의 바탕은 컨디션. 손목을 보호하면 하루의 일도 흔들림 없습니다', price: '7,900원', keyword: '손목 보호대', link: 'https://link.coupang.com/a/jFNqwvF8mq' },
+        { image: 'assets/products/medicalcore-waist-brace.jpg', emoji: '🧘', reason: '허리 중심을 바로 세워 일운을 받치는', name: '메디칼코어 의료용 허리보호대 1등급', desc: '오늘 네이버쇼핑 많이 본 BEST 4위 허리보호대 라인. 1등급 의료용 허리보호대로 하루의 자세를 세워 보세요', price: '34,320원', keyword: '의료용 허리보호대', link: 'https://link.coupang.com/a/jS5vlD74do' }
       ],
       love: [
         { image: 'assets/products/gala-graduation-bouquet.jpg', emoji: '💐', reason: '마음을 꽃빛으로 전하는', name: '올스타 비누꽃다발 졸업식꽃다발 + LED무드등 + 쇼핑백 세트', desc: '시들지 않는 꽃 한 다발이 관계의 온도를 올립니다', price: '18,900원', keyword: '졸업식 꽃다발', link: 'https://link.coupang.com/a/jMrtf2eCJ2' },
         { image: 'assets/products/hydrangea-rose-bouquet.jpg', emoji: '💐', reason: '전하는 마음이 곱게 피는', name: '수국+장미꽃다발 졸업식꽃다발 비누꽃', desc: '졸업 꽃다발 라인. 고운 꽃 한 다발이 굳은 대화를 풉니다', price: '15,900원', keyword: '수국 장미 꽃다발', link: 'https://link.coupang.com/a/jMruHb7YNU' },
         { image: 'assets/products/nonsan-strawberry.jpg', emoji: '🍓', reason: '겨울 첫 열매로 마음을 여는', name: '논산 고당도 설향딸기 750g', desc: '겨울 논산 딸기. 달콤한 한 알이 굳은 대화를 풉니다', price: '21,900원', keyword: '설향 딸기', link: 'https://link.coupang.com/a/jvQbyov40q' },
-        { image: 'assets/products/cheongsong-apple.jpg', emoji: '🍎', reason: '동글게 여무는 마음의 결실', name: '훈이네 경북 청송 꿀사과 5kg', desc: '많이 본 19위 사과. 사과처럼 단단하고 붉은 마음이 관계를 데웁니다', price: '32,900원', keyword: '청송 사과', link: 'https://link.coupang.com/a/jvQmPhNIwm' }
+        { image: 'assets/products/cheongsong-apple.jpg', emoji: '🍎', reason: '동글게 여무는 마음의 결실', name: '훈이네 경북 청송 꿀사과 5kg', desc: '많이 본 10·16위 사과. 사과처럼 단단하고 붉은 마음이 관계를 데웁니다', price: '32,900원', keyword: '청송 사과', link: 'https://link.coupang.com/a/jvQmPhNIwm' }
       ]
     },
 
@@ -175,82 +176,88 @@ window.UNSE_CONFIG = {
     items: {
       '수': [
         { image: 'assets/products/enlab-humidifier-16l.jpg', emoji: '💧', reason: '마른 기운을 채워 하루의 흐름을 눅이는', name: '엔랩 대용량 가습기 16L 타워형', desc: '오늘 네이버쇼핑 많이 본 BEST 1위 대용량 가습기. 16L 물의 기운으로 사무실·거실의 흐름을 채웁니다.', price: '128,000원', keyword: '엔랩 대용량 가습기', link: 'https://link.coupang.com/a/jKMgKT8Ur6' },
-        { image: 'assets/products/entwimano-heating-humidifier-emh1260.jpg', emoji: '💧', reason: '뜨거운 스팀으로 마른 기운을 채우는', name: '엔뚜마노 가열식 가습기 EMH-1260', desc: '오늘 네이버쇼핑 많이 본 BEST 7위 엔뚜마노 가열식 가습기 라인. 뜨거운 스팀의 수(水) 기운으로 방의 흐름을 채웁니다.', price: '78,210원', keyword: '엔뚜마노 가열식 가습기', link: 'https://link.coupang.com/a/jMrwgzDFBs' },
+        { image: 'assets/products/entwimano-heating-humidifier-emh1260.jpg', emoji: '💧', reason: '뜨거운 스팀으로 마른 기운을 채우는', name: '엔뚜마노 가열식 가습기 EMH-1260', desc: '오늘 네이버쇼핑 많이 본 BEST 11위 엔뚜마노 가열식 가습기 라인. 뜨거운 스팀의 수(水) 기운으로 방의 흐름을 채웁니다.', price: '78,210원', keyword: '엔뚜마노 가열식 가습기', link: 'https://link.coupang.com/a/jMrwgzDFBs' },
         { image: 'assets/products/entumano-humidifier-16l.jpg', emoji: '💧', reason: '리모컨으로 습도를 골라 채우는', name: '엔뚜마노 스마트 대용량 가습기 리모콘형 16L', desc: '오늘 네이버쇼핑 많이 본 BEST 1위 계열 대용량 가습기. 리모컨으로 습도를 맞춰 수(水)의 기운을 채워 보세요.', price: '128,000원', keyword: '엔뚜마노 대용량 가습기', link: 'https://link.coupang.com/a/jKMum1165I' },
-        { image: 'assets/products/hemon-egg-fog-humidifier.jpg', emoji: '💧', reason: '마른 기운을 채워 하루의 흐름을 눅이는', name: '헤몬 에그포그 미니가습기 무드등 탁상용', desc: '많이 본 45위 미니가습기. 맑은 물의 기운을 모아 수(水)의 흐름을 채웁니다.', price: '40,600원', keyword: '헤몬 에그포그 미니가습기', link: 'https://link.coupang.com/a/jHsdgMH7F6' },
+        { image: 'assets/products/hemon-egg-fog-humidifier.jpg', emoji: '💧', reason: '마른 기운을 채워 하루의 흐름을 눅이는', name: '헤몬 에그포그 미니가습기 무드등 탁상용', desc: '많이 본 59위 미니가습기. 맑은 물의 기운을 모아 수(水)의 흐름을 채웁니다.', price: '40,600원', keyword: '헤몬 에그포그 미니가습기', link: 'https://link.coupang.com/a/jHsdgMH7F6' },
         { image: 'assets/products/isseous-glass-cup.jpg', emoji: '🥛', reason: '맑은 잔에 새 물을 담는', name: '잇어스 플리츠 스택 유리컵 380ml 2개', desc: '오늘 네이버쇼핑 인기 유리잔 라인. 맑은 잔에 물을 담아 수(水)의 기운을 채워 보세요.', price: '7,900원', keyword: '잇어스 유리컵', link: 'https://link.coupang.com/a/jFNrGBNaKq' },
-        { image: 'assets/products/jeju-bangeo-fillet.jpg', emoji: '🐟', reason: '한 해를 마무리하는 바다의 기운', name: '자연산 대방어 필렛 제주산 통영 500g', desc: '수(水)의 기운은 겨울 바다에서 옵니다. 오늘 23위 대방어로 한 해의 흐름을 다잡아 보세요.', price: '38,950원', keyword: '대방어 필렛', link: 'https://link.coupang.com/a/jvP3ZM9YGG' },
+        { image: 'assets/products/jeju-bangeo-fillet.jpg', emoji: '🐟', reason: '한 해를 마무리하는 바다의 기운', name: '자연산 대방어 필렛 제주산 통영 500g', desc: '수(水)의 기운은 겨울 바다에서 옵니다. 오늘 22위 대방어로 한 해의 흐름을 다잡아 보세요.', price: '38,950원', keyword: '대방어 필렛', link: 'https://link.coupang.com/a/jvP3ZM9YGG' },
         { image: 'assets/products/kklizen-humidifier-6l.jpg', emoji: '♨️', reason: '뜨거운 물로 방의 기운을 가득 채우는', name: '끌리젠 가열식 올스텐 대용량 가습기 6L', desc: '올스텐 6L 대용량 스팀 가습기. 뜨거운 물의 기운으로 방을 가득 채웁니다.', price: '298,000원', keyword: '끌리젠 가열식 가습기 6L', link: 'https://link.coupang.com/a/jHsgjdZRbE' },
-        { image: 'assets/products/tongyeong-oyster.jpg', emoji: '🦪', reason: '겨울 바다가 건네는 짭조름한 기운', name: '통영 산지직송 당일경매 최상급 생굴 1kg', desc: '많이 본 39·82위. 겨울 바다 기운을 그대로 담은 제철 별미입니다.', price: '15,400원', keyword: '통영 생굴', link: 'https://link.coupang.com/a/jvPTbyfuxM' },
+        { image: 'assets/products/tongyeong-oyster.jpg', emoji: '🦪', reason: '겨울 바다가 건네는 짭조름한 기운', name: '통영 산지직송 당일경매 최상급 생굴 1kg', desc: '많이 본 26·57위. 겨울 바다 기운을 그대로 담은 제철 별미입니다.', price: '15,400원', keyword: '통영 생굴', link: 'https://link.coupang.com/a/jvPTbyfuxM' },
         { image: 'assets/products/tongyeong-oyster.jpg', emoji: '🦪', reason: '바다가 골라 올린 신선한 기운', name: '바다의품격 통영 세척 깐 생굴 1kg', desc: '세척 깐 생굴 1kg. 맑은 바다 기운으로 몸을 채워 보세요.', price: '12,770원', keyword: '통영 생굴', link: 'https://link.coupang.com/a/jua4TyF1Ii' },
         { image: 'assets/products/shinil-humidifier-25l.jpg', emoji: '💧', reason: '마른 기운을 눅여 하루의 흐름을', name: '신일 대용량 가습기 25L', desc: '25L 대용량 가습기. 메마른 겨울 방의 기운을 물로 채웁니다.', price: '239,000원', keyword: '신일 대용량 가습기', link: 'https://link.coupang.com/a/jubsOieC6K' },
         { image: 'assets/products/hongge-crab.jpg', emoji: '🦀', reason: '붉은 껍질에 겨울 바다의 활기를', name: '속초 박달홍게 자숙 5kg', desc: '붉은 껍질의 겨울 바다 별미. 붉은 기운으로 활력을 더해 보세요.', price: '59,900원', keyword: '박달홍게', link: 'https://link.coupang.com/a/jlSuumtZoO' },
-        { image: 'assets/products/guryongpo-gwamegi-set.jpg', emoji: '🐟', reason: '찬바람에 말린 기운이 코를 트는', name: '포항 구룡포 과메기 야채세트', desc: '많이 본 BEST 38·55위 과메기. 겨울 바닷바람이 만든 제철 별미로 막힌 기운을 틔웁니다.', price: '33,900원', keyword: '포항 과메기', link: 'https://link.coupang.com/a/jsv7QZSaUm' },
-        { image: 'assets/products/cheongjeong-seafood-gwamegi.png', emoji: '🐟', reason: '찬바람에 말린 기운이 코를 트는', name: '청정씨푸드 포항 구룡포 손질 과메기 20미', desc: '오늘 네이버쇼핑 많이 본 BEST 38위 과메기 라인. 겨울 바닷바람이 만든 제철 별미로 막힌 기운을 틔웁니다.', price: '39,900원', keyword: '구룡포 과메기', link: 'https://link.coupang.com/a/jPKFustnLo' },
-        { image: 'assets/products/stena-hato-rain-humidifier.jpg', emoji: '💧', reason: '맑은 물의 기운을 고스란히 채우는', name: '스테나 하토 레인 1L 초음파 가습기', desc: '오늘 네이버쇼핑 오늘끝딜 베스트 3위 스테나 하토 레인 라인. 스테인리스 물통의 맑은 수(水) 기운으로 방의 흐름을 채웁니다.', price: '156,580원', keyword: '스테나 하토 레인 가습기', link: 'https://link.coupang.com/a/jRqfLhkuXs' },
-        { image: 'assets/products/calcium-chloride-77-10kg.jpg', emoji: '🧂', reason: '미끄럼을 막아 발걸음을 지키는', name: '국산 저부식 제설용 염화칼슘 77% 10kg', desc: '오늘 네이버쇼핑 인기키워드 7위 신규 염화칼슘 라인. 눈길의 습기를 걷어 발걸음을 안전하게 지키는 겨울 필수템입니다.', price: '11,800원', keyword: '염화칼슘 제설제', link: 'https://link.coupang.com/a/jRqkAcJTXM' }
+        { image: 'assets/products/guryongpo-gwamegi-set.jpg', emoji: '🐟', reason: '찬바람에 말린 기운이 코를 트는', name: '포항 구룡포 과메기 야채세트', desc: '많이 본 BEST 30·44위 과메기. 겨울 바닷바람이 만든 제철 별미로 막힌 기운을 틔웁니다.', price: '33,900원', keyword: '포항 과메기', link: 'https://link.coupang.com/a/jsv7QZSaUm' },
+        { image: 'assets/products/cheongjeong-seafood-gwamegi.png', emoji: '🐟', reason: '찬바람에 말린 기운이 코를 트는', name: '청정씨푸드 포항 구룡포 손질 과메기 20미', desc: '오늘 네이버쇼핑 많이 본 BEST 66위 과메기 라인. 겨울 바닷바람이 만든 제철 별미로 막힌 기운을 틔웁니다.', price: '39,900원', keyword: '구룡포 과메기', link: 'https://link.coupang.com/a/jPKFustnLo' },
+        { image: 'assets/products/stena-hato-rain-humidifier.jpg', emoji: '💧', reason: '맑은 물의 기운을 고스란히 채우는', name: '스테나 하토 레인 1L 초음파 가습기', desc: '오늘 네이버쇼핑 오늘끝딜 베스트 5위 스테나 하토 레인 라인. 스테인리스 물통의 맑은 수(水) 기운으로 방의 흐름을 채웁니다.', price: '156,580원', keyword: '스테나 하토 레인 가습기', link: 'https://link.coupang.com/a/jRqfLhkuXs' },
+        { image: 'assets/products/calcium-chloride-77-10kg.jpg', emoji: '🧂', reason: '미끄럼을 막아 발걸음을 지키는', name: '국산 저부식 제설용 염화칼슘 77% 10kg', desc: '오늘 네이버쇼핑 인기키워드 5위 염화칼슘 라인. 눈길의 습기를 걷어 발걸음을 안전하게 지키는 겨울 필수템입니다.', price: '11,800원', keyword: '염화칼슘 제설제', link: 'https://link.coupang.com/a/jRqkAcJTXM' }
       ],
       '목': [
         { image: 'assets/products/lemouton-sneakers.jpg', emoji: '👟', reason: '발끝이 가벼워야 일의 걸음이 빨라지는', name: '르무통 메이트 발 편한 메리노울 운동화', desc: '네이버쇼핑 인기 운동화 라인 르무통. 가벼운 발걸음이 새로운 기운을 틔웁니다.', price: '111,900원', keyword: '르무통 메이트', link: 'https://link.coupang.com/a/jHsjb9QCCO' },
-        { image: 'assets/products/chiikawa-mcdonalds-figure.jpg', emoji: '🧸', reason: '귀여운 기운으로 하루의 웃음을 여는', name: '치이카와 X 맥도날드 콜라보 피규어 8종 세트', desc: '목(木)은 자라나는 기운입니다. 오늘 신규키워드 4위 굿즈로 하루의 상상력을 키워 보세요.', price: '16,300원', keyword: '치이카와 맥도날드 피규어', link: 'https://link.coupang.com/a/jFNkLOH0nY' },
-        { image: 'assets/products/jamdi-knee-brace.png', emoji: '🦵', reason: '무릎을 지켜 새 기운을 계속 걷는', name: '잠디 메디컬 N-밴드 의료기기 김남일 무릎보호대', desc: '오늘 네이버쇼핑 많이 본 22위 잠디 무릎보호대 라인. 무릎을 지키는 힘이 새 기운을 자라게 합니다.', price: '41,600원', keyword: '잠디 무릎보호대', link: 'https://link.coupang.com/a/jMryofQKBM' },
+        { image: 'assets/products/chiikawa-mcdonalds-figure.jpg', emoji: '🧸', reason: '귀여운 기운으로 하루의 웃음을 여는', name: '치이카와 X 맥도날드 콜라보 피규어 8종 세트', desc: '목(木)은 자라나는 기운입니다. 오늘 신규키워드 9위 굿즈로 하루의 상상력을 키워 보세요.', price: '16,300원', keyword: '치이카와 맥도날드 피규어', link: 'https://link.coupang.com/a/jFNkLOH0nY' },
+        { image: 'assets/products/jamdi-knee-brace.png', emoji: '🦵', reason: '무릎을 지켜 새 기운을 계속 걷는', name: '잠디 메디컬 N-밴드 의료기기 김남일 무릎보호대', desc: '오늘 네이버쇼핑 많이 본 33위 잠디 무릎보호대 라인. 무릎을 지키는 힘이 새 기운을 자라게 합니다.', price: '41,600원', keyword: '잠디 무릎보호대', link: 'https://link.coupang.com/a/jMryofQKBM' },
         { image: 'assets/products/appzima-wrist-brace.jpg', emoji: '💪', reason: '손목의 기운을 단단히 잡아 주는', name: 'Appzima 고탄력 통기성 손목보호대 1세트', desc: '손목밴드 인기 상품. 손목을 지키는 힘이 새 기운을 자라게 합니다.', price: '7,900원', keyword: '손목 보호대', link: 'https://link.coupang.com/a/jFNqwvF8mq' },
         { image: 'assets/products/ckd-vitac-1000.jpg', emoji: '🍊', reason: '하루의 활력과 맑은 기운을 채우는', name: '종근당건강 프리미엄 비타C 1000플러스 100정', desc: '목(木)은 생동하는 기운입니다. 비타민C로 몸의 활력을 끌어올려 보세요.', price: '10,970원', keyword: '비타민C 1000', link: 'https://link.coupang.com/a/jD79yyzzm8' },
         { image: 'assets/products/jeju-tangerine.jpg', emoji: '🍊', reason: '겨울 햇살을 닮은 열매의 기운', name: '제주 고당도 타이벡 감귤 5kg', desc: '목(木)은 자라나는 기운입니다. 타이벡귤로 새 기운을 들이세요.', price: '13,400원', keyword: '제주 타이벡 감귤', link: 'https://link.coupang.com/a/jua98bGJgW' },
         { image: 'assets/products/jeju-tangerine.jpg', emoji: '🍊', reason: '상큼한 겨울 귤의 새 기운', name: '제주 조생감귤 타이벡 3kg', desc: '많이 본 14위 타이벡 감귤 3kg. 새콤달콤한 기운으로 막힌 흐름을 틔웁니다.', price: '13,400원', keyword: '제주 감귤', link: 'https://link.coupang.com/a/jsv2rUEthY' },
         { image: 'assets/products/nonsan-strawberry.jpg', emoji: '🍓', reason: '겨울 첫 열매로 기운을 밝히는', name: '논산 고당도 설향딸기 750g', desc: '겨울 논산 딸기. 붉은 열매 하나가 굳은 기운을 풉니다.', price: '21,900원', keyword: '설향 딸기', link: 'https://link.coupang.com/a/jvQbyov40q' },
-        { image: 'assets/products/cheongsong-apple.jpg', emoji: '🍎', reason: '동글게 여무는 마음의 결실', name: '훈이네 경북 청송 꿀사과 5kg', desc: '많이 본 19위 사과. 사과처럼 단단하고 붉은 마음이 관계를 데웁니다.', price: '32,900원', keyword: '청송 사과', link: 'https://link.coupang.com/a/jvQmPhNIwm' },
+        { image: 'assets/products/cheongsong-apple.jpg', emoji: '🍎', reason: '동글게 여무는 마음의 결실', name: '훈이네 경북 청송 꿀사과 5kg', desc: '많이 본 10·16위 사과. 사과처럼 단단하고 붉은 마음이 관계를 데웁니다.', price: '32,900원', keyword: '청송 사과', link: 'https://link.coupang.com/a/jvQmPhNIwm' },
         { image: 'assets/products/winter-fur-boots.jpg', emoji: '👢', reason: '발끝을 겨울 찬 기운에서 지키는', name: '여성 방한화 털 부츠 기모 패딩 스니커즈', desc: '겨울 방한화 인기 라인. 발목까지 감싸는 털 안감이 새 기운의 걸음을 지켜 줍니다.', price: '28,500원', keyword: '여성 방한화 털부츠', link: 'https://link.coupang.com/a/jN58UhCznM' },
-        { image: 'assets/products/koreaeundan-vitaminc-1000.jpg', emoji: '🍊', reason: '하루의 활력과 맑은 기운을 채우는', name: '고려은단 비타민C 1000 플러스 100ml 40개', desc: '오늘 네이버쇼핑 N배송 베스트 1위 고려은단 비타민C 라인. 비타민C로 몸의 활력을 끌어올려 보세요.', price: '18,400원', keyword: '고려은단 비타민C 1000', link: 'https://link.coupang.com/a/jPKNm3rsBg' },
+        { image: 'assets/products/koreaeundan-vitaminc-1000.jpg', emoji: '🍊', reason: '하루의 활력과 맑은 기운을 채우는', name: '고려은단 비타민C 1000 플러스 100ml 40개', desc: '오늘 네이버쇼핑 N배송 베스트 2위 고려은단 비타민C 라인. 비타민C로 몸의 활력을 끌어올려 보세요.', price: '18,400원', keyword: '고려은단 비타민C 1000', link: 'https://link.coupang.com/a/jPKNm3rsBg' },
         { image: 'assets/products/lunarlap-kids-desk.jpg', emoji: '📚', reason: '바른 자세로 아이의 공부운을 세우는', name: '루나랩키즈 아동용 바른 자세 책상 베이직', desc: '어린이 책상 인기 라인. 바른 자세로 앉으면 목(木)의 자라나는 기운이 커집니다.', price: '159,000원', keyword: '루나랩키즈 책상', link: 'https://link.coupang.com/a/jPKydAtsey' },
-        { image: 'assets/products/busa-apple-1-5kg.jpg', emoji: '🍎', reason: '동글게 여무는 마음의 결실', name: '부사 사과 1.5kg (중과 6~7입)', desc: '오늘 네이버쇼핑 많이 본 3위 사과 라인. 아삭한 겨울 부사로 목(木)의 싱그러운 기운을 채워 보세요.', price: '8,640원', keyword: '부사 사과', link: 'https://link.coupang.com/a/jRqhATaPy8' },
-        { image: 'assets/products/nintendo-switch2-bee001.jpg', emoji: '🎮', reason: '새로운 즐거움으로 하루의 기운을 여는', name: '닌텐도 스위치2 본체 BEE-001', desc: '오늘 네이버쇼핑 인기키워드 8위 닌텐도스위치2 라인. 새로운 놀이로 목(木)의 싱그러운 기운을 틔워 보세요.', price: '775,790원', keyword: '닌텐도 스위치2', link: 'https://link.coupang.com/a/jRqi5cMul2' }
+        { image: 'assets/products/busa-apple-1-5kg.jpg', emoji: '🍎', reason: '동글게 여무는 마음의 결실', name: '부사 사과 1.5kg (중과 6~7입)', desc: '오늘 네이버쇼핑 많이 본 2위 사과 라인. 아삭한 겨울 부사로 목(木)의 싱그러운 기운을 채워 보세요.', price: '8,640원', keyword: '부사 사과', link: 'https://link.coupang.com/a/jRqhATaPy8' },
+        { image: 'assets/products/nintendo-switch2-bee001.jpg', emoji: '🎮', reason: '새로운 즐거움으로 하루의 기운을 여는', name: '닌텐도 스위치2 본체 BEE-001', desc: '오늘 네이버쇼핑 인기키워드 9위 닌텐도스위치2 라인. 새로운 놀이로 목(木)의 싱그러운 기운을 틔워 보세요.', price: '775,790원', keyword: '닌텐도 스위치2', link: 'https://link.coupang.com/a/jRqi5cMul2' },
+        { image: 'assets/products/medicalcore-waist-brace.jpg', emoji: '🧘', reason: '허리 중심을 바로 세워 일운을 받치는', name: '메디칼코어 의료용 허리보호대 1등급', desc: '오늘 네이버쇼핑 많이 본 BEST 4위 허리보호대 라인. 허리 중심을 세우면 목(木)의 자라나는 기운이 곧게 뻗습니다.', price: '34,320원', keyword: '의료용 허리보호대', link: 'https://link.coupang.com/a/jS5vlD74do' },
+        { image: 'assets/products/teenieping-jewelstar-phone.jpg', emoji: '📱', reason: '반짝이는 놀이로 하루의 웃음을 여는', name: '캐치티니핑 쥬얼스타폰', desc: '오늘 네이버쇼핑 신규키워드 1위 티니핑미니폰 라인. 반짝이는 티니핑 폰으로 목(木)의 새 기운을 키워 보세요.', price: '87,960원', keyword: '캐치티니핑 쥬얼스타폰', link: 'https://link.coupang.com/a/jS5wPV5EE8' },
+        { image: 'assets/products/salomon-speedcross3-l47139900.jpg', emoji: '👟', reason: '가벼운 발걸음으로 새 길을 트는', name: '살로몬 스피드 크로스 3 운동화 L47139900', desc: '오늘 네이버쇼핑 신규키워드 8위 살로몬스피드크로스3 라인. 가벼운 발걸음이 목(木)의 싱그러운 기운을 틔웁니다.', price: '122,010원', keyword: '살로몬 스피드크로스3', link: 'https://link.coupang.com/a/jS5A1KXIZg' }
       ],
       '화': [
-        { image: 'assets/products/hanil-carbon-mat-single.png', emoji: '🛌', reason: '몸을 따뜻하게 눕혀 하루의 열을 올리는', name: '한일의료기 카본 탄소매트 1인용 싱글', desc: '오늘 네이버쇼핑 많이 본 BEST 10위 한일의료기 카본 탄소매트 라인. 온기의 기운으로 잠자리부터 몸을 데워 화(火)의 열을 올려 보세요.', price: '59,900원', keyword: '한일의료기 탄소매트', link: 'https://link.coupang.com/a/jN528duMnY' },
-        { image: 'assets/products/ilwol-carbon-mat.jpg', emoji: '🛌', reason: '몸을 따뜻하게 눕혀 하루의 열을 올리는', name: '카본 탄소매트 일월 초절전형 전기요 1인용 싱글', desc: '오늘 네이버쇼핑 많이 본 BEST 10위 탄소매트 라인. 온기의 기운으로 잠자리부터 몸을 데워 화(火)의 열을 올려 보세요.', price: '55,900원', keyword: '일월 탄소매트', link: 'https://link.coupang.com/a/jKMc9WNq2e' },
+        { image: 'assets/products/hanil-carbon-mat-single.png', emoji: '🛌', reason: '몸을 따뜻하게 눕혀 하루의 열을 올리는', name: '한일의료기 카본 탄소매트 1인용 싱글', desc: '오늘 네이버쇼핑 많이 본 BEST 5위 한일의료기 카본 탄소매트 라인. 온기의 기운으로 잠자리부터 몸을 데워 화(火)의 열을 올려 보세요.', price: '59,900원', keyword: '한일의료기 탄소매트', link: 'https://link.coupang.com/a/jN528duMnY' },
+        { image: 'assets/products/ilwol-carbon-mat.jpg', emoji: '🛌', reason: '몸을 따뜻하게 눕혀 하루의 열을 올리는', name: '카본 탄소매트 일월 초절전형 전기요 1인용 싱글', desc: '오늘 네이버쇼핑 많이 본 BEST 5위 탄소매트 라인. 온기의 기운으로 잠자리부터 몸을 데워 화(火)의 열을 올려 보세요.', price: '55,900원', keyword: '일월 탄소매트', link: 'https://link.coupang.com/a/jKMc9WNq2e' },
         { image: 'assets/products/hatban-dongji-patjuk.jpg', emoji: '🥣', reason: '붉은 팥의 기운으로 액운을 씻어 내는', name: '햇반 동지팥죽 420g 2개', desc: '화(火)의 기운은 붉은색에서 옵니다. 붉은 팥죽으로 한 해의 액운을 씻어 보세요.', price: '5,760원', keyword: '햇반 동지팥죽', link: 'https://link.coupang.com/a/jI6Ypfy0Ps' },
         { image: 'assets/products/hanil-mini-heater.jpg', emoji: '🔥', reason: '찬 기운 걷고 하루의 열을 올리는', name: '한일 PTC 미니 온풍기 HEF-1000UE', desc: '화(火)의 기운을 채우는 가장 빠른 방법. 네이버쇼핑 인기 온풍기로 찬 기운을 걷어 내세요.', price: '47,500원', keyword: '한일 미니 온풍기', link: 'https://link.coupang.com/a/jD76R02oFw' },
         { image: 'assets/products/shinil-heater-2in1.jpg', emoji: '🔥', reason: '몸을 데워 하루의 열을 올리는', name: '신일 2in1 전기히터 SEH-CB7788FU', desc: '화(火)의 기운을 채우는 가장 확실한 방법은 몸을 데우는 일입니다.', price: '118,000원', keyword: '신일 전기히터', link: 'https://link.coupang.com/a/jvPZRjDId2' },
         { image: 'assets/products/shinil-carbon-heater.jpg', emoji: '♨️', reason: '오방의 온기를 한 몸에 모으는', name: '신일 카본 전기히터 히트타워', desc: '신일 히터 계열. 온기를 사방으로 돌립니다.', price: '128,000원', keyword: '신일 전기히터', link: 'https://link.coupang.com/a/jua7yKV78e' },
         { image: 'assets/products/eomgong-heater.jpg', emoji: '🔥', reason: '방 안의 찬 기운을 불로 눌러 이기는', name: '엄공 하이라이트 전기히터', desc: '찬 기운을 불로 눌러 이기는 히터 계열. 겨울 방의 열을 올려 보세요.', price: '149,000원', keyword: '엄공 전기히터', link: 'https://link.coupang.com/a/jnxf3IlDqe' },
-        { image: 'assets/products/hanil-carbonmat.jpg', emoji: '🛌', reason: '몸을 눕혀 온기를 까는', name: '일신한일의료기 웨이브 탄소매트 1인용', desc: '많이 본 10위 한일의료기 탄소매트와 같은 겨울 침대 난방. 잠자리의 온기가 다음 날의 열을 만듭니다.', price: '119,000원', keyword: '한일의료기 탄소매트', link: 'https://link.coupang.com/a/jvQiky7YOG' },
+        { image: 'assets/products/hanil-carbonmat.jpg', emoji: '🛌', reason: '몸을 눕혀 온기를 까는', name: '일신한일의료기 웨이브 탄소매트 1인용', desc: '많이 본 5위 한일의료기 탄소매트와 같은 겨울 침대 난방. 잠자리의 온기가 다음 날의 열을 만듭니다.', price: '119,000원', keyword: '한일의료기 탄소매트', link: 'https://link.coupang.com/a/jvQiky7YOG' },
         { image: 'assets/products/homeplanet-convection-heater.jpg', emoji: '♨️', reason: '방의 온기를 고르게 채우는', name: '홈플래닛 리모컨 컨벡션 히터', desc: '겨울 방의 온기를 고르게 채우는 컨벡션 히터. 온기가 고르면 마음도 고르게 자리 잡습니다.', price: '49,990원', keyword: '컨벡션 히터', link: 'https://link.coupang.com/a/jvQg9dLNsG' },
-        { image: 'assets/products/inlife-friends-hotpack.png', emoji: '🔥', reason: '추위에 온기를 쥐어 주는 작은 불꽃', name: '인라이프 국내생산 마이 프렌즈 핫팩 100g', desc: '오늘 네이버쇼핑 많이 본 BEST 13위 핫팩 라인. 손안의 온기로 겨울의 찬 기운을 녹입니다.', price: '9,800원', keyword: '프렌즈 핫팩', link: 'https://link.coupang.com/a/jN54CQYmho' },
-        { image: 'assets/products/welfin-airheater-pro2.jpg', emoji: '🔥', reason: '찬 방에 온기를 채워 하루의 열을 올리는', name: '웰핀 에어히터 프로2 WELFIN-014', desc: '오늘 네이버쇼핑 많이 본 BEST 9위 웰핀 에어히터 라인. 27년 신제품 히터로 겨울 방의 화(火) 기운을 올려 보세요.', price: '188,900원', keyword: '웰핀 에어히터 프로2', link: 'https://link.coupang.com/a/jPKDF51bps' },
-        { image: 'assets/products/hanil-mini-ptc-heater.jpg', emoji: '🔥', reason: '발끝부터 부드럽게 데우는 온기의 불꽃', name: '한일전기 미니 PTC 히터 HEF-BL15', desc: '오늘 네이버쇼핑 TODAY ITEM 2위 발 난로 라인. 발밑에서 올라오는 온기로 겨울 화(火)의 기운을 데워 보세요.', price: '40,900원', keyword: '한일전기 발난로', link: 'https://link.coupang.com/a/jRp9ShUB7k' }
+        { image: 'assets/products/inlife-friends-hotpack.png', emoji: '🔥', reason: '추위에 온기를 쥐어 주는 작은 불꽃', name: '인라이프 국내생산 마이 프렌즈 핫팩 100g', desc: '오늘 네이버쇼핑 많이 본 BEST 29위 핫팩 라인. 손안의 온기로 겨울의 찬 기운을 녹입니다.', price: '9,800원', keyword: '프렌즈 핫팩', link: 'https://link.coupang.com/a/jN54CQYmho' },
+        { image: 'assets/products/welfin-airheater-pro2.jpg', emoji: '🔥', reason: '찬 방에 온기를 채워 하루의 열을 올리는', name: '웰핀 에어히터 프로2 WELFIN-014', desc: '오늘 네이버쇼핑 많이 본 BEST 15위 웰핀 에어히터 라인. 27년 신제품 히터로 겨울 방의 화(火) 기운을 올려 보세요.', price: '188,900원', keyword: '웰핀 에어히터 프로2', link: 'https://link.coupang.com/a/jPKDF51bps' },
+        { image: 'assets/products/hanil-mini-ptc-heater.jpg', emoji: '🔥', reason: '발끝부터 부드럽게 데우는 온기의 불꽃', name: '한일전기 미니 PTC 히터 HEF-BL15', desc: '오늘 네이버쇼핑 겨울 발 난로 인기 라인. 발밑에서 올라오는 온기로 겨울 화(火)의 기운을 데워 보세요.', price: '40,900원', keyword: '한일전기 발난로', link: 'https://link.coupang.com/a/jRp9ShUB7k' },
+        { image: 'assets/products/glemguard-touch-gloves.jpg', emoji: '🧤', reason: '찬바람을 막아 손끝의 온기를 지키는', name: '1+1 글램가드 스마트폰 터치 기모 방한 장갑', desc: '오늘 네이버쇼핑 TODAY ITEM 1위 터치 장갑 라인. 손끝에 온기를 더하니 겨울 화(火)의 기운이 살아납니다.', price: '7,900원', keyword: '스마트폰 터치장갑', link: 'https://link.coupang.com/a/jS5qKOvPRA' }
       ],
       '토': [
         { image: 'assets/products/myeongtae-lucky-charm.jpg', emoji: '🧿', reason: '액운을 막아 자리를 든든히 지키는', name: '액막이 명태 새차 자동차 개업 고사 북어 명주실 세트', desc: '한 해의 끝, 액운을 막고 복을 부르는 액막이 명태. 집과 차의 기운을 든든히 지켜 줍니다.', price: '12,900원', keyword: '액막이 명태', link: 'https://link.coupang.com/a/jKMiu1BSfI' },
-        { image: 'assets/products/handmade-cookie-gift.jpg', emoji: '🍪', reason: '달콤한 한입으로 마음을 전하는', name: '수제 쿠키 답례품 선물세트', desc: '많이 본 43·59위 수제 쿠키 답례품. 땅에서 난 달콤한 결실을 나누면 토(土)의 기운이 든든해집니다.', price: '3,490원', keyword: '수제 쿠키 답례품', link: 'https://link.coupang.com/a/jHshlDHn8C' },
+        { image: 'assets/products/handmade-cookie-gift.jpg', emoji: '🍪', reason: '달콤한 한입으로 마음을 전하는', name: '수제 쿠키 답례품 선물세트', desc: '많이 본 17·35·55위 수제 쿠키 답례품. 땅에서 난 달콤한 결실을 나누면 토(土)의 기운이 든든해집니다.', price: '3,490원', keyword: '수제 쿠키 답례품', link: 'https://link.coupang.com/a/jHshlDHn8C' },
         { image: 'assets/products/bazar-winter-blanket.jpg', emoji: '🛌', reason: '겨울 밤을 따뜻하게 감싸는', name: '바자르 윈터빌리지 양면 극세사 겨울 차렵이불', desc: '따뜻한 잠자리가 토(土)의 기운을 받쳐 줍니다.', price: '40,410원', keyword: '바자르 극세사 차렵이불', link: 'https://link.coupang.com/a/jFNnQBNEcu' },
         { image: 'assets/products/paperplane-padding-shoes.jpg', emoji: '🥾', reason: '발끝부터 따뜻하게 발걸음을 세우는', name: '페이퍼플레인 보아털 패딩 방한화 PP1568', desc: '땅을 딛는 발이 따뜻해야 토(土)의 기운이 단단해집니다. 겨울 인기 패딩 방한화입니다.', price: '21,900원', keyword: '페이퍼플레인 방한화', link: 'https://link.coupang.com/a/jD8bngl0kC' },
         { image: 'assets/products/bisulsan-rice-10kg.jpg', emoji: '🍚', reason: '한 해의 곳간을 채우는 첫 곡식', name: '비슬산 2026년 햅쌀 천년지기 백미 10kg', desc: '땅에서 난 것이 곳간을 채웁니다. 토(土)의 기운을 담아 보세요.', price: '30,800원', keyword: '햅쌀 10kg', link: 'https://link.coupang.com/a/jvP6rWU2Sq' },
-        { image: 'assets/products/haenam-goguma.jpg', emoji: '🍠', reason: '땅속에서 여문 단맛의 기운', name: '똘순이네 해남 꿀고구마 베니하루카 2kg', desc: '많이 본 11위 꿀고구마와 같은 겨울 땅의 기운. 가장 진한 식재료입니다.', price: '8,890원', keyword: '해남 꿀고구마', link: 'https://link.coupang.com/a/jvP9bj1UxU' },
-        { image: 'assets/products/angle-shelf-4tier.jpg', emoji: '🗄️', reason: '흩어진 것을 제자리에 세우는', name: '아이코지 철제 앵글 선반 4단', desc: '많이 본 93위 선반 라인. 자리를 잡으면 기운도 잡힙니다.', price: '45,800원', keyword: '철제 앵글 선반', link: 'https://link.coupang.com/a/jvQeNw2JR6' },
+        { image: 'assets/products/haenam-goguma.jpg', emoji: '🍠', reason: '땅속에서 여문 단맛의 기운', name: '똘순이네 해남 꿀고구마 베니하루카 2kg', desc: '많이 본 6위 꿀고구마와 같은 겨울 땅의 기운. 가장 진한 식재료입니다.', price: '8,890원', keyword: '해남 꿀고구마', link: 'https://link.coupang.com/a/jvP9bj1UxU' },
+        { image: 'assets/products/angle-shelf-4tier.jpg', emoji: '🗄️', reason: '흩어진 것을 제자리에 세우는', name: '아이코지 철제 앵글 선반 4단', desc: '선반 인기 라인. 자리를 잡으면 기운도 잡힙니다.', price: '45,800원', keyword: '철제 앵글 선반', link: 'https://link.coupang.com/a/jvQeNw2JR6' },
         { image: 'assets/products/kirue-hanger.png', emoji: '🧥', reason: '흩어진 옷과 기운을 제자리에 세우는', name: '키루에 이동식 행거 철제 옷걸이행거', desc: '이동식 행거. 옷과 기운을 제자리에 세우면 하루가 가벼워집니다.', price: '23,000원', keyword: '이동식 행거', link: 'https://link.coupang.com/a/jAOCmRhw0y' },
         { image: 'assets/products/troo-freeze-dried-fruit.jpg', emoji: '🍓', reason: '겨울 햇살을 말려 담은 한입', name: '트루나스 TROO 동결건조 과일칩 16g (9종 택1)', desc: '동결건조 과일칩 인기 상품. 겨울 땅이 키운 과일의 기운을 한입에 담았습니다.', price: '3,900원', keyword: 'TROO 동결건조 과일칩', link: 'https://link.coupang.com/a/jFNwEQ12ia' },
-        { image: 'assets/products/edgehome-low-pillow.png', emoji: '🛌', reason: '머리를 고르게 받쳐 잠의 기운을 지키는', name: '엣지홈 낮은 베개 호텔 숙면 베개솜 S 1P', desc: '오늘 네이버쇼핑 많이 본 BEST 4위 낮은 베개 라인. 잠자리가 고르면 토(土)의 기운도 든든해집니다.', price: '15,900원', keyword: '엣지홈 낮은 베개', link: 'https://link.coupang.com/a/jN550J3crI' },
-        { image: 'assets/products/namdaemun-scarf-4set.jpg', emoji: '🧣', reason: '찬바람을 막아 목의 기운을 감싸는', name: '남대문 스카프 아저씨 신상 빅사이즈 숄 스카프 4장', desc: '오늘 네이버쇼핑 많이 본 BEST 33위 남대문 스카프 라인. 목을 감싸면 겨울의 찬 기운이 들어오지 않습니다.', price: '10,000원', keyword: '남대문 스카프', link: 'https://link.coupang.com/a/jN57gzPCOy' },
+        { image: 'assets/products/edgehome-low-pillow.png', emoji: '🛌', reason: '머리를 고르게 받쳐 잠의 기운을 지키는', name: '엣지홈 낮은 베개 호텔 숙면 베개솜 S 1P', desc: '오늘 네이버쇼핑 많이 본 BEST 7위 낮은 베개 라인. 잠자리가 고르면 토(土)의 기운도 든든해집니다.', price: '15,900원', keyword: '엣지홈 낮은 베개', link: 'https://link.coupang.com/a/jN550J3crI' },
+        { image: 'assets/products/namdaemun-scarf-4set.jpg', emoji: '🧣', reason: '찬바람을 막아 목의 기운을 감싸는', name: '남대문 스카프 아저씨 신상 빅사이즈 숄 스카프 4장', desc: '오늘 네이버쇼핑 많이 본 BEST 19위 남대문 스카프 라인. 목을 감싸면 겨울의 찬 기운이 들어오지 않습니다.', price: '10,000원', keyword: '남대문 스카프', link: 'https://link.coupang.com/a/jN57gzPCOy' },
         { image: 'assets/products/gozning-sliding-tissae-storage.png', emoji: '🗄️', reason: '흩어진 살림을 틈새에 가지런히 세우는', name: '고즈닝 철제 슬라이딩 틈새 수납장 화이트 3단', desc: '틈새 수납장 인기 라인. 좁은 자리에 살림을 세우면 기운도 가지런해집니다.', price: '31,800원', keyword: '철제 틈새 수납장', link: 'https://link.coupang.com/a/jN6dXFrc9Q' },
         { image: 'assets/products/hotbutton-heating-tent.png', emoji: '⛺', reason: '추위를 막아 잠자리의 기운을 감싸는', name: '핫버튼 난방텐트 우풍 겨울 침대 텐트 1인용', desc: '오늘 네이버쇼핑 난방텐트 인기 라인. 원터치로 펼쳐 잠자리의 토(土) 기운을 포근히 감쌉니다.', price: '26,910원', keyword: '핫버튼 난방텐트', link: 'https://link.coupang.com/a/jPKHMuIM8W' },
         { image: 'assets/products/lottie-camp-heating-tent.jpg', emoji: '⛺', reason: '침대 위 작은 아늑함으로 온기를 가두는', name: '로티캠프 프리미엄 사각 침대 방한 난방텐트', desc: '오늘 네이버쇼핑 난방텐트 인기 라인. 사각 침대 텐트로 겨울 밤의 토(土) 기운을 데웁니다.', price: '64,900원', keyword: '로티캠프 난방텐트', link: 'https://link.coupang.com/a/jPKAfjJwAe' },
-        { image: 'assets/products/domisol-kimchi.jpg', emoji: '🥬', reason: '겨울 곳간을 아삭하게 채우는', name: '아삭한 도미솔 포기김치 3kg', desc: '오늘 네이버쇼핑 인기키워드 1위 도미솔김치 라인. 땅에서 난 배추로 담근 겨울 김치가 토(土)의 곳간을 채웁니다.', price: '41,330원', keyword: '도미솔 포기김치', link: 'https://link.coupang.com/a/jRp33s0TZs' }
+        { image: 'assets/products/domisol-kimchi.jpg', emoji: '🥬', reason: '겨울 곳간을 아삭하게 채우는', name: '아삭한 도미솔 포기김치 3kg', desc: '오늘 네이버쇼핑 아삭한 겨울 김치 라인. 땅에서 난 배추로 담근 겨울 김치가 토(土)의 곳간을 채웁니다.', price: '41,330원', keyword: '도미솔 포기김치', link: 'https://link.coupang.com/a/jRp33s0TZs' }
       ],
       '금': [
         { image: 'assets/products/casio-ms-20yc-calculator.jpg', emoji: '🧮', reason: '숫자를 또박또박 세어 재물을 다잡는', name: '카시오 컬러 전자계산기 MS-20YC', desc: '오늘 네이버쇼핑 인기 계산기. 숫자를 다듬는 금(金)의 기운으로 재물의 흐름을 맑게 합니다.', price: '11,950원', keyword: '카시오 계산기', link: 'https://link.coupang.com/a/jHsioksioS' },
         { image: 'assets/products/kleenex-silksoft-tissue.jpg', emoji: '🧻', reason: '묵은 것을 말끔히 닦아 내는', name: '크리넥스 실크 소프트 플러스 미용티슈 250매 6개', desc: '미용티슈 인기 상품. 닦아 낼수록 금(金)의 기운이 맑아집니다.', price: '14,160원', keyword: '크리넥스 미용티슈', link: 'https://link.coupang.com/a/jFNmNVTxkq' },
         { image: 'assets/products/tapo-cctv-c200c.jpg', emoji: '📹', reason: '집안의 기운을 지켜보는 든든한 눈', name: '타포 360도 회전형 FHD 스마트 Wi-Fi 홈 CCTV Tapo C200C', desc: '360도 회전형 홈 CCTV Tapo C200C. 집을 지키는 눈이 있어야 금(金)의 기운이 단단해집니다.', price: '30,900원', keyword: '타포 홈CCTV', link: 'https://link.coupang.com/a/jCtkWDBKZE' },
         { image: 'assets/products/toilet-paper-30rolls.jpg', emoji: '🧻', reason: '묵은 것을 말끔히 씻어 내는', name: '쿠팡 베이직 천연펄프 3겹 롤 화장지 30m 30개입', desc: '천연펄프 3겹 롤화장지 30개입. 묵은 기운을 씻어 금(金)의 흐름을 트세요.', price: '10,890원', keyword: '롤화장지 30롤', link: 'https://link.coupang.com/a/jCtkdkSUVg' },
-        { image: 'assets/products/boasnet-business-card.jpg', emoji: '💼', reason: '이름을 내미는 일이 기회를 부르는', name: '보아스넷 명함제작 200매', desc: '많이 본 41위 명함 제작 라인. 이름을 다듬어 내미는 일이 일운을 엽니다.', price: '19,000원', keyword: '명함 제작', link: 'https://link.coupang.com/a/jswh4oCxl6' },
-        { image: 'assets/products/klappa-mini-vacuum.jpg', emoji: '🧹', reason: '묵은 먼지를 걷어 흐름을 트는', name: '클래파 DC모터 무선 미니 청소기', desc: '금(金)은 다듬는 기운. 많이 본 29위 무선 미니 청소기로 틈새의 먼지를 걷어 내세요.', price: '29,500원', keyword: '무선 미니 청소기', link: 'https://link.coupang.com/a/jy9YnpQ3P2' },
+        { image: 'assets/products/boasnet-business-card.jpg', emoji: '💼', reason: '이름을 내미는 일이 기회를 부르는', name: '보아스넷 명함제작 200매', desc: '많이 본 43위 명함 제작 라인. 이름을 다듬어 내미는 일이 일운을 엽니다.', price: '19,000원', keyword: '명함 제작', link: 'https://link.coupang.com/a/jswh4oCxl6' },
+        { image: 'assets/products/klappa-mini-vacuum.jpg', emoji: '🧹', reason: '묵은 먼지를 걷어 흐름을 트는', name: '클래파 DC모터 무선 미니 청소기', desc: '금(金)은 다듬는 기운. 많이 본 27위 무선 미니 청소기로 틈새의 먼지를 걷어 내세요.', price: '29,500원', keyword: '무선 미니 청소기', link: 'https://link.coupang.com/a/jy9YnpQ3P2' },
         { image: 'assets/products/pgunicorn-gundam.jpg', emoji: '🤖', reason: '하나씩 맞춰 끝까지 세우는', name: 'PGU 뉴건담 프라모델', desc: '손끝으로 집중을 세우는 날, 금(金)의 기운이 완성됩니다.', price: '140,600원', keyword: 'PGU 뉴건담', link: 'https://link.coupang.com/a/jkdAkMxxYG' },
         { image: 'assets/products/samsung-360-griptok.jpg', emoji: '📱', reason: '손안의 기운을 단단히 잡아주는', name: '삼성 360 스탠드 마그넷 그립톡', desc: '삼성 360 스탠드 그립톡. 손에 쥔 기운이 흔들리지 않게 잡아 줍니다.', price: '95,800원', keyword: '삼성 360 그립톡', link: 'https://link.coupang.com/a/jnxlXHO4zI' },
-        { image: 'assets/products/dirtynorf-solid-deodorizer.png', emoji: '🌿', reason: '묵은 냄새를 말끔히 걷어 내는', name: '더티노프 헬로에어 고체탈취제 피톤치드 300ml', desc: '오늘 네이버쇼핑 많이 본 BEST 73위 고체 탈취제 라인. 집 안의 묵은 기운을 씻어 내어 금(金)의 흐름을 맑게 합니다.', price: '19,800원', keyword: '고체 탈취제', link: 'https://link.coupang.com/a/jMrCnueX6W' },
-        { image: 'assets/products/smellove-car-diffuser.png', emoji: '🚗', reason: '차 안의 기운을 향기로 다스리는', name: '스멜럽 차량용 방향제 퍼퓸 룸미러 테라코타 디퓨저 도손', desc: '오늘 네이버쇼핑 많이 본 BEST 15·16위 차량용 방향제 라인. 타는 자리의 공기를 맑히면 금(金)의 기운이 따라옵니다.', price: '24,500원', keyword: '스멜럽 차량용 방향제', link: 'https://link.coupang.com/a/jMrAwI5NpQ' },
-        { image: 'assets/products/casetify-ripple-case.jpg', emoji: '📱', reason: '손안의 기기를 단단히 감싸 기운을 지키는', name: '케이스티파이 Ripple 휴대폰 케이스', desc: '오늘 네이버쇼핑 인기키워드 4위 케이스티파이 라인. 손에 쥔 기기를 감싸 금(金)의 기운을 단단히 지킵니다.', price: '64,710원', keyword: '케이스티파이 케이스', link: 'https://link.coupang.com/a/jPKJcq6QBE' },
-        { image: 'assets/products/bestgold-24k-ring.jpg', emoji: '💍', reason: '금빛 행운을 손끝에 담아 두는', name: '베스트금거래소 24K 순금 캐릭터 돌반지 1g', desc: '오늘 네이버쇼핑 TODAY ITEM 1위 순금 반지 라인. 24K 금빛이 금(金)의 기운과 재물운을 반짝이게 합니다.', price: '210,000원', keyword: '24K 순금 돌반지', link: 'https://link.coupang.com/a/jRp7qLllgO' },
-        { image: 'assets/products/clapper-board.jpg', emoji: '🎬', reason: '장면마다 박수로 흐름을 여는', name: '비에이비오 클래퍼 보드', desc: '오늘 네이버쇼핑 신규키워드 8위 클래퍼보드 라인. 또각 소리로 시작을 알리면 금(金)의 기운이 또렷해집니다.', price: '7,230원', keyword: '클래퍼보드', link: 'https://link.coupang.com/a/jRql7Cp9wq' }
+        { image: 'assets/products/dirtynorf-solid-deodorizer.png', emoji: '🌿', reason: '묵은 냄새를 말끔히 걷어 내는', name: '더티노프 헬로에어 고체탈취제 피톤치드 300ml', desc: '오늘 네이버쇼핑 많이 본 고체 탈취제 인기 라인. 집 안의 묵은 기운을 씻어 내어 금(金)의 흐름을 맑게 합니다.', price: '19,800원', keyword: '고체 탈취제', link: 'https://link.coupang.com/a/jMrCnueX6W' },
+        { image: 'assets/products/smellove-car-diffuser.png', emoji: '🚗', reason: '차 안의 기운을 향기로 다스리는', name: '스멜럽 차량용 방향제 퍼퓸 룸미러 테라코타 디퓨저 도손', desc: '오늘 네이버쇼핑 많이 본 BEST 18·28위 차량용 방향제 라인. 타는 자리의 공기를 맑히면 금(金)의 기운이 따라옵니다.', price: '24,500원', keyword: '스멜럽 차량용 방향제', link: 'https://link.coupang.com/a/jMrAwI5NpQ' },
+        { image: 'assets/products/casetify-ripple-case.jpg', emoji: '📱', reason: '손안의 기기를 단단히 감싸 기운을 지키는', name: '케이스티파이 Ripple 휴대폰 케이스', desc: '오늘 네이버쇼핑 인기키워드 1위 케이스티파이 라인. 손에 쥔 기기를 감싸 금(金)의 기운을 단단히 지킵니다.', price: '64,710원', keyword: '케이스티파이 케이스', link: 'https://link.coupang.com/a/jPKJcq6QBE' },
+        { image: 'assets/products/bestgold-24k-ring.jpg', emoji: '💍', reason: '금빛 행운을 손끝에 담아 두는', name: '베스트금거래소 24K 순금 캐릭터 돌반지 1g', desc: '오늘 네이버쇼핑 빛나는 순금 반지 라인. 24K 금빛이 금(金)의 기운과 재물운을 반짝이게 합니다.', price: '210,000원', keyword: '24K 순금 돌반지', link: 'https://link.coupang.com/a/jRp7qLllgO' },
+        { image: 'assets/products/clapper-board.jpg', emoji: '🎬', reason: '장면마다 박수로 흐름을 여는', name: '비에이비오 클래퍼 보드', desc: '오늘 네이버쇼핑 신규키워드 5위 클래퍼보드 라인. 또각 소리로 시작을 알리면 금(金)의 기운이 또렷해집니다.', price: '7,230원', keyword: '클래퍼보드', link: 'https://link.coupang.com/a/jRql7Cp9wq' },
+        { image: 'assets/products/seagate-expansion-usbc-4tb.jpg', emoji: '💾', reason: '지킨 것을 단단히 묶어 두는', name: '씨게이트 Expansion Desktop USB-C 외장하드 4TB', desc: '오늘 네이버쇼핑 이슈키워드 2·4위 씨게이트 4TB 라인. 단단한 저장장치가 금(金)의 기운을 묵직하게 지킵니다.', price: '270,630원', keyword: '씨게이트 외장하드 4TB', link: 'https://link.coupang.com/a/jS5ykduT7Y' },
+        { image: 'assets/products/2027-tallprint-desk-calendar.jpg', emoji: '📅', reason: '새해의 날짜를 또박또박 세는', name: '2027년 큰글씨 탁상 달력 음력 윤전 캘린더', desc: '오늘 네이버쇼핑 인기키워드 8위 캘린더 라인. 새해의 날짜를 또박또박 세면 금(金)의 기운이 또렷해집니다.', price: '11,350원', keyword: '2027 탁상 달력', link: 'https://link.coupang.com/a/jS5zFejEBM' }
       ]
     }
   }
