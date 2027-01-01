@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>어떤 영상 보고 왔어? · 운세 인스타 링크 메뉴판</title>
+<meta name="description" content="방금 본 릴스를 누르면 바로 무료 결과로 가요. 2027 신년운세·띠별 오늘 운세·행운색 개운 아이템까지 한 번에.">
+<meta name="theme-color" content="#0e1015">
+<link rel="canonical" href="https://ayofrenz-dev.github.io/unse-daily/go/ig.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="어떤 영상 보고 왔어? · 운세">
+<meta property="og:description" content="방금 본 릴스를 누르면 바로 무료 결과로 가요. 2027 신년운세·띠별 오늘 운세·행운색 개운 아이템까지 한 번에.">
+<meta property="og:url" content="https://ayofrenz-dev.github.io/unse-daily/go/ig.html">
+<meta property="og:image" content="https://ayofrenz-dev.github.io/unse-daily/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="운세">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg: #0e1015;
+  --bg-soft: #12151d;
+  --card: #171b25;
+  --card-2: #1d2230;
+  --line: rgba(230, 198, 117, .16);
+  --line-soft: rgba(255, 255, 255, .06);
+  --gold: #e6c675;
+  --gold-bright: #f7e4ad;
+  --gold-deep: #a98b3f;
+  --text: #f3f1ea;
+  --muted: #98a0b0;
+  --muted-2: #6f7787;
+  --radius: 18px;
+  --shadow: 0 12px 30px rgba(0, 0, 0, .35);
+  --cta-h: 118px;
+}
+*{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html{ -webkit-text-size-adjust: 100%; }
+body{
+  margin: 0;
+  background:
+    radial-gradient(900px 480px at 50% -12%, rgba(230, 198, 117, .13), transparent 62%),
+    radial-gradient(700px 420px at 100% 12%, rgba(120, 96, 40, .10), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -.01em;
+  min-height: 100vh;
+  word-break: keep-all;
+}
+a{ color: inherit; }
+
+.wrap{
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) 16px calc(var(--cta-h) + 28px + env(safe-area-inset-bottom));
+}
+
+/* ---------- 상단 타이틀 ---------- */
+.hub-head{ padding: 4px 2px 18px; }
+.brand{
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12.5px; font-weight: 700; color: var(--gold);
+  letter-spacing: .02em; margin-bottom: 14px;
+}
+.brand-mark{
+  width: 30px; height: 30px; border-radius: 10px;
+  display: grid; place-items: center; font-size: 15px;
+  background: linear-gradient(145deg, rgba(230, 198, 117, .22), rgba(230, 198, 117, .05));
+  border: 1px solid var(--line);
+}
+.hub-title{
+  margin: 0; font-size: 27px; line-height: 1.28; font-weight: 800;
+  letter-spacing: -.025em; color: var(--text);
+}
+.hub-title b{ color: var(--gold-bright); font-weight: 800; }
+.hub-sub{
+  margin: 8px 0 0; font-size: 14px; color: var(--muted); line-height: 1.55;
+}
+
+/* ---------- 영상별 버튼 카드 ---------- */
+.list{ display: flex; flex-direction: column; gap: 10px; }
+.ep-card{
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 78px; padding: 14px 12px 14px 15px;
+  background: linear-gradient(180deg, var(--card-2), var(--card));
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .22);
+  transition: transform .12s ease, border-color .15s ease, background .15s ease;
+}
+.ep-card:active{ transform: scale(.985); border-color: var(--line); }
+.ep-card:focus-visible{ outline: 2px solid var(--gold); outline-offset: 2px; }
+.ep-body{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ep-top{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ep-badge{
+  display: inline-flex; align-items: center;
+  font-size: 11px; font-weight: 800; letter-spacing: .04em;
+  color: var(--gold-bright);
+  background: linear-gradient(145deg, rgba(230, 198, 117, .24), rgba(230, 198, 117, .06));
+  border: 1px solid var(--line);
+  border-radius: 999px; padding: 2px 8px;
+}
+.ep-now{
+  display: none; align-items: center;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .02em;
+  color: #1a1405; background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  border-radius: 999px; padding: 2px 8px;
+}
+.ep-title{ font-size: 16.5px; font-weight: 800; line-height: 1.35; color: var(--text); letter-spacing: -.015em; }
+.ep-desc{ font-size: 12.8px; color: var(--muted); line-height: 1.5; }
+.ep-arrow{
+  flex: none; width: 26px; text-align: center;
+  font-size: 22px; line-height: 1; color: var(--gold); opacity: .85;
+}
+
+/* 릴스에서 바로 넘어온 카드 강조 */
+.ep-card.is-current{
+  border-color: rgba(230, 198, 117, .62);
+  background: linear-gradient(180deg, rgba(230, 198, 117, .14), var(--card));
+  box-shadow: 0 0 0 1px rgba(230, 198, 117, .18), 0 10px 26px rgba(230, 198, 117, .12);
+}
+.ep-card.is-current .ep-now{ display: inline-flex; }
+.ep-card.is-current .ep-arrow{ opacity: 1; }
+
+/* 클릭 직후 살짝 눌린 피드백 */
+.ep-card[data-clicked="true"] .ep-badge{ border-color: rgba(230, 198, 117, .45); }
+
+/* ---------- 하단 안내 ---------- */
+.foot{
+  margin: 18px 4px 0; font-size: 12px; color: var(--muted-2); line-height: 1.6;
+  text-align: center;
+}
+.foot b{ color: var(--muted); font-weight: 700; }
+
+/* ---------- 하단 고정 CTA ---------- */
+.cta-bar{
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(14, 16, 21, .78), rgba(14, 16, 21, .97) 38%);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+}
+.cta-inner{ max-width: 448px; margin: 0 auto; }
+.cta-kakao{
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold) 58%, var(--gold-deep));
+  color: #1a1405; font-size: 16px; font-weight: 800; letter-spacing: -.01em;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(230, 198, 117, .26), inset 0 1px 0 rgba(255, 255, 255, .45);
+  transition: transform .12s ease, filter .15s ease;
+}
+.cta-kakao:active{ transform: scale(.985); filter: brightness(.96); }
+.cta-kakao:focus-visible{ outline: 2px solid #fff; outline-offset: 2px; }
+.cta-note{
+  margin: 6px 0 0; text-align: center;
+  font-size: 12px; font-weight: 600; color: var(--muted);
+  letter-spacing: 0;
+}
+.cta-note b{ color: var(--gold-bright); font-weight: 800; }
+
+@media (prefers-reduced-motion: reduce){
+  .ep-card, .cta-kakao{ transition: none; }
+}
+</style>
+</head>
+<body data-ig-src="" data-ig-v="">
+
+<div class="wrap">
+
+  <header class="hub-head">
+    <span class="brand"><span class="brand-mark">🔮</span>운세 · 릴스 메뉴판</span>
+    <h1 class="hub-title">어떤 영상 보고 왔어?</h1>
+    <p class="hub-sub">방금 본 릴스를 누르면 바로 무료 결과로 가요.</p>
+  </header>
+
+  <main class="list" id="ep-list">
+
+    <a class="ep-card" id="btn-rat-money" data-ep="EP01" data-v="rat-money" data-target="2027/rat.html"
+       data-clicked="false" href="../2027/rat.html">
+      <span class="ep-body">
+        <span class="ep-top"><span class="ep-badge">EP01</span><span class="ep-now">방금 본 영상</span></span>
+        <span class="ep-title">쥐띠 계절별 2027년 돈</span>
+        <span class="ep-desc">생일 없이 띠만 눌러 2027 총운·돈 흐름 바로 확인</span>
+      </span>
+      <span class="ep-arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="ep-card" id="btn-family" data-ep="EP02" data-v="family" data-target="index.html#zodiac-grid-today"
+       data-clicked="false" href="../index.html#zodiac-grid-today">
+      <span class="ep-body">
+        <span class="ep-top"><span class="ep-badge">EP02</span><span class="ep-now">방금 본 영상</span></span>
+        <span class="ep-title">우리 집·가족 띠 카드</span>
+        <span class="ep-desc">엄마·아빠·아이 띠별 오늘 운세 카드 바로 뽑기</span>
+      </span>
+      <span class="ep-arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="ep-card" id="btn-daiso-color" data-ep="EP03" data-v="daiso-color" data-target="index.html#monetize"
+       data-clicked="false" href="../index.html#monetize">
+      <span class="ep-body">
+        <span class="ep-top"><span class="ep-badge">EP03</span><span class="ep-now">방금 본 영상</span></span>
+        <span class="ep-title">다이소 행운색 아이템</span>
+        <span class="ep-desc">내 띠 행운색 확인 → 매일 갱신 인기 개운 아이템 연결</span>
+      </span>
+      <span class="ep-arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="ep-card" id="btn-top3" data-ep="EP04" data-v="top3" data-target="index.html#newyear"
+       data-clicked="false" href="../index.html#newyear">
+      <span class="ep-body">
+        <span class="ep-top"><span class="ep-badge">EP04</span><span class="ep-now">방금 본 영상</span></span>
+        <span class="ep-title">2027 대박 띠 TOP 3</span>
+        <span class="ep-desc">내 띠 정미년 등급·기회 오는 달 확인</span>
+      </span>
+      <span class="ep-arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="ep-card" id="btn-year-three" data-ep="EP05" data-v="year-three" data-target="index.html"
+       data-clicked="false" href="../index.html">
+      <span class="ep-body">
+        <span class="ep-top"><span class="ep-badge">EP05</span><span class="ep-now">방금 본 영상</span></span>
+        <span class="ep-title">연말·신년 올 세 가지</span>
+        <span class="ep-desc">재물·연애·일 세 가지 키워드 한 장 요약</span>
+      </span>
+      <span class="ep-arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="ep-card" id="btn-geumgi" data-ep="EP06" data-v="geumgi" data-target="index.html"
+       data-clicked="false" href="../index.html">
+      <span class="ep-body">
+        <span class="ep-top"><span class="ep-badge">EP06</span><span class="ep-now">방금 본 영상</span></span>
+        <span class="ep-title">이달의 금기 3가지</span>
+        <span class="ep-desc">내 띠가 이번 달 조심할 행동 3가지 체크</span>
+      </span>
+      <span class="ep-arrow" aria-hidden="true">›</span>
+    </a>
+
+  </main>
+
+  <footer class="foot">
+    <p><b>매일 새로 · 생일 입력 없음 · 전부 무료</b><br>오락과 참고를 위한 운세예요.</p>
+  </footer>
+
+</div>
+
+<!-- 하단 고정 CTA -->
+<div class="cta-bar" role="complementary" aria-label="카카오톡 운세 채널 추가">
+  <div class="cta-inner">
+    <a class="cta-kakao" id="btn-kakao" data-ep="CTA" data-v="kakao-channel" data-target="pf.kakao.com/_xmxnxlxib"
+       data-clicked="false" href="https://pf.kakao.com/_xmxnxlxib">
+      <span aria-hidden="true">💬</span><span>카카오톡 ‘운세’ 채널 추가</span>
+    </a>
+    <p class="cta-note">등록 후 우측 상단 <b>별(⭐)</b> 눌러 즐겨찾기</p>
+  </div>
+</div>
+
+<script>
+/* ---------------------------------------------------------
+   유입 추적 (순수 JS · localStorage 전용, 외부 픽셀 없음)
+   - 페이지 URL의 ?src=&v= 를 저장
+   - 각 버튼 클릭 시 어떤 릴스/버튼을 눌렀는지 기록
+     (localStorage + 클릭한 요소의 data-* 속성)
+   --------------------------------------------------------- */
+(function () {
+  var STATE_KEY = 'unse_ig_hub_v1';
+  var CLICK_KEY = 'unse_ig_last_click';
+  var SRC_KEY = 'unse_ig_src';
+  var V_KEY = 'unse_ig_v';
+  var MAX_CLICKS = 40;
+
+  function clean(s) {
+    return String(s == null ? '' : s).replace(/[^\w.\-]/g, '').slice(0, 40);
+  }
+  function nowISO() { return new Date().toISOString(); }
+  function read(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, val) {
+    try { window.localStorage.setItem(key, val); return true; } catch (e) { return false; }
+  }
+  function readJSON(key) {
+    try { return JSON.parse(read(key) || 'null'); } catch (e) { return null; }
+  }
+  function writeJSON(key, obj) {
+    return write(key, JSON.stringify(obj));
+  }
+
+  var qs = new URLSearchParams(window.location.search);
+  var src = clean(qs.get('src') || 'ig');
+  var v = clean(qs.get('v') || '');
+
+  var state = readJSON(STATE_KEY) || {};
+  if (typeof state !== 'object' || state === null) state = {};
+  if (!Array.isArray(state.clicks)) state.clicks = [];
+  if (!state.firstSeen) state.firstSeen = nowISO();
+
+  state.src = src;
+  state.v = v;
+  state.visits = (state.visits || 0) + 1;
+  state.lastSeen = nowISO();
+  state.lastRef = document.referrer || '';
+  state.lastPage = window.location.pathname + window.location.search;
+  writeJSON(STATE_KEY, state);
+  write(SRC_KEY, src);
+  write(V_KEY, v);
+
+  // 문서에도 현재 유입 정보를 남겨 둠
+  document.body.setAttribute('data-ig-src', src);
+  document.body.setAttribute('data-ig-v', v);
+  document.documentElement.setAttribute('data-ig-src', src);
+  document.documentElement.setAttribute('data-ig-v', v);
+
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('a.ep-card, a.cta-kakao'));
+
+  // 각 버튼에 기본 data-* 기록
+  buttons.forEach(function (btn) {
+    btn.setAttribute('data-src', src);
+    btn.setAttribute('data-click-count', '0');
+    btn.setAttribute('data-clicked', 'false');
+  });
+
+  // 지금 보고 온 릴스(v)와 같은 카드 강조
+  var current = null;
+  if (v) {
+    buttons.forEach(function (btn) {
+      if (btn.getAttribute('data-v') === v) {
+        btn.classList.add('is-current');
+        btn.setAttribute('data-current', 'true');
+        current = btn;
+      } else {
+        btn.setAttribute('data-current', 'false');
+      }
+    });
+  } else {
+    buttons.forEach(function (btn) { btn.setAttribute('data-current', 'false'); });
+  }
+
+  // 클릭 기록
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var ts = nowISO();
+      var count = (parseInt(btn.getAttribute('data-click-count'), 10) || 0) + 1;
+      var vTag = btn.getAttribute('data-v') || '';
+      var epTag = btn.getAttribute('data-ep') || '';
+      var target = btn.getAttribute('data-target') || btn.getAttribute('href') || '';
+
+      btn.setAttribute('data-clicked', 'true');
+      btn.setAttribute('data-click-count', String(count));
+      btn.setAttribute('data-click-at', ts);
+      btn.setAttribute('data-click-v', vTag);
+      btn.setAttribute('data-click-src', src);
+
+      var st = readJSON(STATE_KEY) || {};
+      if (!Array.isArray(st.clicks)) st.clicks = [];
+      st.clicks.push({
+        ep: epTag,
+        v: vTag,
+        src: src,
+        from: v || '',
+        target: target,
+        ts: ts
+      });
+      if (st.clicks.length > MAX_CLICKS) st.clicks = st.clicks.slice(-MAX_CLICKS);
+      st.lastClick = { ep: epTag, v: vTag, src: src, target: target, ts: ts };
+      writeJSON(STATE_KEY, st);
+      writeJSON(CLICK_KEY, st.lastClick);
+    });
+  });
+})();
+</script>
+</body>
+</html>
